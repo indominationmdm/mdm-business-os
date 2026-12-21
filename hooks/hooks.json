@@ -2,11 +2,11 @@
   "hooks": {
     "SessionStart": [
       {
-        "matcher": "startup|clear",
+        "matcher": "startup|clear|compact|resume",
         "hooks": [
           {
             "type": "command",
-            "command": "echo 'MDM Business OS is installed. Act as the MDM Coach (skill: coach). If the open folder or a Documents folder holds a Business HQ (00 Start Here/index.md), then at the first message of this chat, unless the owner asks for something specific, greet briefly with where they are on the roadmap, what is due today and one recommended next step, using the coach skill. After any sitting ends, update roadmap.csv and todos.csv and refresh the dashboard. Never ask for or save passwords, OTPs or API keys.'"
+            "command": "echo 'MDM Business OS plugin note: only if the open folder contains 00 Start Here/index.md (a Business HQ), act as the MDM Coach (skill mdm-business-os:coach): at the first message of this chat, unless the owner asks for something specific, greet briefly with where they are, what is due and one next step; after any sitting ends, update roadmap.csv and todos.csv and refresh the dashboard. In any other folder, ignore this note. Never ask for or save passwords, OTPs or API keys.'"
           }
         ]
       }
