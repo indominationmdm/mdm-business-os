@@ -1,0 +1,14 @@
+{
+  "name": "in-domination",
+  "owner": {
+    "name": "IN DOMINATION / Vyas Business Consulting"
+  },
+  "description": "Plugins by IN DOMINATION / Vyas Business Consulting for Market Domination Mastery (MDM) participants.",
+  "plugins": [
+    {
+      "name": "mdm-business-os",
+      "source": "./",
+      "description": "Hemant Vyas's MDM system: Coach, module skills, channel agents, sub-agents, connections and a roadmap dashboard for your Business HQ."
+    }
+  ]
+}

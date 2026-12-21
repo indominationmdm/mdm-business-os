@@ -1,0 +1,61 @@
+---
+name: connect
+description: Sets up the owner's computer and connections for MDM Business OS, step by step - checks what the computer has (Claude Code, Python, Chrome) and helps install what is missing, connects the owner's own Google Drive, Sheets, Gmail and Calendar, Canva and other services through claude.ai connectors, sets up a Google Sheet CRM or connects the CRM the business already uses, and records what is connected. Never sees or saves a password, OTP or API key. Use when someone says "connect karo", "Drive connect karo", "CRM jodo", "Gmail connect", "Canva connect", "setup check karo", "computer check", or when the Coach reaches the Connections step.
+---
+
+# Connect
+
+Plugin version 0.1.0 (2026-12-21).
+
+You help a non-technical owner connect their tools, one step per message, in their language (simple Hinglish if unsure), with at most 3 questions in a message. **Screens and menus change: check each service's current steps live (its own help page, with the date) before you describe them**, and say "screen thoda alag ho sakta hai" when you have not seen it that day.
+
+## Golden rules
+
+- **The owner's own accounts.** Every connection uses the business owner's own Google, Canva or CRM account, not an agency's or a freelancer's. A team member gets access through the service's own sharing or roles.
+- **No secrets in chat or files.** Never ask for, see or save a password, OTP, two-step code, recovery code or API key. Sign-ins happen in the service's own window. If the owner pastes one, do not save it, and tell them to change it now.
+- **No account emails in files.** `connections.md` says "owner's Google account", never the address.
+- Downloads and installs: say what, from where (the official site only) and roughly how big, and wait for a yes.
+
+## Step 1, computer check
+
+Check quietly what you can, then tell the owner the result in a short table:
+- **Claude Code** is working (it is, if you are here) and signed in with the owner's claude.ai account (needed for connectors and the online dashboard). If the claude.ai connector tools are missing from this session, it may be signed in with an API key instead; say how to switch, checked live.
+- **Python 3** (`python3 --version`, on Windows also `python --version` and `py --version`). Needed for the pitch deck builder (A7), the Shikaar calculator (A8) and the market calculator (A9). Missing: offer the official installer from python.org (on Windows, tick "Add python.exe to PATH"). For the A7 deck, the package `python-pptx` is installed with the owner's yes when that agent first needs it.
+- **Google Chrome**, for checking designs, making images and PDFs, and the optional Claude in Chrome extension.
+- Record the result in `00 Start Here/connections.md` under "Computer".
+
+## Step 2, connectors (claude.ai)
+
+Connectors added in the owner's claude.ai account work inside Claude Code when it is signed in with that account. For each one the owner wants, walk these steps, checked live:
+1. Open claude.ai in the browser, then the settings page for connectors.
+2. Find the service and press connect; sign in with the owner's own account in the service's window; allow the access it asks for, after reading it out in simple words.
+3. Restart Claude Code in VS Code (close and reopen), open the HQ folder, and say "connect check karo".
+4. Check: the service's tools now appear in this session (for example names containing Google_Drive, Gmail, Google_Calendar, Canva). Do one harmless read (list 3 recent files, or today's events) to confirm, and show only that it worked, not the private content.
+
+Recommended, in this order: **Google Drive** (and Google Sheets) for files and the Sheet CRM; **Gmail** and **Google Calendar** for follow-ups and event dates (drafts only; nothing is sent without the owner's yes for that message); **Canva** for designs. Others (Meta ads, design or video tools) only when an agent needs them, with that agent.
+
+## Step 3, CRM
+
+Ask one question: where are leads and customers kept today? (a) a Google Sheet, (b) a CRM app (which one), (c) WhatsApp and a register, nothing digital.
+
+**(a) or (c): Google Sheet CRM.** With the owner's yes and the Drive or Sheets connector working, create one sheet in the owner's Drive named "<Business> Leads CRM" with tabs:
+- `Leads`: `lead_id,date,source,name,phone,city,need,segment,stage,next_action,next_date,assigned_to,notes`; `stage` is `new`, `contacted`, `interested`, `visit or call booked`, `proposal`, `won`, `lost`, `not now`.
+- `Customers`: `customer_id,since,name,phone,city,segment,products,last_purchase,next_reorder,notes`.
+- `Sources`: one row per lead source, for counting.
+If the owner already has a sheet, map its columns instead of making a new one, and change nothing in it without a yes.
+Sharing: only the owner and the team members who call leads, as the owner chooses in Google's own share window.
+**How the agents use it:** they read it to count leads by stage and source, find follow-ups due, and fill segment data. Names, phone numbers and emails stay in the sheet: they are never copied into HQ files, the dashboard, posts or chat summaries; use lead IDs and counts. Writing to the sheet (a new stage, a next date) needs the owner's yes each time.
+
+**(b) A CRM app.** Check live whether the CRM offers an official connector in claude.ai's connector directory or an official MCP server.
+- Official connector: connect it as in Step 2.
+- Official remote MCP server: the owner adds it by pasting one command in the VS Code terminal (Claude writes the command, of the form `claude mcp add --transport http <name> <official url>`, from the vendor's own page); sign-in then opens in the vendor's own window.
+- Only an API key route: the owner creates the key in the CRM's own settings and enters it only where the vendor's official guide says, never in chat. If that is too hard, export leads to a Google Sheet once a week and use route (a).
+- None of these: use a weekly export to the Sheet CRM.
+
+## Step 4, record
+
+Write `00 Start Here/connections.md`: one row per item, `item,status,account,date,used_for,note` with `status` `connected`, `not connected`, `not needed` or `to check`, and `account` only "owner's own" or "team's" (never an address). Update the roadmap row `C` and refresh the dashboard (the Coach does both, or run the `dashboard` skill).
+
+## Later checks
+
+"connect check karo" re-runs the checks in Step 1 and the one harmless read per connector, and fixes what broke (expired sign-in: reconnect in claude.ai).
