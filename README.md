@@ -9,6 +9,7 @@ It turns Claude Code (inside VS Code) into a business team that works on the own
 - **Channel agents**: Website, Meta Ads, Instagram, Offer and Pricing, Events, LinkedIn, 100 Crore Sales Pitch, Shikaar, Market and ICP, YouTube, Google Business Profile (GMB), a Creative Head for all design work, and Sales & CRM (every lead answered fast and followed up, in your own Google Sheet CRM).
 - **Specialist sub-agents** working in the background: researcher, checker, designer, analyst, HQ reader.
 - **Connect**: a step-by-step wizard for the computer check, Google Drive, Sheets, Gmail, Calendar, Canva and a Google Sheet CRM (or the CRM the business already uses).
+- **Weekly report**: every Monday, one page on how the week went (leads, sales, ads, calls, posts, reviews) against last week and your plan, with the 3 jobs for this week. Money figures stay in a PRIVATE file.
 - **Dashboard**: the roadmap, to-dos, missing information, agents and connections on one page: a private Claude artifact link that updates after every sitting, plus a local copy in the HQ folder.
 
 Nothing is posted, sent, published, paid for or deleted without the owner's clear yes. Passwords, OTPs and API keys are never asked for or saved.
