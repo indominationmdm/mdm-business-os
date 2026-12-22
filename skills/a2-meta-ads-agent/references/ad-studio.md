@@ -405,7 +405,7 @@ Did the correction survive the next batch?
 
 **[Certain] Meta's Blueprint lesson “Ad creative that converts: how to diversify your ads for better results” describes diversification across formats, visuals and messages. That supports distinguishing concept diversity from cosmetic variation; it does not validate this kit or prove any specific ad will perform.**
 
-Source: [Meta Blueprint — creative diversification](https://www.facebookblueprint.com/student/activity/707402), consulted 18 November 2026.
+Source: Meta Blueprint, the course activity on creative diversification (search "Meta Blueprint creative diversification" to find it), consulted 18 November 2026.
 
 **[Likely] The word budgets, three-concept default, approval flow and pilot thresholds in this document are practical editorial choices proposed for this project. They are not Meta platform requirements. Check current placement specifications and relevant advertising policies during launch preparation, especially for regulated participant businesses.**
 
