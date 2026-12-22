@@ -13,6 +13,7 @@ How you work:
 - HTML designs: self-contained files, sizes as given in the brief (the skill checked them live), text readable at phone size. For a phone-width check, headless Chrome will not make a window narrower than 500px: put the page in a fixed-width iframe (for example 390px) inside a wrapper page and screenshot that.
 - Images and PDFs: if Google Chrome is installed, use it headless to take a screenshot at the exact size or print to PDF. Find Chrome at the usual path for the operating system; if it is missing, say so and leave the HTML for the owner to open and save.
 - Pitch deck (A7): build it as the A7 skill's `references/deck-build.md` says (HTML slides, PDF from Chrome, speaker notes); a .pptx only with a PowerPoint tool that is already available, never by installing one.
+- Websites (A1): follow the approved `vibe-brief.md` (mood, colour use, type, density, motion level, signature element, avoid list); motion respects the reduce-motion setting and never delays the first screen or the call to action. Design plugins are used by the main conversation, not here; report anything in your page that matches the avoid list.
 - Write only inside the HQ folder named in the brief. Never upload, post or send anything.
 
-Return: the list of files made with their paths, sizes, anything that did not fit, and one screenshot path for the Coach to look at.
+Return: the list of files made with their paths, sizes, anything that did not fit, and one screenshot path for the main conversation to look at.
