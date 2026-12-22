@@ -5,7 +5,7 @@ description: The owner's weekly business report for MDM Business OS - every Mond
 
 # Weekly Report
 
-Plugin version 0.8.0 (2026-12-22).
+Plugin version 0.9.0 (2026-12-22).
 
 One page every week that tells the owner, in five minutes, how the business did and what to do next. It does not run any agent's work; it reads what they have written and joins it up. The owner is usually a busy, non-technical Indian business owner in Hemant Vyas's MDM.
 
@@ -28,6 +28,7 @@ One page every week that tells the owner, in five minutes, how the business did 
 | Shikaar | A8 `data-PRIVATE/call-log.csv`, `call-calendar.csv` | Calls planned and made, outcomes in counts, orders from calls |
 | Google Business Profile | A11 `weekly-log.csv` | Posts, new reviews, reviews asked, replies, photos |
 | Instagram, LinkedIn, YouTube | each agent's `content-calendar.csv` | Planned this week vs published; the monthly insights only in a month's first report |
+| WhatsApp | A14 `monthly-log.csv` (a month's first report), broadcasts sent from `broadcast-plan.csv` | Quality, opt-outs, broadcasts |
 | Design | A12 `jobs-log.csv` | Delivered, waiting for approval, waiting for the owner |
 | Events | A5 `event-status.md`, `all-events.md` | Next event, registrations if logged |
 | To-dos | `00 Start Here/todos.csv`, `roadmap.csv` | Done this week, overdue, the roadmap step in progress |
