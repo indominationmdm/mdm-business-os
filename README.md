@@ -6,7 +6,7 @@ It turns Claude Code (inside VS Code) into a business team that works on the own
 
 - **Coach** (main agent): knows where the business is on the MDM roadmap, keeps the to-do list, says what to do today, and runs the right skill.
 - **MDM module skills**: Business Setup, Profit Market Discovery, Ideal Customer Profiling, Pricing and Offer, Goal Setting, Marketing Funnel Architect (SERVE and Shikaar), Marketing Messages, Marketing Collaterals, One-to-Many Selling.
-- **Channel agents**: Website, Meta Ads, Instagram, Offer and Pricing, Events, LinkedIn, 100 Crore Sales Pitch, Shikaar, Market and ICP, YouTube.
+- **Channel agents**: Website, Meta Ads, Instagram, Offer and Pricing, Events, LinkedIn, 100 Crore Sales Pitch, Shikaar, Market and ICP, YouTube, Google Business Profile (GMB).
 - **Specialist sub-agents** working in the background: researcher, checker, designer, analyst, HQ reader.
 - **Connect**: a step-by-step wizard for the computer check, Google Drive, Sheets, Gmail, Calendar, Canva and a Google Sheet CRM (or the CRM the business already uses).
 - **Dashboard**: the roadmap, to-dos, missing information, agents and connections on one page: a private Claude artifact link that updates after every sitting, plus a local copy in the HQ folder.
