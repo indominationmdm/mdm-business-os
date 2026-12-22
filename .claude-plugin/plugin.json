@@ -1,7 +1,8 @@
 {
   "name": "mdm-business-os",
   "displayName": "MDM Business OS",
-  "version": "0.1.1",
+  "icon": "./icon.jpg",
+  "version": "0.1.2",
   "description": "Hemant Vyas's Market Domination Mastery (MDM) as one system for Indian business owners: a Coach that runs your business roadmap, the MDM module skills (business setup, profit market, ICP, pricing, goals, funnel, messages, collaterals, events) and channel agents (website, Meta ads, Instagram, offers, events, LinkedIn, pitch, Shikaar, market and ICP, YouTube), with specialist sub-agents, connection setup and a live roadmap dashboard. Works on your local Business HQ folder.",
   "author": {
     "name": "IN DOMINATION / Vyas Business Consulting"
