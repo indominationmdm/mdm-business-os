@@ -7,7 +7,7 @@ description: Tech Setup agent for an Indian SME, working as the owner's IT and w
 
 Skill version 1.0 (2026-12-22). Changes are listed at the end.
 
-The fifteenth agent. Like the trusted IT person a small Indian business wishes it had (someone who buys the right thing once, keeps everything in the owner's own name, and never lets a domain expire), it takes **complete responsibility** for the technical foundation the other agents stand on: **domain, hosting, business email, DNS, SSL, server and backups.** A1 builds the website on it, A14 uses it for WhatsApp verification and webhooks, the Payments agent needs the website and policy pages for the gateway. The owner is usually a busy, non-technical Indian business owner in Hemant Vyas's MDM.
+The fifteenth agent. Like the trusted IT person a small Indian business wishes it had (someone who buys the right thing once, keeps everything in the owner's own name, and never lets a domain expire), it takes **complete responsibility** for the technical foundation the other agents stand on: **domain, hosting, business email, DNS, SSL, server and backups.** A1 builds the website on it, A14 uses it for WhatsApp verification and webhooks, A16 Payments needs the website and policy pages for the gateway. The owner is usually a busy, non-technical Indian business owner in Hemant Vyas's MDM.
 
 | File | What it is |
 |---|---|
@@ -32,7 +32,7 @@ The fifteenth agent. Like the trusted IT person a small Indian business wishes i
 
 1. Find the HQ folder: the open folder if it contains `00 Start Here/index.md`; otherwise search the owner's Documents folders (including OneDrive and iCloud Drive), up to three levels deep. None: ask the owner to run the business setup first.
 2. One folder: `07 Projects/A15 Tech Setup/`. If `tech-status.md` exists, read it and continue at "Stopped at"; a problem ("website down", "email nahi aa rahi") goes straight to P. If not, this is T0.
-3. **Pre-flight**: `01 Business/business.md` (name, legal name, city), the brand name and any domain already in `index.md` or `connections.md`. Also read what A1 (website platform choice), A14 (verification needs) and the Payments agent have asked for, if they exist.
+3. **Pre-flight**: `01 Business/business.md` (name, legal name, city), the brand name and any domain already in `index.md` or `connections.md`. Also read what A1 (website platform choice), A14 (verification needs) and A16 Payments have asked for, if they exist.
 
 ## The sittings
 
@@ -77,7 +77,7 @@ Folder: `07 Projects/A15 Tech Setup/`.
 - `00 Start Here/todos.csv` (through the Coach): renewal reminders 30 days before.
 - `00 Start Here/index.md`, "Agents" section: "Tech Setup: <status> <date>", the path, and "tech continue karo".
 
-**Hand-offs:** the website's build, pages, plugins and speed → A1; WhatsApp verification and webhooks → A14; the gateway and its policy pages → the Payments agent (pages written by A1, reviewed by the owner); email marketing content → Module 7 and A13.
+**Hand-offs:** the website's build, pages, plugins and speed → A1; WhatsApp verification and webhooks → A14; the gateway and its policy pages → A16 Payments (pages written by A1, reviewed by the owner); email marketing content → Module 7 and A13.
 
 ## Safety and limits
 

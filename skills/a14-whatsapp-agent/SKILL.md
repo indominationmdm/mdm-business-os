@@ -62,7 +62,7 @@ Each sitting is about 10 to 12 of your messages. At its end: update `whatsapp-st
 
 **W4, Templates** (`whatsapp-flows.md` section 1): the set this business needs, written fresh, each with its category (marketing, utility or authentication as Meta defines them today), variables, buttons and a way to stop for marketing; checked by the `checker` sub-agent; the owner approves; then submitted for Meta's approval in the provider (the owner presses submit, or Claude in Chrome after a yes for that list). Rejected ones go to P.
 
-**W5, Flows** (`whatsapp-flows.md` sections 2 to 6), one at a time, each drawn as a short step list and approved before it is built: the **ad lead filter** (2 to 4 questions from the ICP's fit criteria, A, B or C tag, A to a person within 5 minutes, details into the CRM); the **webinar flow** (registration or payment confirmation, reminders, the link, the recording, 0-2-5 after, repliers to a call); **0-2-5** for other enquiries; **customer service** (FAQ answers, hours, human hand-over); **broadcast plan** for opted-in segments. Connections: the CRM sheet or app (A13), the payment page (the Payments agent when it exists; until then the owner's own gateway's notification), the website button, click-to-WhatsApp ads (A2). Built in the provider by the owner, or by Claude in Chrome after a yes; **published or switched on only by the owner**.
+**W5, Flows** (`whatsapp-flows.md` sections 2 to 6), one at a time, each drawn as a short step list and approved before it is built: the **ad lead filter** (2 to 4 questions from the ICP's fit criteria, A, B or C tag, A to a person within 5 minutes, details into the CRM); the **webinar flow** (registration or payment confirmation, reminders, the link, the recording, 0-2-5 after, repliers to a call); **0-2-5** for other enquiries; **customer service** (FAQ answers, hours, human hand-over); **broadcast plan** for opted-in segments. Connections: the CRM sheet or app (A13), the payment page (A16 Payments), the website button, click-to-WhatsApp ads (A2). Built in the provider by the owner, or by Claude in Chrome after a yes; **published or switched on only by the owner**.
 
 **W6, Go-live check**: test every flow with the owner's own phone (and one team phone): each message, button, tag, CRM row, hand-over; fix; then the owner switches it on. `go-live-check.md`.
 
@@ -94,7 +94,7 @@ Folder: `07 Projects/A14 WhatsApp/`.
 
 **Design work**: the profile photo fit, template header images and broadcast images go to the A12 Creative Head as a brief, with the approved words locked.
 
-**Hand-offs:** lead stages and follow-ups → A13; webinar content and dates → A5 and A7; ads that open WhatsApp → A2; message angles → Module 7; a website or domain for verification, or self-hosting → A15 Tech Setup (or A1 for the website); payment collection → the Payments agent; images → A12.
+**Hand-offs:** lead stages and follow-ups → A13; webinar content and dates → A5 and A7; ads that open WhatsApp → A2; message angles → Module 7; a website or domain for verification, or self-hosting → A15 Tech Setup (or A1 for the website); payment collection → A16 Payments; images → A12.
 
 ## Safety and limits
 
