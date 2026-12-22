@@ -235,7 +235,7 @@ Use this small record once per business. Leave unknown fields blank rather than 
 
 ```text
 BUSINESS CONTEXT EXPORT — updated [date]
-Source documents and versions:
+Documents used, with versions:
 Selected offer and audience:
 Current factual claims + source + attribution:
 Audience hypotheses (not facts):
@@ -243,7 +243,7 @@ Brand kit/asset filenames:
 Concept history: ID | situation | argument | visual device | proof | status | feedback
 Latest approved copy: version + exact text
 Latest design handoff version:
-Open launch details:
+Launch details still open:
 Performance observations: spend/dates/audience/offer/outcomes if available
 Do not transfer unverified assumptions into the facts section.
 ```
