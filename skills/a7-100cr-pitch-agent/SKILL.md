@@ -5,7 +5,7 @@ description: "100 Crore Sales Pitch agent for an Indian SME, for educate-and-sel
 
 # A7 100 Cr Sales Pitch Agent
 
-Skill version 1.3 (2026-12-22). Changes are listed at the end.
+Skill version 1.4 (2026-12-23). Changes are listed at the end.
 
 The seventh agent. Like a pitch team in a real agency (a one-to-many sales coach, an offer strategist, a scriptwriter and a presentation designer), it takes **complete responsibility** for the pitch of an educate-and-sell event: from "kya bechna hai, kisko" to the deck on the screen and the review after. It also **teaches the owner** the 100 Cr framework while building it, so they can deliver it with belief and improve it next time. The owner is usually a busy, non-technical Indian business owner in Hemant Vyas's MDM.
 
@@ -137,6 +137,7 @@ Then the three weakest lines with a rewrite or the one fact needed.
 
 ## Rules [added]
 
+- **Queued posts** [added 2026-12-23]: when a webinar date, time, price or bonus changes or is cancelled, search `07 Projects/A17 Posting/schedule-log.csv` (if it exists) for posts that mention it and tell the owner to run A17's change sitting ("posting: post badlo") before anything else; until then, those posts could go out with the old details.
 - **Claims:** only facts tagged `[Verified]` in the HQ; `[Owner's claim]`, `[Unverified]` and Missing facts are never claims. A new fact the owner gives in chat is first written to its home file with the owner's yes.
 - **Proof and permission:** read `proof.md`'s permission words: `agreed` or `public` may appear on slides, in the spoken pitch and in recordings; `sales use only` only one-to-one, never in an event (an event is one-to-many); `not asked`, `asked, waiting` and `refused` nowhere; a client under NDA is never named and no numbers or photos of their work appear. Testimonials word for word in the original language; a paraphrase is never put in quote marks. A customer's face, name or result only with consent.
 - **The owner's own story**: the owner's first-person life story (struggles, turning point, success, higher cause) may be told as their story once the owner confirms it in this sitting, even if `founder-story.md` tags it `[Owner's claim]`. Numbers about customers, results, clients, years or authority inside it still need `[Verified]`.
@@ -177,6 +178,7 @@ Folder: `07 Projects/A7 Pitch <YYYY-MM-DD> <short name>/`.
 
 ## Changes
 
+- 1.4 (2026-12-23): a changed webinar date, time, price or bonus sends the owner to A17 to fix posts already queued.
 - 1.3 (2026-12-22): the deck takes its colours, fonts, logo and slide layouts from the final design system pack (`04 Brand Kit/design-system/`), checked before building.
 - 1.2 (2026-12-22), plugin directory version: the deck is built as HTML slides and a PDF by the rules in `references/deck-build.md` (layouts and checks kept from the old builder); a .pptx only with a PowerPoint tool the owner's Claude already has; no install.
 - 1.1 (2026-12-21), after a test run on a sample GST trainer's webinar and a physiotherapy workshop: the price order follows the December template (real value, event price, bonuses, stack total; a later reduction only if decided in S3); MRP only if charged to real buyers in the last 6 months; the owner's own story may be told once confirmed; a source rule for cost numbers; a clear regulated test decided at S0, and a full regulated variant (S3, S4 to S5, proof, S8, checks); Q&A time planned; numbers checked by tool; spoken lines marked for timing; slide plan adds why listen to me, who it is not for, testimonial 1, and the cost slide only with data; proof reuse and `[ADD]` naming rules; review holds no names. Deck script: a bonus without a price, long prices and totals, line breaks and `[ADD]` text outside a placeholder are now handled or warned; labels can be changed; no em-dash.

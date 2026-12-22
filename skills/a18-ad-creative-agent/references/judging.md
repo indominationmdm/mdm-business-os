@@ -33,6 +33,7 @@ Before launch, "100 out of 100" means **every check below passes, with the visib
 **D. The visual idea**
 11. A metaphor or analogy is understood without thinking (Role 2, question 3).
 12. Not the same person or scene every time; the creatives in a set are truly different.
+12a. **Video only**: worth watching even if it were not an ad; the target-card judge kept watching after second three, the turn landed, they would send it to someone, and they knew whose video it was by the end (`video-concepts.md`).
 
 **E. Text overlay**
 13. The amount of text is decided by the concept; zero is allowed.

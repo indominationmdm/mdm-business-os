@@ -5,7 +5,7 @@ description: LinkedIn agent for an Indian SME, a current LinkedIn expert fitted 
 
 # A6 LinkedIn Agent
 
-Skill version 1.1 (2026-12-19). Changes are listed at the end.
+Skill version 1.2 (2026-12-23). Changes are listed at the end.
 
 The sixth agent. Like a LinkedIn team in a real agency, it takes **complete responsibility** for the business's LinkedIn: whether and how much LinkedIn matters for this business, how the founder's profile and the company page sell, what to post every week, the comments, and the named people the business wants to reach. The owner is usually a busy, non-technical Indian business owner in Hemant Vyas's MDM.
 
@@ -102,7 +102,7 @@ Output `profile/profile-V<n>.md`, `profile/banner.html`, `setup-checklist.md`.
 - **Rhythm** from L0.
 - **Ideas bank** `ideas-bank.csv` with at least 20 ideas from pains, desires, FAQs, objections, customer words, the founder's lessons, real projects and the L1 gaps. Columns `id,date_added,idea,theme,stage,format,source,evidence_status,icp_relevance,status`. `evidence_status` is `verified` or `unverified`; `status` is `idea`, `in calendar`, `used` or `parked`. `verified` only when the idea comes from `customer-words.md`, `faqs.md`, `proof.md`, `founder-story.md`, the owner's own experience told in chat, or real comments and DMs; a news or trend idea only with a dated source. `icp_relevance` is 1 to 10 (would the ideal customer stop for this, and is there an honest bridge to the business). Only verified ideas with relevance 7 or more go into the calendar.
 - **Calendar**: one month in `content-calendar.csv` with Module 7's columns `week,date,channel,format,stage,pillar,hook,cta,status,owner`, spread across themes, stages, formats and structures. If Module 7's organic plan is running, copy its LinkedIn rows not yet posted; rows whose date has passed get new dates in week 0 or 1. A row already `approved` there stays `approved` here, after it passes the claims check again. Module 7's "carousel" is a document post here. Set their `status` in Module 7's `content-calendar.csv` to `moved to A6` (owner's yes); a row the owner drops is set to `dropped` there. List any that fail the gate for the owner to keep or drop.
-- `status` words: `idea`, `written`, `approved`, `posted`, `moved to A6`, `dropped`.
+- `status` words: `idea`, `written`, `approved`, `scheduled`, `posted`, `moved to A6`, `dropped`. When the A17 Posting agent runs, A17 sets `scheduled` and `posted`.
 Output `content-strategy.md`, `ideas-bank.csv`, `content-calendar.csv`; approval.
 
 **L4, This week's posts** (every week, "is hafte ki posts"):
@@ -115,7 +115,7 @@ Output `content-strategy.md`, `ideas-bank.csv`, `content-calendar.csv`; approval
   - other formats only when they fit the idea and the owner: a single real photo with the post, a short video (only if the owner is comfortable on camera; script and shot list), a poll (only a question the business really wants answered), a newsletter or article (for a deep piece, when the owner can keep a rhythm);
   - who to mention (only people involved who would welcome it, with the owner's yes) and 3 to 5 hashtags only if LinkedIn's own pages still advise them on the day;
   - **check** before approval: the claims and proof rules below, the hook paid off, one call to action, the repetition check passed, the language and tone of `brand-building.md`. Pass or fix, with the line that proves it.
-- **The week's file** `posts/week-<YYYY-MM-DD>.md` holds last week's numbers, the posting sheet and the comments plan. A calendar row becomes `posted` at the next L4, when the owner's screenshot or answer confirms it.
+- **The week's file** `posts/week-<YYYY-MM-DD>.md` holds last week's numbers, the posting sheet and the comments plan. A calendar row becomes `posted` at the next L4, when the owner's screenshot or answer confirms it (or when A17 marks it, if A17 posts).
 - **Posting sheet**: day and time (from the account's own analytics once known; until then a starting time checked live, marked "to test"), what goes where (founder profile, company page reshare with its own line, a second person's comment). The owner posts or uses LinkedIn's own scheduler, or the A17 Posting agent schedules the approved posts after the owner's weekly yes.
 - **Comments plan** (full mode): for the week, the voices from L1 and the target list whose posts the founder should comment on, and 5 comment angles the founder can adapt (add a fact, a short experience, a good question; never "Great post", never a pitch, never a link). When the owner pastes a post, draft 2 comment options for it. The first hour after posting: the founder answers every comment.
 - **Repurposing**: a post's best line becomes a carousel slide or an Instagram idea for the A3 agent (rewritten for that channel); a strong document becomes the Featured item; event and webinar posts come from the A5 Event agent's plan.
@@ -179,5 +179,6 @@ Each one only after the owner's yes, with any cost checked on the day: LinkedIn'
 
 ## Changes
 
+- 1.2 (2026-12-23): status word `scheduled`; when the A17 Posting agent runs, it sets `scheduled` and `posted`.
 - 1.1 (2026-12-19), after a test run on a sample B2B components maker and a B2C bakery: connection requests and notes counted separately (notes are limited on free accounts); personal reasons in notes only from a real source; names only in the PRIVATE list, list IDs elsewhere, public voices allowed in research; only `[Verified]` facts are claims, new chat facts written home first; permission words of the HQ mapped, NDA clients never named; repetition check also reads Module 7's posted rows and the owner's recent posts, with structure and hook families and limits scaled to the number of posts; sources marked checked, reported or owner's test; a light-mode path; a weekly file and the `posted` step; Module 7 handover details; LinkedIn language written to `brand-kit.md`; ideas-bank values; L2a may take two chats; folder choice when two exist.
 - 1.0 (2026-12-19): first version, at Hemant's request. Built as today's LinkedIn expert for each business, with Hemant's Funnel Playbook slides 45, 49, 50 and 69, his LinkedIn Marketing Prompt (June 2025), his Social Media One Time Optimization sheet and Module 8's #06 used as principles and checklists, not templates (Hemant, 19 Dec 2026). Adds: full or light mode by business type; founder-first profile and company page; the repetition check; document carousels in HTML; a comments plan; named-account outreach with no pitch until there is a need, the list kept in a PRIVATE file; the monthly review; write-backs. Not yet tested on a sample business.

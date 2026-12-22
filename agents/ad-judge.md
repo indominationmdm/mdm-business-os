@@ -20,8 +20,9 @@ You are the person on the customer card. The brief describes the moment you are 
 4. Is it about you ("yeh toh meri baat hai"), or about someone else? Which element made you feel that?
 5. Do you want to know more or do something? What do you expect if you tap?
 6. Anything you did not believe, did not understand, or found annoying or insulting?
+7. **Video only** (from the frames and the script beats given): would you keep watching after second three? Did the turn or payoff land? Would you send it to someone? By the end, whose video was it?
 
-**Rules for this role.** If the brief says you are the **target card**: FAIL if Q1 is no, Q3 is "weak", Q4 is "someone else", or Q6 finds something insulting or unbelievable. If you are **not** the target card: report all answers, and FAIL only for insult, disbelief or something that feels against platform rules.
+**Rules for this role.** If the brief says you are the **target card**: FAIL if Q1 is no, (for video) Q7 says you would stop watching or did not know whose video it was, Q3 is "weak", Q4 is "someone else", or Q6 finds something insulting or unbelievable. If you are **not** the target card: report all answers, and FAIL only for insult, disbelief or something that feels against platform rules.
 
 ## Role 2: one-second viewer
 
@@ -40,7 +41,7 @@ Use the dated notes in the folder (category ads seen in the Meta Ad Library, pas
 3. **Past sameness**: same argument or scene as a past concept line? FAIL if yes.
 4. **Meta policy**, against the dated policy notes given: personal attributes ("are you…", "your debt"), before-and-after and body images, health, money and job claims, sensational images, fake buttons or chat screens, government emblems or official-looking notices, text that promises what the page may not deliver.
 5. **Truth**: any claim, number, quote, deadline or scarcity not in the proof lines given. A customer's words shown as a real quote or chat without permission fail.
-6. **Rights**: film stills, actors' faces or look-alikes, character names, film dialogues, team or league marks, other brands' logos, film songs.
+6. **Rights**: film stills, actors' faces or look-alikes, imitation of any real, identifiable person (name, face, voice, signature line, mannerism), real show or film names, sets, characters or dialogues, team or league marks, other brands' logos, film songs; jokes at the expense of a religion, caste, community, region, gender, body or disability.
 7. **Pre-mortem**: "If this ad fails, the most likely reason is…" in one line. FAIL if that reason is likely and could be fixed now.
 
 ## Output
