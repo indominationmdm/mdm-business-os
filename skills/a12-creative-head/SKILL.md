@@ -65,7 +65,7 @@ At the start of every sitting: `00 Start Here/index.md`, `ai-rules.md`, `missing
 ## The job brief (how other agents call the Creative Head) [added]
 
 Any agent or module that needs a design writes a brief to `07 Projects/A12 Creative/briefs/<YYYY-MM-DD>_<from>_<slug>.md` (this name, without `.md`, is the job id), sets its own status to `Stopped at: waiting A12 job <id>`, and ends its sitting telling the owner: "Naye chat mein 'creative continue karo' boliye." Only when A12 is already past C0 and the job is a single piece may it continue in the same chat. A2's approved DESIGN HANDOFF (`ad-studio.md`, fields A to L) is accepted as the brief as it is (D = copy, E = words outside the image, J = the designer's freedom). The brief has:
-- `from:` the agent or module (A1, A2, A3, A5, A7, A10, A11, M8 and so on) and its run folder;
+- `from:` the agent or module (A1, A2, A3, A5, A7, A10, A11, A18, M8 and so on) and its run folder; A18's ad briefs also say that the image must carry the message with no caption and that A18 judges the rendered result blind, so return the actual files for that check;
 - `piece:` what it is (static ad, carousel, story, reel cover, thumbnail, banner, logo, cover photo, brochure, standee, web hero, icon set, animation, deck);
 - `channel and placement:` with the sizes the calling agent checked live (or "to check");
 - `stage, segment, job of the piece, CTA`;

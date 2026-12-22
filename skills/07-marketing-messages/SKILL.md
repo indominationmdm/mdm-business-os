@@ -19,6 +19,7 @@ The owner is usually a busy, non-technical Indian business owner who has done Mo
 | **O. Organic plan** | Four weeks of posts across the stages; week 1 written in full | `message-core.md` (stage formats), `formats.md` |
 
 **The method is Hemant's.** The method files carry his texts as written, each with a short note on how it is used inside this skill. Where two of his texts differ, the newer one leads: the Three-Chat Ad Studio (November 2026) over the drafting prompt (June 2026) and the marketing-copy kit (July 2026). Do not add outside copy frameworks (AIDA, PAS, StoryBrand and so on). What this skill adds is marked [added].
+**Ads that money will be spent on** [added 2026-12-23]: parts I, D and V teach the method in class. Before any of these ads gets ad money, the A18 Ad Creative agent (`a18-ad-creative-agent`) re-judges it with its blind panel and checklist; new paid creatives are made by A18 from customer truth cards. Module 7 stays the source of the message map.
 
 ## Which part first [added]
 
