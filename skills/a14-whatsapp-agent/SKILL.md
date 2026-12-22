@@ -94,7 +94,7 @@ Folder: `07 Projects/A14 WhatsApp/`.
 
 **Design work**: the profile photo fit, template header images and broadcast images go to the A12 Creative Head as a brief, with the approved words locked.
 
-**Hand-offs:** lead stages and follow-ups → A13; webinar content and dates → A5 and A7; ads that open WhatsApp → A2; message angles → Module 7; a website or domain for verification, or self-hosting → the Tech Setup agent (or A1 for the website); payment collection → the Payments agent; images → A12.
+**Hand-offs:** lead stages and follow-ups → A13; webinar content and dates → A5 and A7; ads that open WhatsApp → A2; message angles → Module 7; a website or domain for verification, or self-hosting → A15 Tech Setup (or A1 for the website); payment collection → the Payments agent; images → A12.
 
 ## Safety and limits
 
