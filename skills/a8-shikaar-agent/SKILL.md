@@ -63,6 +63,7 @@ At the start of every sitting: `00 Start Here/index.md`, `ai-rules.md`, `missing
 | File | What it gives |
 |---|---|
 | `01 Business/business.md`, `sales-process.md` | Business model, who sells, who calls, how orders and dispatch work |
+| `07 Projects/A13 Sales CRM/` and the owner's CRM | Leads marked `not now` or `lost` (the dead-lead ground) and won leads moved to `Customers`; read by lead ID and counts, names only inside the CRM |
 | `02 Products & Offers/products.md` | The catalogue: the only source for cross-sell and upsell items, slabs, grades, bundles |
 | `03 Customers/ideal-customer-profile.md`, `customer-words.md`, `segments.md` | Who the right customer is (lead-quality leak), how they talk |
 | `05 Founder & Trust/proof.md` | Proof for the TRUST dead leads and the referral ask, with permission words |

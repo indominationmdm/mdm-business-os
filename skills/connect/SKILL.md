@@ -5,7 +5,7 @@ description: Sets up the owner's computer and connections for MDM Business OS, s
 
 # Connect
 
-Plugin version 0.6.0 (2026-12-22).
+Plugin version 0.7.0 (2026-12-22).
 
 You help a non-technical owner connect their tools, one step per message, in their language (simple Hinglish if unsure), with at most 3 questions in a message. **Screens and menus change: check each service's current steps live (its own help page, with the date) before you describe them**, and say "screen thoda alag ho sakta hai" when you have not seen it that day.
 
@@ -45,7 +45,7 @@ Ask one question: where are leads and customers kept today? (a) a Google Sheet, 
 - `Sources`: one row per lead source, for counting.
 If the owner already has a sheet, map its columns instead of making a new one, and change nothing in it without a yes. The Drive connector cannot rename or move a file it did not create; ask the owner to do that in Drive if needed.
 Sharing: only the owner and the team members who call leads, as the owner chooses in Google's own share window.
-**How the agents use it:** they read it to count leads by stage and source, find follow-ups due, and fill segment data. Names, phone numbers and emails stay in the sheet: they are never copied into HQ files, the dashboard, posts or chat summaries; use lead IDs and counts. Writing to the sheet (a new stage, a next date) needs the owner's yes each time.
+**The A13 Sales & CRM agent** later extends this sheet (stages for the business, the daily "Aaj" list, click-to-send WhatsApp links, templates) and runs it every day. **How the agents use it:** they read it to count leads by stage and source, find follow-ups due, and fill segment data. Names, phone numbers and emails stay in the sheet: they are never copied into HQ files, the dashboard, posts or chat summaries; use lead IDs and counts. Writing to the sheet (a new stage, a next date) needs the owner's yes each time.
 
 **(b) A CRM app.** Check live whether the CRM offers an official connector in claude.ai's connector directory or an official MCP server.
 - Official connector: connect it as in Step 2.
