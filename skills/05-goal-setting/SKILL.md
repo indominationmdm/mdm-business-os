@@ -1,5 +1,5 @@
 ---
-name: 05-goal-setting
+name: "05-goal-setting"
 description: MDM Module 5, Goal Setting ("Goal Clarity to Goal Achievement"). Sets the yearly target with Hemant Vyas's class method (target type, current reality, Minimum / Committed / Stretched, the 7 Revenue Pools, Territory / Category / ICP lenses, the season-weighted month plan, leads and channels), breaks it down to each week, person and day, and runs a weekly tracking loop where the owner sends one message of numbers. Reads and writes the "Business HQ" folder; money stays in PRIVATE files. Use whenever someone says "goal setting karo", "target set karna hai", "is saal ka target", "target breakdown", "revenue pools", "leads kitni chahiye", "team ko daily target do", or wants to set, divide or track a sales target, even without naming the module. Also to continue ("goal setting continue karo"), for "weekly review karo" / "hafte ke numbers", "mahina close karo" and "quarter review karo".
 ---
 

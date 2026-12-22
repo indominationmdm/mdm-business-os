@@ -1,3 +1,8 @@
+# Dashboard page template
+
+The fixed design of the MDM dashboard. Copy everything inside the html code block below, exactly as it is, into `00 Start Here/Dashboard.html` (without the fence lines). Only the JSON between the `mdm-data` script tags changes for each business; the sample data in it is marked `"sample": true` and is always replaced.
+
+````html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -149,3 +154,5 @@ addEventListener('claude:export',e=>e.detail.setRows('#todos',T.map(t=>({'To-do'
 </script>
 </body>
 </html>
+
+````

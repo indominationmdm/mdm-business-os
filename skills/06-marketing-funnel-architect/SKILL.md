@@ -1,5 +1,5 @@
 ---
-name: 06-marketing-funnel-architect
+name: "06-marketing-funnel-architect"
 description: MDM Module 6, Marketing Funnel Architect, in Hemant Vyas's class method - SERVE (stuck-point map, the five steps, 20 ways, Now/Next/Later, SERVE Strategy Sheet, weekly SERVE loop), SHIKAAR (money already inside the business at zero ad spend - leak audit, wallet share, cross-sell and upsell, sleeping customers, dead leads, referrals, top 10, 15-day call calendar, sales team call pack) and FUNNEL (main and entry funnel from the ICP, the Funnel Playbook chapter, channels, messaging by stage, 90-day roadmap, alarms). Reads and writes the "Business HQ" folder. Use whenever someone says "funnel banao", "marketing plan banao", "kahan se customer aayenge", "kaunsa channel", "SERVE", "repeat order nahi aate", "Shikaar", "purane customers se business", "cross sell", "upsell", "sleeping customers", "dead leads", "referral kaise lein", even without naming the module. Also "module 6 continue karo", "SERVE loop review karna hai", "funnel review karo".
 ---
 

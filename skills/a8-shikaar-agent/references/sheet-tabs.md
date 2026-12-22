@@ -23,7 +23,7 @@ All in `07 Projects/A8 Shikaar/data-PRIVATE/`. Money in lakh (L) unless the colu
 
 | File | Columns | Notes |
 |---|---|---|
-| `1-market-share.csv` | category_size_Cr, category_source, way_used, my_turnover_Cr, turnover_source, next_year_target_Cr | One row. The calculator gives share, needed share, extra share |
+| `1-market-share.csv` | category_size_Cr, category_source, way_used, my_turnover_Cr, turnover_source, next_year_target_Cr | One row. The calculation rules (`shikaar-calc-rules.md`) gives share, needed share, extra share |
 | `2-relationship-file.csv` | id, customer, birthday, family_details, last_purchase, who_referred, feedback, notes, relationship_owner | Only what the customer shared; nothing on health, religion, caste or politics; no phone numbers |
 | `3-current-customers.csv` | id, customer, monthly_L, A_year_L, A_source, how_B, B_year_L, B_source, referrals_possible | A = what he buys from you in a year; B = his total category spend in a year |
 | `4-cross-sell-map.csv` | product (from products.md), then one column per customer ID | Each cell B (buys from me), O (buys from someone else), N (no need), or blank |

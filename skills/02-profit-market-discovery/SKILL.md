@@ -1,5 +1,5 @@
 ---
-name: 02-profit-market-discovery
+name: "02-profit-market-discovery"
 description: MDM Module 2, Profit Market Discovery. Finds which customer group each product or service line should focus on, and which to stop chasing, with Hemant Vyas's class method - past clients grouped into segments, 3 gates (pain, money, expertise), 6 scored questions, then LOCK, TEST 30 days or NOT FOR US, ending in a Focus Map. Reads and writes the business's "Business HQ" folder; three short sittings, then the owner calls 5 clients. Use whenever someone says "profit market discovery", "PMD", "mera profitable market dhoondho", "kis customer pe focus karun", "kaunsa segment best hai", "focus map banao", or asks which customers, product line or vertical to focus on, even without naming the module. Also to continue ("profit market discovery continue karo"), to read client-call notes in the Inbox ("inbox check karo", "call notes daal diye"), or for the 90-day review.
 ---
 

@@ -1,5 +1,5 @@
 ---
-name: 09-one-to-many-selling
+name: "09-one-to-many-selling"
 description: MDM Module 9, One-to-Many Selling (Event, Seminar and Webinar Mastery), in Hemant Vyas's class method. Chooses the right event for the business (Teach, Show, Meet, Celebrate or Partner, with whose room, now or later and the format), writes the Event Brief with the target math done backwards, the reach plan and the Before-During-After plan, and for a Teach event writes the full 100 Crore Sales Pitch on his December template - agenda setup, four mistakes with solutions and proof, own story, future pacing, the No-Brainer Offer with bonuses and price anchoring, testimonials and objections - then the slide deck, run-sheet and the event review with 48-hour follow-up. Reads and writes the Business HQ folder. Use whenever someone says "event plan banao", "webinar karna hai", "seminar", "masterclass", "dealer meet", "customer meet", "sales pitch banao", "100 crore pitch", "pitch deck", "webinar ki PPT", "event review karo", even without naming the module. Also "module 9 shuru karo" and "event continue karo".
 ---
 

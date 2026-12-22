@@ -1,5 +1,5 @@
 ---
-name: 07-marketing-messages
+name: "07-marketing-messages"
 description: MDM Module 7, Marketing Messages, in Hemant Vyas's class method. Builds the message map (his four clears - Clear ICP, Clear Promise, Clear CTA, Clear Flow; the "so that" ladder; one message per awareness stage, matched to the Module 6 funnel), then writes the copy with his VBC Three-Chat Ad Studio (image ad concepts, exact copy, approval, design handoff with an image prompt, video scripts, design check), channel copy with his marketing-copy kit (WhatsApp, follow-up, status, caption, email) and a 4-week organic content plan. Reads and writes the "Business HQ" folder. Use whenever someone says "marketing message", "ad banao", "ad copy likho", "video script", "reel script", "WhatsApp message likho", "follow-up message", "caption likho", "email likho", "content plan", "kya post karein", "copywriting", even without naming the module. Also "module 7 continue karo" and "ad ka result dekho".
 ---
 

@@ -1,5 +1,5 @@
 ---
-name: 08-marketing-collaterals
+name: "08-marketing-collaterals"
 description: MDM Module 8, Marketing Collaterals. Builds the 17 marketing and sales collaterals of Hemant Vyas's MDM Marketing Collateral Playbook from the business's Business HQ folder, content first and then a print-ready design - company profile, product or service descriptions, short and detailed case studies, how-to reports, brand stationery, social media profiles, testimonials, objection solver sheet, calling scripts, qualifying questions, sales kit, work folio, result proof, selling script, closing kit and leave-behinds. Proof is collected, never written. Use whenever someone says "collateral banao", "company profile banao", "brochure", "case study likho", "testimonial collect karna hai", "visiting card", "Instagram bio", "calling script", "qualifying questions", "objection ka jawab", "sales kit", "rate card", "portfolio", "closing lines", "leave behind", or names a collateral by number, even without naming the module. Also "module 8 collaterals shuru karo" and "collaterals continue karo".
 ---
 

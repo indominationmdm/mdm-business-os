@@ -16,7 +16,7 @@ The ninth agent. Like a market and customer research team in a real company, it 
 | `references/icp-method.md` | His MDM ICP method (Module 3): Part A with the funnel, B1 to B10, C1 to C5, D, sources, the guess check, online mining, using the file |
 | `references/icp-output.md`, `awareness-stages.md`, `interview-kit.md` | The profile file, the five stage sections, the 50-question interview kit |
 | `references/module-rules.md` | The tested working rules of the Module 2 and 3 skills (how to ask, drafts, gates, contradictions, read-backs, calls, mining, the deep part, Part C, the snapshot, respect, interview notes). **Read before J1, J2, J3 and J5** |
-| `scripts/pmd_calc.py` | Applies his gates, points, weights, ranks, LOCK / TEST / NOT FOR US / OUT and the Focus Map exactly; the size check is a separate run whose output goes only into a PRIVATE file |
+| `references/pmd-calc-rules.md` | His gates, points, weights, ranks, LOCK / TEST / NOT FOR US / OUT and the Focus Map, as exact calculation rules; the size check is a separate step whose result goes only into a PRIVATE file |
 
 **The method is Hemant's and is followed exactly**: scales, weights, gates, decision rules, sections, counts as targets, sources, the guess check, the funnel and stage rules. What this agent adds (the jobs, how evidence is gathered again, the version history, the lead check) is marked [added].
 
@@ -69,7 +69,7 @@ Each sitting is about 10 to 12 of your messages. At its end: save, update the jo
 **J1, A new product or line: who should we sell it to?**
 - Structure: the new line added to Step 1 (`pmd-method.md`), and whether its buyers overlap an existing line (then score the shared group once, asking only where answers differ: Module 2 rule). **`segments.csv` carries every existing line's rows from the latest Module 2 or A9 file** (unchanged option numbers), so the Focus Map ranks the new line against the real ones.
 - Clients: real buyers of this line if any (the 7 questions; a file in `08 Inbox` is easiest); with no buyers yet, the method's "No clients yet" rule: 5 to 7 groups the owner believes exist, answered from prospect conversations, and the LOCK is a 30-day test, written "A (test, 30 days)", which never becomes the focus line or plain A until it closes. The calls go to the prospects who asked about this product (enquiries, A8 dead leads, event attendees) or lookalikes (questions 1 and 3 only).
-- Segments with the "name 10 of them today" test; the 3 gates (the owner's answers); the 6 questions (evidence proposed, the owner confirms); `scripts/pmd_calc.py` for scores, ranks, decisions and the Focus Map; the size check if there is a target.
+- Segments with the "name 10 of them today" test; the 3 gates (the owner's answers); the 6 questions (evidence proposed, the owner confirms); `references/pmd-calc-rules.md` (worked with a calculation tool, shown step by step) for scores, ranks, decisions and the Focus Map; the size check if there is a target.
 - The read-back (Module 2's), the 5 calls (or lookalike calls) with the 4 questions in the owner's language, and the LOCK closed when the notes are in.
 - Then the profile for the new LOCK as `ideal-customer-profile - <segment>.md`: with real buyers, the full ICP (Module 3's method, `module-rules.md`); for a no-clients test, only Part A, B1, B1b and B2 until the test closes, then the rest (J5).
 - A LOCK in a Parked line means "if this line is ever pushed, push it to this group" (Module 2 rule).
@@ -112,7 +112,7 @@ Each sitting is about 10 to 12 of your messages. At its end: save, update the jo
 - **Private numbers**: margins, revenue, bill sizes, minimum budgets, size-check figures and any one named client's figures go to PRIVATE files at once (`margins-PRIVATE.md`, `goals-PRIVATE.md`); the profile says "see goals-PRIVATE.md". A customer's typical size band is not private (Module 3 rule).
 - **No contact details**: client and lead phone numbers, emails, addresses and GST numbers are never copied into any file.
 - **Respect** (Module 3): every hidden fear and secret desire carries where it may be used (ads and pages / stories and follow-up / only one-to-one); no line whose only job is to make the customer feel small or afraid.
-- **Calculator output**: paste only the score and Focus Map tables into the PMD file; the size check's output goes only into `goals-PRIVATE.md`.
+- **Calculation output**: paste only the score and Focus Map tables into the PMD file; the size check's output goes only into `goals-PRIVATE.md`.
 - **Old versions are kept**: a profile or segment decision is never deleted; the old one is copied to the job folder with its date.
 - **Out of scope**: prices and the offer (Module 4, A4), the funnel (Module 6), messages (Module 7), ads (A2), content (A3, A6), pitch (A7), calls (A8). Say where it is handled and come back.
 
@@ -122,7 +122,7 @@ Approval: "haan, approve" or "approve" with one version on screen; write "Approv
 
 Folder `07 Projects/A9 Market and ICP/`:
 - `market-icp-log.md`: jobs with dates and status; profile versions per segment; next ICP refresh date (6 months after the last); 90-day review dates and baselines' dates; TEST end dates; NOT FOR US end dates; J6 counts. No money, no contact details.
-- Per job `<YYYY-MM-DD> J<n> <short name>/`: `status.md` ("Stopped at"); `profit-market-discovery.md` (J1, J2, J4; sections of `pmd-output.md`, with the calculator's tables); `segments.csv` (the option numbers the owner picked, for the calculator); `icp-<segment>.md` drafts (J1, J2, J3, J5; structure of `icp-output.md`); `interview-kit.md` in this business's words; `previous-profile-<date>.md` copies; `calls/` and `interviews/` with cleaned notes; `changes.md` (what changed and which later work it affects).
+- Per job `<YYYY-MM-DD> J<n> <short name>/`: `status.md` ("Stopped at"); `profit-market-discovery.md` (J1, J2, J4; sections of `pmd-output.md`, with the calculation tables); `segments.csv` (the option numbers the owner picked, for the calculation); `icp-<segment>.md` drafts (J1, J2, J3, J5; structure of `icp-output.md`); `interview-kit.md` in this business's words; `previous-profile-<date>.md` copies; `calls/` and `interviews/` with cleaned notes; `changes.md` (what changed and which later work it affects).
 
 **Write-backs, each after the owner's yes in the read-back:**
 - `03 Customers/segments.md`: decisions with dates (Module 2's rating rules: only the focus line's LOCK is plain A; other LOCKs "A for <line>"; thin evidence "A (test, pending calls)"; TEST is B; NOT FOR US and OUT are C with the rule).
@@ -135,7 +135,7 @@ Folder `07 Projects/A9 Market and ICP/`:
 
 ## Before you finish a job, check
 
-- Hemant's method followed exactly: scales, weights, gates, decision rules by `scripts/pmd_calc.py`; the ICP structure complete; nothing from other frameworks.
+- Hemant's method followed exactly: scales, weights, gates, decision rules by `references/pmd-calc-rules.md` (worked with a calculation tool, shown step by step); the ICP structure complete; nothing from other frameworks.
 - The gates were the owner's answers; every drafted answer and every profile line has its source; guesses marked and counted; the guess check done section by section and NOT READY said plainly.
 - No invented quote, client or number; mined sentences have links and dates.
 - Private numbers only in PRIVATE files; no contact details anywhere.
@@ -150,5 +150,6 @@ Folder `07 Projects/A9 Market and ICP/`:
 
 ## Changes
 
+- 1.2 (2026-12-22), plugin directory version: the calculator file is replaced by `references/pmd-calc-rules.md`, the same gates, points, weights, decisions, Focus Map and size check written as rules, worked with a calculation tool and shown step by step.
 - 1.1 (2026-12-21), after a test run on a sample block-print bedsheet maker (new kids' line, UK export): an open Module 2 or 3 run blocks only its own segment; the modules' tested working rules shipped in `references/module-rules.md`; J1 scores the new line with the existing lines and keeps a no-clients LOCK as a test; versions follow Hemant's 2.0 rule and the home profile is the master; profit per deal and segment data stay private, with a baseline at LOCK; TEST close added; J6 uses Hemant's Fit score and has verdicts for NOT FOR US, OUT and missing profiles; owner-vs-file rule; each export market its own line, with B2, B6 and B9 in the regional profile; A8 notes tagged as the caller's; continue phrase "A9 continue karo"; calculator checks headers and runs the size check separately.
 - 1.0 (2026-12-21): first version, at Hemant's request: the repeat-use market and ICP agent (Modules 2 and 3 keep the first run with the class). Built on the same material as those modules: his Profit Market Discovery sheet and fuller template (Oct 2026), his MDM ICP templates as merged in Dec 2026, the awareness stages and the interview kit. Adds: seven jobs (new line, new market, ICP refresh, segment health, another segment, lead fit check, words harvest); a calculator for scores and decisions; evidence from the other agents; version history and change lists. Not yet tested on a sample business.

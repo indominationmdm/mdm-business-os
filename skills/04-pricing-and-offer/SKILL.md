@@ -1,5 +1,5 @@
 ---
-name: 04-pricing-and-offer
+name: "04-pricing-and-offer"
 description: MDM Module 4, Pricing and Offer. For the ideal customer locked in Module 2 and profiled in Module 3, works out the market gap, the competitors' offers, the competitive advantage, the customer's ROI, unit economics with LTV and CAC, the price, the margin, the revenue model and the discount rule, then builds the offer on Hemant Vyas's No-Brainer Offer (7 principles) and plans a small price test. Reads and writes the business's "Business HQ" folder; all money numbers stay in PRIVATE files. Use this whenever someone says "pricing karo", "price kitna rakhun", "offer banao", "no-brainer offer", "mera margin kitna hai", "CAC nikalo", "LTV", "unit economics", "competitor ka offer dekho", "discount policy", or wants to set or fix their price or offer, even without naming the module. Also use it to continue ("pricing continue karo") or to read the results of a price test.
 ---
 

@@ -1,5 +1,5 @@
 ---
-name: 03-ideal-customer-profiling
+name: "03-ideal-customer-profiling"
 description: MDM Module 3, Ideal Customer Profiling. Builds the full ideal customer profile for the segment Module 2 locked, with Hemant Vyas's MDM ICP templates - setup and funnel, avatar and minimums, fit criteria, customer words bank, empathy map, current to desired state, NDPFFO, buying behaviour, perception, offer and proof, keywords, the five awareness-stage sections and the snapshot, every line sourced and guess-checked. Reads and writes the "Business HQ" folder, mines customers' words online, and gives the 50-question client interview kit. Use whenever someone says "ICP banao", "ideal customer profile", "customer persona", "mera customer kaun hai", "avatar banao", "empathy map", "NDPFFO", "awareness stages", even without naming the module. Also to continue ("ICP continue karo"), to add client interviews ("interview notes daal diye", "inbox check karo"), or to profile another locked segment.
 ---
 

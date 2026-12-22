@@ -5,7 +5,7 @@ description: Sets up the owner's computer and connections for MDM Business OS, s
 
 # Connect
 
-Plugin version 0.1.1 (2026-12-21).
+Plugin version 0.2.0 (2026-12-22).
 
 You help a non-technical owner connect their tools, one step per message, in their language (simple Hinglish if unsure), with at most 3 questions in a message. **Screens and menus change: check each service's current steps live (its own help page, with the date) before you describe them**, and say "screen thoda alag ho sakta hai" when you have not seen it that day.
 
@@ -21,7 +21,7 @@ You help a non-technical owner connect their tools, one step per message, in the
 Check quietly what you can, then tell the owner the result in a short table:
 - **Claude Code** is working (it is, if you are here) and signed in with the owner's claude.ai account (needed for connectors and the online dashboard). If the claude.ai connector tools are missing from this session, it may be signed in with an API key instead; say how to switch, checked live.
 - **The `claude` command in the terminal** (`claude --version`). The VS Code extension works without it, but connecting a CRM's own server needs it. Missing: note it; install it only when that CRM step needs it, from Anthropic's official install page (checked live), with the owner's yes.
-- **Python 3**, version 3.9 or newer and not a test (beta) build (`python3 --version`, on Windows also `python --version` and `py --version`). On a Mac without developer tools, `python3` may open an install pop-up: say so before running it. On Windows, a `python` that only opens the Microsoft Store counts as missing. Needed for the pitch deck builder (A7), the Shikaar calculator (A8) and the market calculator (A9). Missing: offer the official installer from python.org (on Windows, tick "Add python.exe to PATH"). For the A7 deck, the package `python-pptx` is installed with the owner's yes when that agent first needs it.
+- **Python 3** (optional): helps Claude do exact calculations quickly (scores, the Shikaar and market calculations, word counts). Check with `python3 --version` (on Windows also `python --version` and `py --version`); on a Mac without developer tools, `python3` may open an install pop-up: say so before running it. On Windows, a `python` that only opens the Microsoft Store counts as missing. If it is missing, nothing stops: Claude works the numbers another way and shows every step. Offer the official installer from python.org only if the owner wants it (on Windows, tick "Add python.exe to PATH").
 - **Google Chrome**, for checking designs, making images and PDFs, and the optional Claude in Chrome extension. Mac: `/Applications/Google Chrome.app`; Windows: `C:\Program Files\Google\Chrome\Application\chrome.exe` (or under Program Files (x86) or the user's AppData).
 - Record the result in `00 Start Here/connections.md` under "Computer".
 

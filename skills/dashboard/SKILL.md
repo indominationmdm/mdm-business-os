@@ -5,13 +5,13 @@ description: Builds and refreshes the owner's MDM dashboard - one page with the 
 
 # Dashboard
 
-Plugin version 0.1.1 (2026-12-21).
+Plugin version 0.2.0 (2026-12-22).
 
 One page the owner can open any time to see where the business stands. Two copies of the same page:
 - **Local**: `00 Start Here/Dashboard.html` in the HQ. Opens by double-click in any browser, works without internet (the fonts fall back to system fonts).
 - **Online**: a private Claude artifact in the owner's claude.ai account (only the owner can see it until they share it themselves). Its link is kept in `00 Start Here/dashboard-link.md`.
 
-The page design is fixed: `assets/dashboard-template.html` in this skill. Only the data changes.
+The page design is fixed: the html code block in `references/dashboard-template.md` in this skill. Only the data changes.
 
 ## Steps
 
@@ -29,7 +29,7 @@ The page design is fixed: `assets/dashboard-template.html` in this skill. Only t
    ```
    Do not include `"sample"`. Agent status: a roadmap agent row `in progress` is `active` here, `done` or `paused` is `paused`. Dates always YYYY-MM-DD.
 3. **What never goes on the dashboard**, in any field (task, note, missing item, activity line): money figures of any kind (revenue, margins, budgets, prices, ad spend, ₹ amounts), anything from a PRIVATE file, the names, phone numbers or emails of customers, leads, patients or anyone giving a testimonial, passwords or keys, health or personal details of anyone. Rewrite such text with roles, IDs and counts ("Permission for one customer's testimonial", "3 leads to call").
-4. **Write the local page**: copy `assets/dashboard-template.html` to `00 Start Here/Dashboard.html` the first time. Every time, replace only the JSON between `<script id="mdm-data" type="application/json">` and its `</script>` with the new JSON, written with every `</` as `<\/`. Keep the rest of the file as it is.
+4. **Write the local page**: the first time, copy the html code block of `references/dashboard-template.md` exactly (without the fence lines) to `00 Start Here/Dashboard.html`, and check the copy starts with `<!DOCTYPE html>` and ends with `</html>`. Every time, replace only the JSON between `<script id="mdm-data" type="application/json">` and its `</script>` with the new JSON, written with every `</` as `<\/`. Keep the rest of the file as it is.
 5. **Publish or update the online copy**, if the Claude artifact tools are available in this session (tools named like `publish_files`, `publish_version`, `get_artifact`):
    - First time: read the artifact server's guide (the pages topic) once, then publish `00 Start Here/Dashboard.html` as the page (with the tool that publishes files, serve it `as` `index.html`), titled "<Business name> MDM dashboard", icon "chart". Write the returned link, slug and version in `00 Start Here/dashboard-link.md`, and give the owner the link once with one line: only they can see it; they can open it on the phone in the Claude app or browser.
    - Later: read the slug and version from `dashboard-link.md` (or `get_artifact`), republish the same file with that slug and base version, and save the new version. On a conflict, read the live version and retry once.

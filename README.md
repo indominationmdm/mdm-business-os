@@ -24,7 +24,7 @@ In the Claude Code chat, run these two lines one by one:
 /plugin install mdm-business-os@in-domination
 ```
 
-Then restart VS Code, open your Business HQ folder (or any folder, for a new business), and type **shuru karo**.
+Then restart VS Code, open your Business HQ folder (or any folder, for a new business), and type **shuru karo**. When the HQ is set up, the Coach keeps a short `CLAUDE.md` file in it, so the Coach greets you each time you open that folder.
 
 Updates: in `/plugin`, open Marketplaces, choose `in-domination` and turn on auto-update. Or run `/plugin marketplace update in-domination` when the team announces a new version.
 
@@ -33,18 +33,19 @@ If you installed the MDM skills earlier from zip files, ask Claude to move the o
 ## What it needs on the computer
 
 - Claude Code, signed in with your claude.ai account (for connectors and the online dashboard).
-- Python 3 for three calculators and the pitch deck builder (the Connect skill checks and helps).
+- Python 3 is optional: it helps Claude work numbers exactly and quickly; without it Claude works them another way and shows every step.
 - Google Chrome (recommended) for design checks and image or PDF export.
 
 ## What this plugin runs, sends and fetches
 
-- **Session hook**: when a Claude Code session starts, a single `echo` prints a short note telling Claude to act as the MDM Coach only if the open folder is a Business HQ folder. It runs nothing else and sends nothing.
-- **Local Python scripts** (run on your computer, offline, with `python3 -I`): `skills/a8-shikaar-agent/scripts/shikaar_calc.py`, `skills/a9-market-icp-agent/scripts/pmd_calc.py` (calculators that read CSV files in your HQ folder) and `skills/a7-100cr-pitch-agent/scripts/build_deck.py` (builds an HTML slide deck). They make no network calls.
-- **Google Chrome in headless mode** (local) to check page layouts and export images or PDFs of files the skills create.
+- **No hooks, no scripts, no MCP server, no API keys.** The plugin is skills (instructions for Claude), five sub-agents and reference files.
+- **Files in your HQ folder**: Claude reads and writes Markdown, CSV and HTML files in your own Business HQ folder on your computer, including a short `CLAUDE.md` that brings the Coach in when the folder is opened.
+- **Calculations**: Claude works numbers with its own tools (for example a short calculation it writes and runs on your computer, or a spreadsheet formula) and shows the working. Nothing is sent anywhere for this.
+- **Google Chrome in headless mode** (optional, local) to check page layouts and save PDFs or images of files the skills create.
 - **Web search and web pages**: Claude's own web search and fetch tools, used to research your business, competitors and current platform rules. Only public information is searched; your private files are never sent to search.
 - **Your own connected accounts**: Google Drive, Sheets, Gmail, Calendar, Canva or your CRM, only after you connect them yourself through claude.ai connectors or your CRM's official connector. Nothing is sent, posted or changed there without your yes.
 - **Claude artifacts**: the dashboard is published as a private artifact in your own claude.ai account. It holds no money figures, customer names or phone numbers.
-- No other servers, no analytics, no tracking. The plugin ships no MCP server and no API keys.
+- No other servers, no analytics, no tracking.
 
 ## Privacy
 
