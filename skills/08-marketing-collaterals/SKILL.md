@@ -121,6 +121,8 @@ Folder: `07 Projects/08 Marketing Collaterals <YYYY-MM>/`.
 - Approved text unchanged in the design; the QR link exact.
 - Status file and write-backs done only after the owner's yes.
 
+**Design work** [added 2026-12-22]: the design of every collateral once its content is approved are made with the A12 Creative Head (`a12-creative-head`): write a brief as its "The job brief" section says, with the approved copy locked; this agent keeps the strategy, the copy and the channel's rules. After writing the brief, set `Stopped at: waiting A12 job <id>`, end the sitting, and tell the owner to say "creative continue karo" in a new chat; A12 writes the final's path back here and resets `Stopped at`.
+
 ## Safety and limits
 
 - This skill writes and designs files. It never posts, never changes a social profile, never sends anything to a customer, never prints or orders, and never spends money (boosts, printing, gear: the owner decides).

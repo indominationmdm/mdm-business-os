@@ -111,6 +111,8 @@ Tell the owner the PRIVATE file stays private.
 - `00 Start Here/missing-info.md`: missing proof, collaterals to make, guests to confirm, "to verify" rules.
 - `00 Start Here/index.md`, "Agents" section: one line "Event agent: see 07 Projects/A5 Events/all-events.md, updated <date>", and "event continue karo".
 
+**Design work** [added 2026-12-22]: invites, posters, banners, standees, slides and event creatives are made with the A12 Creative Head (`a12-creative-head`): write a brief as its "The job brief" section says, with the approved copy locked; this agent keeps the strategy, the copy and the channel's rules. After writing the brief, set `Stopped at: waiting A12 job <id>`, end the sitting, and tell the owner to say "creative continue karo" in a new chat; A12 writes the final's path back here and resets `Stopped at`.
+
 ## Safety and limits
 
 - This agent never books a venue, pays a vendor, buys ads or gifts, sends an invite or a message, calls anyone, or announces a guest. It plans, writes and checks; the owner and their team act.

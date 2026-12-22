@@ -165,6 +165,8 @@ Folder: `07 Projects/A7 Pitch <YYYY-MM-DD> <short name>/`.
 - `00 Start Here/index.md`, "Agents" section: "Pitch agent: <event> <status> <date>", the path, and "pitch continue karo".
 - If the event came from the A5 Event agent, note in its `offer-and-pitch.md` that the pitch is in this folder (owner's yes); Module 8's selling script (#15) can now be arranged from this pitch; say so once.
 
+**Design work** [added 2026-12-22]: the deck's visual design (A7 keeps the slide content and `deck-build.md`) is made with the A12 Creative Head (`a12-creative-head`): write a brief as its "The job brief" section says, with the approved copy locked; this agent keeps the strategy, the copy and the channel's rules. After writing the brief, set `Stopped at: waiting A12 job <id>`, end the sitting, and tell the owner to say "creative continue karo" in a new chat; A12 writes the final's path back here and resets `Stopped at`.
+
 ## Safety and limits
 
 - This agent never sends a message, posts, sets up a payment link, makes a QR through an online service, buys a tool, or runs the event; the owner and their team act. It teaches, writes, designs, checks and plans.

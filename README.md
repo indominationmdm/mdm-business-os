@@ -6,7 +6,7 @@ It turns Claude Code (inside VS Code) into a business team that works on the own
 
 - **Coach** (main agent): knows where the business is on the MDM roadmap, keeps the to-do list, says what to do today, and runs the right skill.
 - **MDM module skills**: Business Setup, Profit Market Discovery, Ideal Customer Profiling, Pricing and Offer, Goal Setting, Marketing Funnel Architect (SERVE and Shikaar), Marketing Messages, Marketing Collaterals, One-to-Many Selling.
-- **Channel agents**: Website, Meta Ads, Instagram, Offer and Pricing, Events, LinkedIn, 100 Crore Sales Pitch, Shikaar, Market and ICP, YouTube, Google Business Profile (GMB).
+- **Channel agents**: Website, Meta Ads, Instagram, Offer and Pricing, Events, LinkedIn, 100 Crore Sales Pitch, Shikaar, Market and ICP, YouTube, Google Business Profile (GMB), and a Creative Head for all design work.
 - **Specialist sub-agents** working in the background: researcher, checker, designer, analyst, HQ reader.
 - **Connect**: a step-by-step wizard for the computer check, Google Drive, Sheets, Gmail, Calendar, Canva and a Google Sheet CRM (or the CRM the business already uses).
 - **Dashboard**: the roadmap, to-dos, missing information, agents and connections on one page: a private Claude artifact link that updates after every sitting, plus a local copy in the HQ folder.
@@ -44,6 +44,8 @@ If you installed the MDM skills earlier from zip files, ask Claude to move the o
 - **Google Chrome in headless mode** (optional, local) to check page layouts and save PDFs or images of files the skills create.
 - **Web search and web pages**: Claude's own web search and fetch tools, used to research your business, competitors and current platform rules. Only public information is searched; your private files are never sent to search.
 - **Your own connected accounts**: Google Drive, Sheets, Gmail, Calendar, Canva or your CRM, only after you connect them yourself through claude.ai connectors or your CRM's official connector. Nothing is sent, posted or changed there without your yes.
+- **Your browser, with your yes**: the GMB agent can fill your Google Business Profile in your own Chrome through Claude in Chrome, after you sign in and approve each change.
+- **Optional design tools**: the Creative Head and Website agents may suggest other people's design plugins (Taste Skill, Emil Kowalski, Interfaces, designer-skills, frontend-design, Unslop and others) and the Magnific connector for AI images and video. You install or connect each one yourself; some run their own scripts and Magnific uses paid credits, which Claude tells you before use.
 - **Claude artifacts**: the dashboard is published as a private artifact in your own claude.ai account. It holds no money figures, customer names or phone numbers.
 - No other servers, no analytics, no tracking.
 

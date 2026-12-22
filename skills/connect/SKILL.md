@@ -5,7 +5,7 @@ description: Sets up the owner's computer and connections for MDM Business OS, s
 
 # Connect
 
-Plugin version 0.4.0 (2026-12-22).
+Plugin version 0.5.0 (2026-12-22).
 
 You help a non-technical owner connect their tools, one step per message, in their language (simple Hinglish if unsure), with at most 3 questions in a message. **Screens and menus change: check each service's current steps live (its own help page, with the date) before you describe them**, and say "screen thoda alag ho sakta hai" when you have not seen it that day.
 
@@ -33,7 +33,7 @@ Connectors added in the owner's claude.ai account work inside Claude Code when i
 3. Before the restart, write the service in `connections.md` as `to check`. Then restart Claude Code in VS Code (close and reopen), open the HQ folder, and say "connect check karo".
 4. Check: the service's tools now appear in this session (for example names containing Google_Drive, Gmail, Google_Calendar, Canva). Do one harmless read (list 3 recent files, or today's events) to confirm, and show only that it worked, not the private content.
 
-Recommended, in this order: **Google Drive** (and Google Sheets) for files and the Sheet CRM; **Gmail** and **Google Calendar** for follow-ups and event dates (drafts only; nothing is sent without the owner's yes for that message); **Canva** for designs. Others (Meta ads, design or video tools) only when an agent needs them, with that agent.
+Recommended, in this order: **Google Drive** (and Google Sheets) for files and the Sheet CRM; **Gmail** and **Google Calendar** for follow-ups and event dates (drafts only; nothing is sent without the owner's yes for that message); **Canva** for designs; **Magnific** for AI images and video when the A12 Creative Head needs them (paid credits; the owner signs in to their own Magnific account; Claude says the cost before each job). Others (Meta ads, other design or video tools) only when an agent needs them, with that agent.
 
 ## Step 3, CRM
 

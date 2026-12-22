@@ -159,7 +159,7 @@ Output `posts/<YYYY-MM-DD>_<slug>.md`; a row in `weekly-log.csv` with columns `w
 - **Proof**: a Google review is public; quoted word for word in posts or elsewhere with the reviewer's first name and initial at most, and only if `proof.md` does not limit it. Results, before-and-after and named clients only with the permission written in `proof.md`. Regulated businesses: no review is copied to `proof.md` or quoted in posts unless the G0 regulator check allows testimonials, and even then with no treatment or case detail.
 - **Posts**: no phone numbers in the text, no links unrelated to the business, no prices except from `products.md`, offers only real ones with their end date, nothing misleading; Google's posts policy checked live.
 - **Regulated businesses**: the council or regulator rules read at G0 apply to every field, post and reply; no cure or result promise, no before-and-after where not allowed, no patient or client detail.
-- **Images**: real photos of the business's own place, people, work and products. AI images only for a post's illustration that does not pretend to be real work, never of the premises, team, results, certificates or another brand's logo.
+- **Images**: real photos of the business's own place, team, work and products on the profile itself (Google's photo policy expects real photos of the business; checked live). Post images may be AI-made under the A12 Creative Head rules (`a12-creative-head`); design production goes through A12.
 - **Data**: reviewers and enquirers are never named in these files (their words go to `customer-words.md` anonymised); customer phone numbers never. The owner's screenshots are read in chat and not saved into the HQ; numbers from them may go into the logs.
 
 Approval: "haan, approve" or "approve" with one version on screen; a bulk approval covers only the items named. Write "Approved: <item> V<n>" in chat and in the item's file. A change after approval is a new version. Publishing in Chrome needs this approval for that exact text.
@@ -185,6 +185,8 @@ Folder: `07 Projects/A11 GMB <YYYY-MM>/` (with `locations/<short name>/` for sev
 ## Tools it may suggest
 
 Each one only after the owner's yes, with any cost checked on the day: Google Business Profile in Search and Maps, and the Google Maps app; GMB Everywhere (free Chrome extension, for competitors' categories); Localo or a similar local-rank tool (paid; the owner's choice); Canva for the logo, cover and post images; a printed review QR card or standee; a Claude scheduled task that reminds the owner of the weekly post and review replies.
+
+**Design work** [added 2026-12-22]: the logo and cover images, post images and the review QR card are made with the A12 Creative Head (`a12-creative-head`): write a brief as its "The job brief" section says, with the approved copy locked; this agent keeps the strategy, the copy and the channel's rules. After writing the brief, set `Stopped at: waiting A12 job <id>`, end the sitting, and tell the owner to say "creative continue karo" in a new chat; A12 writes the final's path back here and resets `Stopped at`.
 
 ## Safety and limits
 
