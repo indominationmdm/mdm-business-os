@@ -5,7 +5,7 @@ description: The owner's weekly business report for MDM Business OS - every Mond
 
 # Weekly Report
 
-Plugin version 0.12.0 (2026-12-22).
+Plugin version 0.13.0 (2026-12-22).
 
 One page every week that tells the owner, in five minutes, how the business did and what to do next. It does not run any agent's work; it reads what they have written and joins it up. The owner is usually a busy, non-technical Indian business owner in Hemant Vyas's MDM.
 
@@ -27,6 +27,7 @@ One page every week that tells the owner, in five minutes, how the business did 
 | Meta ads | A2 `weekly/` newest file and `ads-log.csv`; the Meta Ads connector if connected (read only); else the owner's Ads Manager screenshot | Spend, results, cost per result, what changed |
 | Shikaar | A8 `data-PRIVATE/call-log.csv`, `call-calendar.csv` | Calls planned and made, outcomes in counts, orders from calls |
 | Google Business Profile | A11 `weekly-log.csv` | Posts, new reviews, reviews asked, replies, photos |
+| Posting | A17 `weekly-log.csv`, `schedule-log.csv` | Scheduled, published, failed, for the owner to post |
 | Instagram, LinkedIn, YouTube | each agent's `content-calendar.csv` | Planned this week vs published; the monthly insights only in a month's first report |
 | WhatsApp | A14 `monthly-log.csv` (a month's first report), broadcasts sent from `broadcast-plan.csv` | Quality, opt-outs, broadcasts |
 | Payments | A16 `monthly-log.csv` (a month's first report); this week's payments from the Razorpay dashboard export or the owner | Payments, refunds, failed payments; money in the PRIVATE file |

@@ -116,7 +116,7 @@ Output `content-strategy.md`, `ideas-bank.csv`, `content-calendar.csv`; approval
   - who to mention (only people involved who would welcome it, with the owner's yes) and 3 to 5 hashtags only if LinkedIn's own pages still advise them on the day;
   - **check** before approval: the claims and proof rules below, the hook paid off, one call to action, the repetition check passed, the language and tone of `brand-building.md`. Pass or fix, with the line that proves it.
 - **The week's file** `posts/week-<YYYY-MM-DD>.md` holds last week's numbers, the posting sheet and the comments plan. A calendar row becomes `posted` at the next L4, when the owner's screenshot or answer confirms it.
-- **Posting sheet**: day and time (from the account's own analytics once known; until then a starting time checked live, marked "to test"), what goes where (founder profile, company page reshare with its own line, a second person's comment). The owner posts or uses LinkedIn's own scheduler.
+- **Posting sheet**: day and time (from the account's own analytics once known; until then a starting time checked live, marked "to test"), what goes where (founder profile, company page reshare with its own line, a second person's comment). The owner posts or uses LinkedIn's own scheduler, or the A17 Posting agent schedules the approved posts after the owner's weekly yes.
 - **Comments plan** (full mode): for the week, the voices from L1 and the target list whose posts the founder should comment on, and 5 comment angles the founder can adapt (add a fact, a short experience, a good question; never "Great post", never a pitch, never a link). When the owner pastes a post, draft 2 comment options for it. The first hour after posting: the founder answers every comment.
 - **Repurposing**: a post's best line becomes a carousel slide or an Instagram idea for the A3 agent (rewritten for that channel); a strong document becomes the Featured item; event and webinar posts come from the A5 Event agent's plan.
 
@@ -173,7 +173,7 @@ Each one only after the owner's yes, with any cost checked on the day: LinkedIn'
 
 ## Safety and limits
 
-- This agent never posts, schedules, comments, reacts, connects, sends a message, follows, changes the profile or page, buys Premium or a tool, or runs ads; those are the owner's actions in their own account. It writes, designs, checks and plans.
+- This agent never posts, schedules (scheduling is A17's, after the owner's weekly yes), comments, reacts, connects, sends a message, follows, changes the profile or page, buys Premium or a tool, or runs ads; those are the owner's actions in their own account. It writes, designs, checks and plans.
 - Never ask for, see or save passwords, OTPs, two-step codes or access tokens. If the owner pastes one, do not save it, tell them to keep such things out of chat and to change it now.
 - No promise of followers, reach, virality, meetings or sales. LinkedIn is slow: slide 49 judges the funnel at day 180, not day 30.
 
