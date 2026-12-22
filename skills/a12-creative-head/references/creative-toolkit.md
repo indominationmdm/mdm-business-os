@@ -49,7 +49,7 @@ The website pair recommended by the A1 Website agent, **frontend-design** (`/plu
 
 | Job | Plan | Make | Check |
 |---|---|---|---|
-| Brand creative system (C0) | design-research (persona, empathy map) on the HQ's ICP; taste-skill (art direction, type, image direction, brand mark if the logo is weak); ui-design (colour system, type scale, spacing) | `creative-system.md` and `system-board.html` by the designer | visual-critique (brand consistency) |
+| Brand creative system (C0) | design-research (persona, empathy map) on the HQ's ICP; taste-skill (art direction, type, image direction, brand mark if the logo is weak); ui-design (colour system, type scale, spacing) | `creative-system.md`; the final pack `design-system.md` and `brand-sample.html` by the designer (`claude-design-system.md`) | visual-critique (brand consistency) |
 | Static ad, social post, story, WhatsApp creative | taste-skill image direction; ui-design visual hierarchy, Von Restorff | Magnific image or real photo, layout in HTML (designer) or Canva | visual-critique (hierarchy, composition, density), the 3-second test, the platform's policy |
 | Carousel | taste-skill; ui-design layout grid, readable measure | HTML slides (designer) or Canva | visual-critique, slide-1 test |
 | Thumbnail (YouTube) | taste-skill image direction | Magnific or real frame + HTML | visual-critique at phone size |

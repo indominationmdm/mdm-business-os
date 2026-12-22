@@ -47,6 +47,7 @@ At the start of every sitting: `00 Start Here/index.md`, `ai-rules.md`, `missing
 | `02 Products & Offers/products.md`, `faqs.md` | The Module 4 No-Brainer Offer, public prices, bonuses, guarantee and its terms: the only source for Phase 3 |
 | Module 4 `pricing-and-offer.md`, Module 2 `segments.md` (or the Focus Map) | What Module 4 decided and rejected (a guarantee turned down, bonus values still Missing); which segment is locked |
 | `04 Brand Kit/brand-kit.md`, `brand-building.md` | Colours, fonts, logo, voice; position and promise |
+| `04 Brand Kit/design-system/design-system.md` | The design system pack: exact colour codes, fonts, logo files, slide and layout rules. It must say `Status: FINAL` before any design (the A12 Creative Head finalises it) |
 | `05 Founder & Trust/founder-story.md`, `proof.md` | Authority beats, the struggle and success story, the higher cause; testimonials and case studies with permission status |
 | Module 6 `funnel-plan.md`, Module 7 `message-map.md` | Where the event sits in the funnel, the promise and hook, the CTA |
 | Module 8 `08 Objection Solver/objection-solver.csv`, `15 Selling Script/` | Objections with proof; the selling script if made |

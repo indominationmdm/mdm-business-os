@@ -60,6 +60,7 @@ At the start of every sitting: `00 Start Here/index.md`, `ai-rules.md`, `missing
 | `03 Customers/customer-words.md` | Customers' exact words, with source: the first source for hooks |
 | `02 Products & Offers/products.md`, `faqs.md` | The offer, public price, terms, guarantee, delivery: the only source for offer facts |
 | `04 Brand Kit/brand-building.md`, `brand-kit.md` | Position, promise, messaging pillars; voice, words to use and avoid; colours, fonts, logo rules |
+| `04 Brand Kit/design-system/design-system.md` | The design system pack: exact colour codes, fonts, logo files, slide and layout rules. It must say `Status: FINAL` before any design (the A12 Creative Head finalises it) |
 | `05 Founder & Trust/proof.md`, `founder-story.md` | Proof with attribution and permission; the founder's credentials |
 | `01 Business/sales-process.md` and Module 6 `funnel-plan.md` | The funnel pair, doors, rooms, channels, the real next step and destination of each |
 | `06 Assets/assets-index.md` | Real photos, logo files, product shots the design can use |

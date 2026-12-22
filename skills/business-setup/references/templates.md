@@ -26,6 +26,10 @@ Create exactly this structure. Names must match for every business, because othe
   04 Brand Kit/
     brand-building.md
     brand-kit.md
+    design-system/
+      design-system.md
+      logos/
+      fonts/
   05 Founder & Trust/
     founder-story.md
     proof.md
@@ -83,7 +87,8 @@ One home file per fact. Other files point to the home file; they do not repeat t
 | The ideal customer in depth: who they are, pains, fears, desires, how they buy | `03 Customers/ideal-customer-profile.md` |
 | The position, the one idea, the promise, messaging pillars, discount rule, brand decisions | `04 Brand Kit/brand-building.md` |
 | Buying moments: the confirmed list and the one to lead with (the ICP keeps the trigger moments as found and points here) | `04 Brand Kit/brand-building.md`, section 2 |
-| Colours, fonts, logo versions, photo style, tone of voice rules | `04 Brand Kit/brand-kit.md` |
+| Brand feel, colour names and choices, photo style, tone of voice rules | `04 Brand Kit/brand-kit.md` |
+| Exact design values: colour codes and roles, fonts and sizes, logo files, corners, shadows, spacing, buttons, cards, forms, image style, slide rules | `04 Brand Kit/design-system/design-system.md` |
 | Customers' own words: praise, complaints, objections | `03 Customers/customer-words.md` |
 | Testimonials that may be shown, proof numbers, awards, client names | `05 Founder & Trust/proof.md` |
 | Rules on what must never be said, claimed or shown | `00 Start Here/ai-rules.md` |
@@ -119,7 +124,7 @@ Talk to the owner in <their language>, simply, a few questions at a time.
   | 3 | Products, services and offers | `02 Products & Offers/products.md`, `faqs.md` |
   | 4 | Customers: the ideal customer profile, segments, their words | `03 Customers/ideal-customer-profile.md`, `segments.md`, `customer-product-matrix.md`, `customer-words.md` |
   | 5 | Positioning and competition | `01 Business/competitors.md`; the position itself in `04 Brand Kit/brand-building.md` |
-  | 6 | Brand: position, promise, proof, message (brand building); logo, colours, fonts, voice (brand kit) | `04 Brand Kit/brand-building.md`, `brand-kit.md` |
+  | 6 | Brand: position, promise, proof, message (brand building); logo, colours, fonts, voice (brand kit); exact design values (design system pack) | `04 Brand Kit/brand-building.md`, `brand-kit.md`, `design-system/design-system.md` |
   | 7 | Founder, team and trust | `05 Founder & Trust/` (both files) |
   | 8 | Asset library | `06 Assets/assets-index.md` |
   | 9 | Customer journey and sales system | `01 Business/sales-process.md` |
@@ -155,7 +160,7 @@ Business: <name> | Last updated: <YYYY-MM-DD> | Updated by: Claude with <owner's
 1. Read index.md first, then only the files the task needs.
 2. Use only facts from this folder. Never invent prices, claims, testimonials, numbers or product features.
 3. Only facts tagged Verified may be used as claims in public material. Facts tagged Owner's claim, Owner's retelling, Unverified or Missing must not be used as claims: ask the owner, and list what you could not use.
-4. Follow 04 Brand Kit/brand-building.md for what the brand stands for and says (position, promise, proof, pillars), and 04 Brand Kit/brand-kit.md for voice, language and look. A section of brand-building.md marked DRAFT is not approved: do not build public material on it.
+4. Follow 04 Brand Kit/brand-building.md for what the brand stands for and says (position, promise, proof, pillars), and 04 Brand Kit/brand-kit.md for voice, language and look. Every design uses the exact values in 04 Brand Kit/design-system/design-system.md; while its status is DRAFT, a design is marked provisional and the A12 Creative Head finalises the pack first. A section of brand-building.md marked DRAFT is not approved: do not build public material on it.
 5. Files with PRIVATE in the name are for strategy only. Never put their contents in anything public.
 6. Always show a draft first. Do not publish, deploy, send, or spend ad budget without the owner's clear approval for that specific action.
 7. Never store passwords, OTPs, API keys, logins or bank details in this folder.
@@ -261,7 +266,26 @@ The brand strategy: the one idea, position, promise, proof, personality, message
 The kit that carries the strategy. How the business wants to be seen, the messaging pillars and the position are in `brand-building.md`, not here.
 
 
-The feeling the brand should give at first sight (the owner's choice, in a few words) · Logo (files in 06 Assets/Logo; versions available: full, icon, one-colour, editable file; usage do's and don'ts only if the owner or designer has any) · Colours (name, hex if known, CMYK if they print and the designer or printer gave it, where used, colours to avoid) · Fonts (heading, body, the font feel the owner chose, any Hindi or regional script) · Visual style (photo style chosen and what photos must never look like, mood, brands they like, what they dislike in their industry's ads) · How ads, posts and print should look (photos or graphics, how much text, owner's face or product in front) · The owner in creatives, if they appear (photos, how to show them, do's and don'ts) · Voice (personality in 3 or 4 words, language, formality; tone of voice rules: three or four, each with an "aise bolte hain" and an "aise nahi" line, approved by the owner) · Words we use / never use · Tagline · Never claim or show: point to `ai-rules.md` · How to stay on-brand: a short checklist for AI and design tools (colours to use, the voice in one line, must-dos, never-dos)
+The feeling the brand should give at first sight (the owner's choice, in a few words) · Logo (files in 06 Assets/Logo, design copies in design-system/logos; versions available: full, icon, one-colour, editable file; usage do's and don'ts only if the owner or designer has any) · Colours (the names and the choice in words, where used, colours to avoid; codes, roles and CMYK: see `design-system/design-system.md`) · Fonts (the font feel the owner chose, any Hindi or regional script; font names, files and sizes: see `design-system/design-system.md`) · Visual style (photo style chosen and what photos must never look like, mood, brands they like, what they dislike in their industry's ads) · How ads, posts and print should look (photos or graphics, how much text, owner's face or product in front) · The owner in creatives, if they appear (photos, how to show them, do's and don'ts) · Voice (personality in 3 or 4 words, language, formality; tone of voice rules: three or four, each with an "aise bolte hain" and an "aise nahi" line, approved by the owner) · Words we use / never use · Tagline · Never claim or show: point to `ai-rules.md` · How to stay on-brand: a short checklist for AI and design tools (colours to use, the voice in one line, must-dos, never-dos)
+
+## 04 Brand Kit/design-system/design-system.md
+
+The design system pack: every exact value a designer or a design tool (Claude Design, Canva, Magnific, the designer sub-agent) needs, decided **before** any design is made, so that every post, ad, page, brochure and deck looks like the same brand. Exact codes and sizes live only here; `brand-kit.md` keeps the owner's choices in words and points here.
+
+At the top: `Status: DRAFT` (business-setup fills what is known) or `Status: FINAL V<n>, approved by owner on <date>` (only the A12 Creative Head sets FINAL, at its C0), and one line "Claude Design: not made / made on <date> as '<name>' / not available on this plan".
+
+Sections, each value with Verified, Unverified or Missing:
+1. **Colours**: a table of name, hex, role (primary, secondary, accent, background, surface, text, muted text, border, success, warning, error), where it is used and roughly how much (for example 60 / 30 / 10), the text-on-background pairs that are easy to read, CMYK only if a printer or designer gave it, colours never to use.
+2. **Fonts**: heading font, body font, and the Hindi or regional script font if the brand writes in one; for each, the Google Fonts name or the file name in `fonts/` and its licence (free for business use, bought, or unknown); weights used; a size scale for phone, web, print and slides; line height.
+3. **Logo files**, kept in `logos/`: full colour, icon or symbol, light version for dark backgrounds, dark version for light backgrounds, one-colour; SVG where it exists, else a PNG with a transparent background of at least 1000 px. For each: available or Missing. Clear space, minimum size, backgrounds it may sit on, never-dos (stretch, recolour, shadow, busy photo behind it).
+4. **Shapes and parts**: corner radius (sharp, soft, round, with a number), shadows (none, light, strong), borders, a spacing scale, buttons (main and second: colour, text style, shape), cards, form fields, icon style (line or filled, stroke).
+5. **Images**: photo style, AI-image style (the look and the prompt words for Magnific), illustration style if any, what images must never look like.
+6. **Slides and decks**: size 16:9; layouts for the title slide, a section slide, a content slide, a numbers or chart slide, a quote or testimonial slide, the closing slide with the call to action; most words on a slide; where the logo and the footer sit.
+7. **Layout and motion**: grid and margins for phone and web, where text sits on photos, how much movement (none, gentle, lively).
+8. **Do and don't**: five or six of each, plus the avoid list (category clichés, generic AI looks).
+9. **Brand sample page**: `brand-sample.html` in this folder, made by the A12 Creative Head at C0. It shows everything above on one page (colour swatches with codes, the fonts in English and the brand's script, logo on light and dark, buttons, a card, a form, a sample post, a sample slide). It is the file Claude Design reads best.
+
+Business-setup creates this file as DRAFT, fills sections 1, 2, 3 and 5 from the owner's brand-kit answers, writes "decided by the Creative Head at C0" in sections 4, 6, 7, 8 and 9, and adds the missing logo and font files to `missing-info.md`. It never invents a code: colours read from a logo stay Unverified until the owner or their designer confirms them.
 
 ## 05 Founder & Trust/founder-story.md
 

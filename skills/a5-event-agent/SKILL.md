@@ -54,6 +54,7 @@ At the start of every sitting: `00 Start Here/index.md`, `ai-rules.md`, `missing
 | `02 Products & Offers/products.md`, `faqs.md` | What the event sells, price, real guarantees and deadlines |
 | `03 Customers/ideal-customer-profile.md`, `customer-words.md`, `segments.md` | Who comes, their pain in their words, what they want, where they are found, whether they are bigger, equal or smaller |
 | `04 Brand Kit/brand-building.md`, `brand-kit.md` | Promise, proof, buying moments, voice, colours, fonts, logo for invites and branding |
+| `04 Brand Kit/design-system/design-system.md` | The design system pack: exact colour codes, fonts, logo files, slide and layout rules. It must say `Status: FINAL` before any design (the A12 Creative Head finalises it) |
 | `05 Founder & Trust/proof.md`, `founder-story.md` | Testimonials and results with permission status; the founder's story for the stage |
 | `02 Products & Offers/margins-PRIVATE.md`, Module 4's `pricing-numbers-PRIVATE.md`, `01 Business/goals-PRIVATE.md` | Profit per sale, repeat, years, for the value maths |
 | Module and agent folders in `07 Projects/` (04, 06, 07, 08, 09, A2, A3, A4) | Offer, funnel, messages, collaterals, the event pitch and deck, ads and Instagram, any event offer |

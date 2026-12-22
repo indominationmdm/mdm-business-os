@@ -5,7 +5,7 @@ description: MDM Module 8, Marketing Collaterals. Builds the 17 marketing and sa
 
 # 08 Marketing Collaterals
 
-Skill version 1.1 (2026-12-11). Changes are listed at the end.
+Skill version 1.2 (2026-12-22). Changes are listed at the end.
 
 The owner is usually a busy, non-technical Indian business owner in Hemant Vyas's Market Domination Mastery (MDM). Module 8 (Strong Foundation) includes the 17 marketing collaterals. This skill builds them with the owner, from the HQ, in Hemant's method:
 
@@ -45,6 +45,7 @@ At the start of every sitting: `00 Start Here/index.md`, `ai-rules.md`, `missing
 | `01 Business/business.md`, `competitors.md` | Snapshot and public contact details, what makes us different and its proof status |
 | `02 Products & Offers/products.md`, `faqs.md` | Products, public prices, the Module 4 offer and guarantee: the only source for #02, #12 rate card, #16 options |
 | `04 Brand Kit/brand-building.md`, `brand-kit.md` | Position, promise, voice; colours, fonts, logo rules. If `brand-building.md` is missing, use the tagline in `brand-kit.md` and Module 7's `message-map.md`, and add a `missing-info.md` row for Module 8 branding |
+| `04 Brand Kit/design-system/design-system.md` | The design system pack: exact colour codes, fonts, logo files, slide and layout rules. It must say `Status: FINAL` before any design (the A12 Creative Head finalises it) |
 | `05 Founder & Trust/founder-story.md`, `proof.md` | The start story, the founder's line on the future; testimonials, case studies, numbers, clients, awards, each with permission status |
 | `01 Business/sales-process.md`, Module 6 `funnel-plan.md` and `sales-team-call-pack.md` | Lead sources and call points (#10 openers), the 0-2-5 follow-up, scripts already made for existing customers |
 | Module 7 `message-map.md` | The promise, the CTA per stage, words to use and avoid |
@@ -86,7 +87,8 @@ Approval: "haan, approve", "approve" or "theek hai, approve" with one version on
 ## Design [changed]
 
 Hemant's D1 to D6 (working method, section 6), done in Claude Code like this:
-- D1 assets: from `06 Assets` first; ask only for what is missing (one table): colours and fonts if not in `brand-kit.md`, the business's phone, WhatsApp, email and address if not in `business.md`, the QR link, the photos. The QR link must be one the owner can edit later (a form or call-booking link). [added] After the owner's yes and **before designing**, save colours, fonts and logo notes to `brand-kit.md`, and the contact details and the QR link (a row "Enquiry form link") to `business.md`. Still missing after the table: no design; give the copy with page-by-page layout notes (Hemant).
+- D0 design system pack [added 1.2]: before any design, `04 Brand Kit/design-system/design-system.md` must say `Status: FINAL` (colours, fonts, logo files, print CMYK, layouts). If it is DRAFT or missing, send a brief to the A12 Creative Head to finalise it first; the content can still be written and approved meanwhile.
+- D1 assets: from `06 Assets` first; ask only for what is missing (one table): colours and fonts if not in the design system pack, the business's phone, WhatsApp, email and address if not in `business.md`, the QR link, the photos. The QR link must be one the owner can edit later (a form or call-booking link). [added] After the owner's yes and **before designing**, save colours, fonts and logo notes to the design system pack (marked DRAFT for the Creative Head to finalise), and the contact details and the QR link (a row "Enquiry form link") to `business.md`. Still missing after the table: no design; give the copy with page-by-page layout notes (Hemant).
 - D2 format from the playbook (company profile: A4, 8 pages, fixed sequence; sales kit: readable on a phone).
 - D3 a 3-line design direction, approved.
 - D4 cover and one inner page first, then the rest after approval.
@@ -109,7 +111,7 @@ Folder: `07 Projects/08 Marketing Collaterals <YYYY-MM>/`.
 - `03 Customers/customer-words.md`: real customer lines found while collecting proof.
 - `01 Business/sales-process.md`: the call points and which script each uses (#10), where the qualifying questions are asked (#11), the closing kit's steps (#16).
 - `02 Products & Offers/faqs.md`: objection replies the owner approves as public answers (#08), marked as approved by the owner, in a separate message after the content approval.
-- `04 Brand Kit/brand-kit.md` and `01 Business/business.md`: as in Design, D1.
+- `04 Brand Kit/design-system/design-system.md` and `01 Business/business.md`: as in Design, D1.
 - `00 Start Here/missing-info.md`: proof to collect, photos to shoot, permissions to ask, brand kit gaps.
 - `00 Start Here/index.md`, "Modules" section: "Module 8, Marketing Collaterals: <n> of 17 final <date>", the path, and "collaterals continue karo".
 
@@ -133,5 +135,6 @@ Folder: `07 Projects/08 Marketing Collaterals <YYYY-MM>/`.
 
 ## Changes
 
+- 1.2 (2026-12-22): D0, the design system pack must be final before design; colours and fonts are saved to the pack, not `brand-kit.md`.
 - 1.1 (2026-12-11), after a full test run: one path when the brand kit or contact details are missing (D1 table, saved to `brand-kit.md` and `business.md` before designing); "not asked" permission status; time-limited offer check; missing logo box; statuses "final (no design)" and "final, logo to add"; versioned design files and separate content / design approval; photo paths re-checked after copying; empty proof pages merged; quotes keep their language; approval words; the next collateral defined; `brand-building.md` fallback; adapter notes aligned.
 - 1.0 (2026-12-11): first version. Built on Hemant's MDM Marketing Collateral Playbook (19 Nov 2026) and his vbc-marketing-collaterals skill v1.0 with its project prompt. Changes from his skill: works from the Business HQ instead of project uploads; the five questions asked once per business and saved in their home files; missing facts as one table; the six-point check as pass / fix with evidence instead of a score; design as print-ready HTML with a QR box; proof permission used for every business; write-backs to the HQ. Not yet tested on a sample business.

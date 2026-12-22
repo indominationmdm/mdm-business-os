@@ -53,6 +53,7 @@ At the start of every sitting: `00 Start Here/index.md`, `ai-rules.md`, `missing
 |---|---|
 | `03 Customers/ideal-customer-profile.md`, `customer-words.md`, `segments.md` | Who the content is for, pains and desires per segment (Hemant's topic source), objections, their words for hooks; awareness stages |
 | `04 Brand Kit/brand-building.md`, `brand-kit.md` | Position, promise, proof, messaging pillars, buying moments, tone rules ("sounds like us"), photo style, colours, fonts, logo versions, Instagram language |
+| `04 Brand Kit/design-system/design-system.md` | The design system pack: exact colour codes, fonts, logo files, slide and layout rules. It must say `Status: FINAL` before any design (the A12 Creative Head finalises it) |
 | `02 Products & Offers/products.md`, `faqs.md` | The only source for prices, offers, guarantees and deadlines; FAQ answers |
 | `01 Business/business.md`, `sales-process.md`, `competitors.md` | Handles, links, contact, areas served, how enquiries are handled, competitors and the category crowd |
 | `05 Founder & Trust/proof.md`, `founder-story.md` | Testimonials and results with permission status; the founder's story for to-camera reels |

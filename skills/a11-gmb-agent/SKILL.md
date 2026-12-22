@@ -53,6 +53,7 @@ At the start of every sitting: `00 Start Here/index.md`, `ai-rules.md`, `missing
 | `02 Products & Offers/products.md`, `faqs.md` | The only source for services, products, prices, offers and guarantees; FAQ answers |
 | `03 Customers/ideal-customer-profile.md`, `customer-words.md`, `segments.md` | Who searches, their words and language, which areas they live or work in |
 | `04 Brand Kit/brand-building.md`, `brand-kit.md` | Position, promise, proof, tone, logo, colours, language |
+| `04 Brand Kit/design-system/design-system.md` | The design system pack: exact colour codes, fonts, logo files, slide and layout rules. It must say `Status: FINAL` before any design (the A12 Creative Head finalises it) |
 | `05 Founder & Trust/proof.md`, `founder-story.md` | Reviews and results with permission status; the start year |
 | Module and agent run folders in `07 Projects/`: `02 Profit Market Discovery`, `06 Marketing Funnel Architect`, `07 Marketing Messages` (content-calendar.csv), `A1 Website`, `A3 Instagram`, `A4 Offers`, `A5 Events`, `A8 Shikaar` | The locked segment, the Capture funnel plan, approved messages and posts already planned, the website's NAP and landing page, approved images, current offers and events, the customer list's review asks |
 | `06 Assets/assets-index.md` and the photo folders | Real photos of the outside, inside, team, work and products |

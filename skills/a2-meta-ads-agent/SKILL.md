@@ -46,6 +46,7 @@ At the start of every sitting: `00 Start Here/index.md`, `ai-rules.md`, `missing
 |---|---|
 | `03 Customers/ideal-customer-profile.md`, `customer-words.md` | Who to target, pains, objections, words for hooks; the awareness stage from Module 3's stage sections or Module 7's message map, if they exist |
 | `04 Brand Kit/brand-building.md`, `brand-kit.md` | Promise, proof, buying moments, the pause rule (stop pushing ads when orders exceed capacity); colours, fonts, voice, photo style, ad language |
+| `04 Brand Kit/design-system/design-system.md` | The design system pack: exact colour codes, fonts, logo files, slide and layout rules. It must say `Status: FINAL` before any design (the A12 Creative Head finalises it) |
 | `02 Products & Offers/products.md`, `faqs.md` | The only source for prices, offers, guarantees and deadlines in ads |
 | `01 Business/business.md`, `sales-process.md`, `competitors.md` | Contact details, links, areas served, how enquiries are handled, competitors and the category crowd |
 | `05 Founder & Trust/proof.md`, `founder-story.md` | Testimonials and results with permission status; the founder for 15-second to-camera ads |

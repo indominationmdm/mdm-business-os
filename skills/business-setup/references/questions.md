@@ -95,6 +95,9 @@ If the voice was filled from the owner's documents, read it back in one or two l
 - Logo file: ask them to put it in `06 Assets/Logo`; if they keep such files in their own folders, ask where it is instead. Which versions exist [added 1.7]: the full logo, a small icon or symbol (for a profile picture or favicon), a one-colour version (for stamps, embroidery, a dark background), and the editable file (AI, CDR, SVG or PDF). Record each as available or Missing.
 - Printing: do they print (visiting cards, brochures, boxes, banners)? If yes, the CMYK codes of the colours come from the designer or printer; record them if known, else Missing. Do not convert hex to CMYK yourself and call it final.
 - Does the owner (or a family or team member) appear in the ads and posts? If yes: which photos to use, how they should be shown (clothes, setting, expression), and any do's and don'ts.
+- Design files [added 1.8]: ask for the logo as SVG or a transparent PNG and, if a designer made it, a light and a dark version; copy them into `04 Brand Kit/design-system/logos/`. Fonts: if they already use a font, its name, or the font files from their designer (into `design-system/fonts/`), and whether it is free for business use or bought. If they have none, do not ask them to choose sizes, corners or shadows: the Creative Head decides those at its C0.
+
+**Then: the design system pack** [added 1.8]. Create `04 Brand Kit/design-system/design-system.md` as DRAFT (`references/templates.md`): put the colour codes, font names, logo files and image style decided above into it, mark the rest "decided by the Creative Head at C0", and tell the owner in one line: "Design shuru hone se pehle Creative Head yeh pack poora karke final karega, taaki har design ek jaisa dikhe."
 
 ## Part 6: Founder & Trust
 
