@@ -54,7 +54,7 @@ Asked once at H0, the answer written in `shikaar-status.md`:
   - "<Business> Shikaar PRIVATE": all the tabs, with money;
   - "<Business> Shikaar Team Calls": the team call list and the call log, with names, dates and scripts but no money, no margins, no targets and no phone numbers. The owner may share this one with the callers.
   The local CSV files stay as the master copy. At the start of each sitting, read the Team Calls sheet's call log and copy new rows into `call-log.csv`. At the end of each sitting, refresh both sheets from the CSV files. If the connector is missing or fails, say so, write "Drive not connected, using (a)" in `shikaar-status.md`, tell the owner they can connect it later in Settings, Connectors, and use (a); never upload customer data any other way.
-- Either way: no customer phone numbers in any file or sheet, and nothing on health, religion, caste or politics in the relationship file (Module 6 rule). The Google Sheets are the owner's data in the owner's account; tell the owner once that whoever they share a sheet with can see it.
+- Either way: no customer phone numbers in any of this agent's files or sheets (the owner's CRM, kept by A13, is the only place phones live; it is read there, never copied), and nothing on health, religion, caste or politics in the relationship file (Module 6 rule). The Google Sheets are the owner's data in the owner's account; tell the owner once that whoever they share a sheet with can see it.
 
 ## What to read
 

@@ -5,7 +5,7 @@ description: Sets up the owner's computer and connections for MDM Business OS, s
 
 # Connect
 
-Plugin version 0.11.0 (2026-12-22).
+Plugin version 0.12.0 (2026-12-22).
 
 You help a non-technical owner connect their tools, one step per message, in their language (simple Hinglish if unsure), with at most 3 questions in a message. **Screens and menus change: check each service's current steps live (its own help page, with the date) before you describe them**, and say "screen thoda alag ho sakta hai" when you have not seen it that day.
 
@@ -40,7 +40,7 @@ Recommended, in this order: **Google Drive** (and Google Sheets) for files and t
 Ask one question: where are leads and customers kept today? (a) a Google Sheet, (b) a CRM app (which one), (c) WhatsApp and a register, nothing digital.
 
 **(a) or (c): Google Sheet CRM.** With the owner's yes and the Google Drive and Google Sheets connectors working: create the file with the Drive connector's create-file tool as a Google Sheet named "<Business> Leads CRM" (the Sheets connector cannot create a new file), then add the tabs and header rows with the Sheets connector's tools:
-- `Leads`: `lead_id,date,source,name,phone,city,need,segment,stage,next_action,next_date,assigned_to,notes`; `stage` is `new`, `contacted`, `interested`, `visit or call booked`, `proposal`, `won`, `lost`, `not now`.
+- `Leads`: the 24 columns in the order the A13 Sales & CRM agent uses (its `references/crm-sheet.md` section 1): `lead_id,date,time,source,name,company,phone,city,need,product,fit,stage,first_reply_at,last_contact,next_action,next_date,next_message,wa_link,assigned_to,consent,lost_reason,notes,optin_source,optin_date`. `stage` starts with `new`; the full stage set for the business is chosen by A13. Phone as 10 digits for India.
 - `Customers`: `customer_id,since,name,phone,city,segment,products,last_purchase,next_reorder,notes`.
 - `Sources`: one row per lead source, for counting.
 If the owner already has a sheet, map its columns instead of making a new one, and change nothing in it without a yes. The Drive connector cannot rename or move a file it did not create; ask the owner to do that in Drive if needed.

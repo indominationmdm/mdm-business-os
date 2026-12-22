@@ -2,7 +2,7 @@
 
 # How this text is used inside the skill
 
-- This is sitting S (setup) of the Meta Ads agent: the Business Portfolio, Page, ad account, dataset and pixel, WhatsApp connection, payment, and the known blockers. Followed as written: find where the owner is, verify the current steps live, one step at a time, warn about the currency and time-zone lock before the ad account is created.
+- This is sitting S (setup) of the Meta Ads agent: the Business Portfolio, Page, ad account, dataset and pixel, WhatsApp connection, payment, and the known blockers. Followed as written: find where the owner is, verify the current steps live, one step at a time, warn about the currency and time-zone lock before the ad account is created. Before the WhatsApp connection, read `07 Projects/A14 WhatsApp/whatsapp-status.md` if it exists: which number is on the app and which on the API decides what to connect.
 - "Hand off to meta-ads-vsl" = use `media-buying.md` in this skill.
 - The owner does every click in their own account. Claude never asks for or sees a password, OTP or card detail.
 
