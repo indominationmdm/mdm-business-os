@@ -9,7 +9,9 @@ Combine three things and write one line per idea ("The viewer sees… and feels�
 - an **emotion** chosen for the action (`emotions.md`),
 - a **lens** (below).
 
-Work truth card by truth card. For each, try several lenses and both directions of the emotion journey. Then do one more pass with the rule "none of these may look like an ad in this category". Write all ideas in `ideas.md`, unjudged. Quantity first: the first ideas are the common ones.
+Before generating, read A2's `competitor-ads.md` (refresh it in the Ad Library if it is older than 30 days) and take A2's angles as inputs, not limits.
+
+Work truth card by truth card. The lenses are prompts to look differently, **not quotas**: never fill a grid of truth × lens, and never force every lens. Then do a **free pass** with no lens at all and the rule "none of these may look like an ad in this category"; at least a third of all ideas come from the free pass. Write all ideas in `ideas.md`, unjudged. Quantity first: the first ideas are the common ones.
 
 ## 2. The lenses (ways to show the situation)
 
@@ -24,26 +26,26 @@ Choose the lens that makes **this** truth understood fastest. Never rotate lense
 - **Dual coding**: a simple diagram, timeline, chart, checklist or flow drawn with the words, so the eye gets the idea and the mind gets the reason.
 - **Pop-culture analogy**: an archetype everyone knows from films, cricket, TV, folk tales or festivals, recreated as an original scene (no stills, faces, names or dialogues of real films or people).
 - **The unexpected object**: something out of place that makes the eye stop and the mind ask why.
-- **The customer's own words as the image**: their exact line, shown where they would say or see it.
+- **The customer's thought as the image**: their words rewritten as the viewer's own thought, placed where they would think it; never a real quote, review or chat screenshot unless `proof.md` permits that exact use.
 - **Proof made visible**: a real result, process or detail of the business shown, not told (only from `proof.md` and the owner's real photos).
-- **Thumbnail logic**: one face, one emotion, one object, high contrast, almost no words, the way a strong video thumbnail works.
+- **Thumbnail thinking**: ask how the idea would read as a small, fast image where a strong video thumbnail wins attention; a question to test an idea, not a look to copy.
 
 A lens is not a format. Two ideas using the same lens must still be different ideas.
 
 ## 3. Kill (most ideas die here)
 
-1. **The market check**: open the Meta Ad Library (web fetch, else Claude in Chrome with the owner's yes, else the owner's screenshots) for 5 to 10 competitors and the category's search words in India. Note, with the date, what is commonly run (scenes, claims, looks). Kill every idea that is already common there.
+1. **The market check**: from A2's `competitor-ads.md`, refreshed if needed in the Meta Ad Library (it usually needs Claude in Chrome with the owner's yes, or the owner's screenshots; a plain web fetch rarely loads it) for 5 to 10 competitors and the category's search words in India. Note, with the date, what is commonly run (scenes, claims, looks). For a **cold room**, kill every idea that is already common there, because it will not stop anyone. For **warm and hot rooms**, a real-product or proof image may stay if its angle or moment is not the category's.
 2. **The concept log**: kill what repeats an earlier argument or scene of this business (`concept-log.csv`).
 3. **Competitor swap**: kill what would work with a competitor's logo.
 4. **Decoding**: kill what needs thinking to understand.
 5. **Truth**: kill what needs proof the business does not have.
 6. **Policy**: kill what Meta's rules would reject (checked live).
 
-Write the reason next to each killed idea in `ideas.md`. Usually 8 to 10 survive.
+Write the reason next to each killed idea in `ideas.md`. Usually 6 to 10 survive.
 
-## 4. Panel and shortlist
+## 4. Screening and shortlist
 
-Run the concept panel on the survivors (`judging.md`, part 2). Show the owner the passed ones as a table: idea in one line, emotion journey, lens, truth card, panel result. The owner picks 3 to 5 for one test set, at least two emotion families and different scenes. The owner's taste is welcome; the panel's reasons are shown so taste does not overrule a clear fail.
+Screen the survivors (`judging.md`, part 3). Show the owner those that survive screening as a table: idea in one line, emotion journey, lens, truth card, screening result. The owner picks 3 to 5 for one test set, at least two emotion families and different scenes. The owner's taste is welcome; the judges' reasons are shown so taste does not overrule a clear fail.
 
 ## 5. When ideas stay weak
 
