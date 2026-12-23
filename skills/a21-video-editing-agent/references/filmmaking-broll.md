@@ -35,7 +35,7 @@ Static, pan, tilt, push-in (rising importance), pull-out (reveal, ending), follo
 
 ### 1.4 Composition [established]
 1. Eyes on the upper third line. For horizontal interviews, subject on a vertical third, not dead centre. In 9:16 centre framing is usually right; keep eyes near the top third.
-2. Headroom small. In close-ups a slight crop of the top of the head is normal. Too much empty space above the head is the most common amateur fault.
+2. Headroom small: about 10 to 15% of the frame height above the head in a medium shot, 0 to 5% in a close-up, where a slight crop of the top of the head is normal [reported, one creator; calibrate]. Too much empty space above the head is the most common amateur fault.
 3. Look room: more space on the side the person looks or moves toward.
 4. Depth: foreground, midground, background layers (a jar soft in front, hands in the middle, shop behind). Subject 1.5 to 3 m from the wall.
 5. Clean background: nothing growing out of the head, no bright window behind the face, no clutter that fights the brand.
@@ -108,18 +108,23 @@ Share of face vs B-roll by type:
 | Founder story | Face-led (the person is the story) | Old photos, old places, family, early product |
 | Business story | 20 to 50% face | B-roll led (50 to 80%), interview voice over it |
 
-**Claude execution (the B-roll map), routed by line role.** Method from the B-Roll Finder skill's idea of routing each beat instead of keyword-matching, in our words. From the transcript, tag every sentence with its role before choosing any shot:
+**Claude execution (the B-roll map): the One Job Rule.** Method from the B-Roll Finder skill's idea of routing each beat instead of keyword-matching, and the "no job, no picture" rule from Alex's video-editing course, both in our words. From the transcript, tag every sentence with its job before choosing any shot. Every picture that goes on screen (B-roll, graphic, document, inserted photo, AI shot or drawn insert) carries the job tag of its line. A picture with no job is cut (QC 2.14).
 
-| Role | What the line does | Allowed pictures |
+| Job tag | What the picture does | Allowed pictures |
 |---|---|---|
-| `proof` | Makes a claim about this business: a product, the place, a process, a number, a result, a customer, a review, an award | **Only real footage and assets of this business:** the owner's footage, `06 Assets/assets-index.md`, `05 Founder & Trust/proof.md` (reviews and screenshots with permission), real documents (4.4). Never stock, never AI. No real asset means `MISSING`: a shoot-list line or a gap question, never a stand-in |
-| `illustration` | Explains an idea, a feeling or a general situation, not a fact about this business | Own footage first; then licensed stock or an AI shot (`ai-models-map.md`) with its licence row in `licences.csv`, labelled where the platform requires, never looking like this business's premises, staff, customers or results |
+| `proof` | Backs a claim about this business: a product, the place, a process, a number, a result, a customer, a review, an award | **Only real footage and assets of this business:** the owner's footage, `06 Assets/assets-index.md`, `05 Founder & Trust/proof.md` (reviews and screenshots with permission), real documents (4.4). Never stock, never AI, never a drawing. A text or number graphic may restate a fact confirmed in QC 1.3, never dressed as a real document. No real asset means `MISSING`: a Find-list line or a gap question, never a stand-in |
+| `feeling` | Sets a mood, or shows an idea or a general situation, not a fact about this business (the lines v1.3 called `illustration`) | Own footage first; then licensed stock, an AI shot (`ai-models-map.md`) or a drawn insert, with its licence row in `licences.csv`, labelled where the platform requires, never looking like this business's premises, staff, customers or results |
+| `contrast` | Puts two things side by side so the point lands: a problem and its fix, then and now, the wrong way and the right way | As `feeling`. But a before and after of **this business's own result** is `proof` (real only), and no patient before-and-after at all |
 | `stay-on-face` | Emotion or credibility that needs the face | No cutaway |
-| `cover` | Only an edit point to hide | Any allowed shot that matches the neighbouring line's role |
+| `cover` | Only an edit point to hide | Any allowed shot that matches the neighbouring line's job |
+
+`illustration` is no longer a tag. Stock, AI and drawn pictures are allowed only for `feeling`, `contrast` and `cover` pictures; the One Job tags are the same in every file of this agent.
 
 Then build the table: timecode, sentence, role, needed shot, available clip (from frame labels) or `MISSING`, source and licence. It goes into the V2 breakdown's On screen column.
 - **On the exact word:** a cutaway starts on the first frame of the word it supports (from the word timings, frame-snapped), or up to 2 frames before; it ends at a clause end or on motion, never mid-word. A shot of the product lands on the product's name, not a sentence later.
-- **The business's taste file:** read `07 Projects/A21 Video kit/broll-taste.md` before every B-roll map. It holds this owner's likes and dislikes as short rules ("no stock handshakes", "always show hands at the counter", "no slow motion on food"), each with the date and where it came from (a V2 pick, a review note, a V6 lesson). Add a rule only from the owner's own words or an approved choice; no customer names. When a rule and a plan disagree, the rule wins unless the owner changes it.
+- **Every name and date said** (a person, a place, a year, the first shop) gets its real photo or document when one exists (4.4), tagged `proof`. A new person who is not on camera (a parent, a first customer) can get a face card with their real photo, name and relation (`motion-captions.md` 6), only with their consent, or the owner's yes for someone who has died. Both are options the plan offers, not fixed rules.
+- **The Find list and the Make list** (on the V2 screen): from the map, two short lists. **"Dhoondhna hai"** (find): the real shots, photos and documents the owner must send or shoot, including every `proof` line marked `MISSING`; these are never replaced by AI or stock. **"Banana hai"** (make): the AI shots, graphics and drawn inserts, each with its cost in credits (about rupees) or "free (FFmpeg)". The AI jobs on the Make list are the one AI decision on the V2 screen.
+- **The business's taste file:** read `07 Projects/A21 Video kit/taste.md` before every V2 and every B-roll map. It holds this owner's likes and dislikes as short rules, grouped under pace, captions, music, colour, motion and B-roll, each with the date and where it came from (a V2 pick, a review note, a V6 lesson). Add a rule only from the owner's own words or an approved choice; no customer names. When a rule and a plan disagree, the rule wins unless the owner changes it. (Before v1.4 this file was `broll-taste.md` with B-roll lines only; an existing one is renamed `taste.md` with the owner's yes and its lines kept under "B-roll".)
 
 ---
 
@@ -326,6 +331,19 @@ Claude runs the ingest checklist (section 8.7) and replies once, batched: which 
 
 ### 9.5 When the owner cannot shoot more
 Plan around scarcity rather than wait: reuse and reframe from 4K, use stills and old photos (filmed flat in even light), screen recordings, free stock for generic context, and say clearly in the edit plan which beats will be weaker without the real shot.
+
+### 9.6 Pre-shoot test clip: the Footage Checker (V0 or V1)
+Before a real shoot (a founder story, a business story, or any shoot from V0 or V1's gap list), ask the owner for one **10-second test clip** from the exact spot, with the same phone, light and mic, saying one line in a normal voice, sent as a document (9.3). Claude checks:
+1. **Headroom and framing** on a still with the thirds grid (1.4): about 10 to 15% above the head in a medium shot, 0 to 5% in a close-up [reported, calibrate]; eyes near the upper third; the eyes and mouth inside the 9:16 safe box (the top of the head may sit above it, since the box starts at 15% of the height). Overlay for the still (tested, FFmpeg 9.1):
+   ```bash
+   ffmpeg -ss 5 -i work/analysis/testclip.mp4 -frames:v 1 -vf "drawgrid=w=iw/3:h=ih/3:t=2:c=white@0.6,drawbox=x=0:y=ih*0.05:w=iw:h=3:c=yellow:t=fill,drawbox=x=0:y=ih*0.10:w=iw:h=3:c=lime:t=fill,drawbox=x=0:y=ih*0.15:w=iw:h=3:c=lime:t=fill,drawbox=x=65:y=288:w=823:h=960:c=red@0.8:t=4,scale=540:-2" work/analysis/headroom.png
+   ```
+   Yellow line 5%, green lines 10% and 15%, red the safe box (a horizontal clip needs its own box).
+2. **Light** (section 2): exposure on the face, no window behind, no mixed yellow and white light, no flicker under tube lights.
+3. **Mic** (`sound.md` 3.5): speech level, the noise floor on the pause, echo, fan or AC hum (`ffmpeg-cookbook.md` 2.6).
+4. **Background** (1.4, section 5): nothing growing out of the head, clutter, private data in view, brand fit.
+
+Then **one batched fix list** (at most 5 lines, the most important first) in the owner's language, and a second test clip only if a fix was big. It is advice; it never blocks the shoot.
 
 ---
 

@@ -55,11 +55,17 @@ Safe zones, caption sizes and ASS details are in `motion-captions.md`.
 - **A21 rule:** realistic AI B-roll, an AI avatar of the owner, or a cloned voice saying words the owner never said → put "switch on the AI label" in the hand-off checklist. Grading, noise removal, captions, upscaling, background blur are minor edits. Check files from AI tools for C2PA tags (`exiftool` or `ffprobe`) and tell the owner.
 
 ### Trial Reels, Edits, translation, cover
-- **Trial Reels** show first only to non-followers (professional accounts with 1,000+ followers) [reported, 2025]. If torn between two hooks or lengths, deliver two versions and suggest one as a Trial Reel.
+- **Trial Reels** show first only to non-followers (professional accounts with 1,000+ followers) and are usually judged in about 72 hours [reported, 2025 to 2026]. If torn between two hooks or lengths, deliver two versions and suggest one as a Trial Reel. A3 plans which reel to trial and when; the owner posts it in the app (A17 never schedules a trial); A21 only makes the variants.
+- **Own variants** (Trial Reels and re-edits of the owner's own reel): each variant changes **one named thing** (the opening, the length or pace, the ending, or the graphics and structure), never only a mirror or flip, a tiny zoom or a speed change, which can be flagged as a repost [reported, one creator]. The change is named in the file name and `video-status.md`. The first 10 s of the variants are shown side by side (`ffmpeg-cookbook.md` 5.10.2). At V6 read the metric that matches the change (`playbook-reels-shorts.md` 14) and compare trials only with trials. A winner needs a skip rate at least 5 points better, or about 1.5x the per-1,000-views result on the matched metric; smaller gaps are noise [reported, one creator's heuristic; calibrate on this account]. No virality scores.
 - **Edits app** exports without a watermark. In-app steps are the owner's: trending audio, Trial Reels, translation toggle.
 - **Meta AI translation:** Hindi ⇄ English dubbing with lip-sync (Oct 2025), plus Bengali, Tamil, Telugu, Kannada, Marathi (16 Jan 2026); free, labelled "Translated with Meta AI". Check one translated sample for meaning first; brand words can come out wrong. [established, Meta newsroom]
 - **Specs:** 1080×1920, H.264, AAC, the source's constant frame rate (25 fps is fine; shot under 50 Hz lights it avoids flicker; never convert 25 to 30). Instagram Help lists 30 fps as a minimum; whether Instagram penalises 25 fps is [to verify]. Owner turns on "Upload at highest quality".
 - **Cover:** design at 1080×1920; title and face inside the central 3:4 crop (grid view); 3 to 6 word title; consistent with the other covers; check at about 360 px wide.
+- **Cover picker (V5):** offer 3 to 5 candidate frames with eyes open and the mouth at rest (the frame method of QC 2.2), each shown in the central 3:4 grid crop beside the owner's last covers (from a screenshot of their grid), for one pick. The title text goes on after the pick. Tested command (FFmpeg 9.1), one candidate per time T, then the sheet against the grid screenshot:
+```bash
+ffmpeg -ss T -i work/edit/<final>.mp4 -frames:v 1 -vf "crop=iw:iw*4/3:0:(ih-iw*4/3)/2,scale=270:360,drawtext=fontfile=fonts/<font>.ttf:text='T s':x=8:y=8:fontsize=24:fontcolor=white:box=1:boxcolor=black@0.6" work/analysis/cover_T.png
+ffmpeg -i work/analysis/cover_1.png -i work/analysis/cover_2.png -i work/analysis/cover_3.png -i work/analysis/grid_shot.png -filter_complex "[0][1][2]hstack=inputs=3[c];[3]scale=810:-2[g];[c][g]vstack" review/cover_sheet.png
+```
 
 ---
 
@@ -193,7 +199,8 @@ A per-business set of 5 to 10 reference reels the owner likes or the niche scan 
 1. **The owner shares** a link or the file (a saved Reel, a screen recording, a YouTube link). Files go to `~/Movies/MDM Video Work/<business>/references/` (outside the HQ and synced folders), never into `raw/` or a video's `work/`.
 2. **Apify** (section 7 step 2) only with the owner's yes on the cost: metadata and a transcript, from public data. The video-download add-on only if the owner also says yes to it.
 3. **Frames and data via FFmpeg** on the file: contact sheet at one frame per second, frames at 0, 0.5, 1, 2 and 3 s, scene detection for the cut rate (`ffmpeg-cookbook.md` 2.2 and 2.3), and a local `whisper-cli` transcript (no cloud transcription). Loudness and silences as in 2.5 and 2.6.
-4. After the notes are written, the reference files are listed and moved to the Bin as one batch after the owner's yes; the notes stay.
+4. **Shot breakdown with REA Video (optional):** after the owner's yes for the install (`workflow-tools.md` 6.6), run it on the reference file in its **local tools-only mode**, never its cloud model mode, which uploads the video. Keep only the movement facts: shot count, cut rhythm, framing changes, text timing and grade, for points 2 to 5, 7 and 8 below. Its remake suggestions are ignored. Without it, item 3 gives the same facts more slowly.
+5. After the notes are written, the reference files are listed and moved to the Bin as one batch after the owner's yes; the notes stay.
 
 **Ten points per reference** (one block each in `reference-notes.md`, with the account handle, link, date viewed and views versus that account's median):
 1. **Hook:** the first spoken line and the on-screen text, in one line each, described rather than copied.

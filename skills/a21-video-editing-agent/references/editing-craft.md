@@ -43,7 +43,7 @@ Edward Dmytryk, *On Film Editing* (1984) [established]. Summarised in our words,
 
 | # | Rule | Claude's check |
 |---|---|---|
-| 1 | Never cut without a positive reason. | Every cut in the edit list carries a reason code: `filler`, `gap`, `new-idea`, `emphasis`, `illustrate`, `beat`, `emotion`, `cover`. No code, flag it. |
+| 1 | Never cut without a positive reason. | Every cut in the edit list carries a reason code: `filler`, `gap`, `new-idea`, `emphasis`, `show`, `beat`, `emotion`, `cover`. No code, flag it. |
 | 2 | When unsure of the frame, cut long rather than short. | Rough cut (V3) leaves a few extra frames at each end; tighten only in V4. |
 | 3 | Cut in movement where possible. | Prefer cut points with high frame-difference on both sides (gesture, head turn, hand reach). |
 | 4 | Fresh beats stale. | Flag any shot running more than about 1 s past its last word or end of visible motion (silence detection plus frame difference). |

@@ -41,6 +41,18 @@ More rules:
 
 **Mistakes.** Every effect in one video; default "easy ease" everywhere; moves too slow for Reels.
 
+### 1.1 Rules against "slop" motion
+From the measured rules of the Motionmaxxing project (Apache 2.0), rewritten in our words. They were measured on Western launch films, so they are defaults that the owner's `taste.md` can override (a festive Indian brand may want warmer, slower holds) [reported; calibrate]:
+1. A typical move takes about 10 frames, about a third of a second.
+2. Things arrive by slowing into place (ease-out) and leave by speeding away (ease-in).
+3. Nothing grows out of zero size: an element arrives slightly oversize and settles, or slides in from an edge.
+4. Overshoot is rare and small.
+5. Most entries are moves, not plain fades.
+6. Cut on motion: a change lands while something is moving, not on a dead frame.
+7. On Reels and Shorts, after the ask lands, the last moving beat holds about 0.6 to 1.4 s, then the video ends. Text cards keep their reading time (section 6), and YouTube end screens and the logo sting (section 8) keep their own lengths.
+8. No screen furniture by habit: no corner brand labels, item counters, timecodes, progress bars or fixed side panels unless the plan lists them for a reason (QC 5.16). The list-Reel "2/3" counter (section 6) is planned signposting and stays.
+9. One hero per frame: one element asks for attention at a time.
+
 ---
 
 ## 2. Captions: style now
@@ -191,7 +203,7 @@ ffmpeg -i frame.png -vf "drawbox=x=65:y=288:w=823:h=960:color=red@0.8:t=4" frame
 - Vertical: above the caption zone, or merged into the first caption.
 - Show a customer's or employee's name only with their consent.
 
-**Title and chapter cards.** Readable for at least 2 s plus 0.3 s per word. Brand font, lots of space. Chapter titles also go in the YouTube description. **Signposting** (chapter cards for long video, a small "2/3" corner counter for list Reels, the same short sound sting each time) is in `playbook-youtube-long.md` 9 and `playbook-reels-shorts.md` 9. A counter is a persistent small element (brand font, inside the safe box, top-left or top-right clear of Shorts buttons), changed on the frame the new item is said.
+**Title and chapter cards.** Readable for at least 2 s plus 0.3 s per word. Brand font, lots of space. Chapter titles also go in the YouTube description. **Signposting** (chapter cards for long video, a small "2/3" corner counter for list Reels, the same short sound sting each time) is in `playbook-youtube-long.md` 9 and `playbook-reels-shorts.md` 9. A counter is a persistent small element (brand font, inside the safe box, top-left or top-right clear of Shorts buttons), changed on the frame the new item is said. Because it is planned signposting, the no-screen-furniture rule (1.1, rule 8) allows it.
 
 **Hook text (Reels and Shorts).** A 3 to 7 word headline in the top-middle of the safe box for the first 1 to 3 s, matching the spoken hook. It can double as the cover text. [reported, common practice]
 
@@ -267,8 +279,8 @@ Turn the Business HQ brand kit into a motion style sheet in V2. It is part of th
 
 1. **Colours.** Primary (bars, backgrounds), accent (the single caption highlight and callouts), neutral (caption base, usually white or off-white), dark (outline, shadow). Caption text against its outline or box at least 4.5:1 contrast; pure brand red or yellow text with no outline fails on varied footage.
 2. **Fonts.** At most two families: one display (titles, hook), one text (captions, lower thirds). If Hindi captions are planned, it must have Devanagari or be paired with Mukta, Hind or Noto Sans Devanagari.
-3. **Logo.** Sting of 1.5 to 3 s (scale 96 to 100% with ease-out and fade, or a mask reveal) at the end of YouTube long and business stories. On Reels skip the opening logo (it costs the hook); handle in the closing frame; optional corner watermark at 60 to 80% opacity inside the safe box, top-left safest. Never stretch or recolour the logo against the brand guide.
-4. **Motion personality.** One of: calm or premium (slow ease-outs, no overshoot), friendly (small overshoot, rounded shapes), energetic (fast, more stagger). Use it for every graphic and across the series.
+3. **Logo.** Sting of 1.5 to 3 s (scale 96 to 100% with ease-out and fade, or a mask reveal) at the end of YouTube long and business stories. On Reels skip the opening logo (it costs the hook); handle in the closing frame; optional corner watermark at 60 to 80% opacity inside the safe box, top-left safest, only if listed in the approved plan (1.1 rule 8), and never in the same corner as a list-Reel counter. Never stretch or recolour the logo against the brand guide.
+4. **Motion personality.** One of: calm or premium (slow ease-outs, no overshoot), friendly (small overshoot, rounded shapes), energetic (fast, more stagger). Use it for every graphic and across the series. **At the first video, show, don't ask:** render 3 short moving previews (3 to 5 s each, low resolution, the same lower third and caption line in each personality) and recommend the one that fits the speaker: their pace in words per second from the Whisper word timings of the selects, and their energy (loudness range, how much they move on the frames). A slow, calm speaker gets calm motion even in a loud niche. The pick takes one of the two non-hook decision slots on the V2 screen (`story-for-edit.md` 1), so the screen still holds at most 3 decisions. It is locked in the kit's `settings.md`, and later videos reuse it without asking.
 5. **Templates per business.** Save the ASS `[V4+ Styles]` block as `styles.ass`, and the caption style name in `settings.md`, in that business's kit folder (`07 Projects/A21 Video kit/`) for reuse. Built from its own brand kit; never shared between businesses.
 
 **The style frame.** Render one still with caption (normal and highlighted word), lower third, title card and logo, in the chosen script and inside the safe box. The owner approves it once, **before** the full render. This one approval prevents most graphics revisions in review 2.
@@ -327,8 +339,11 @@ perl -CSD -ne 'BEGIN{open F,"<","work/analysis/charset.txt";my $cs=<F>;for my $x
 | Remotion (React to video) | kinetic captions (`createTikTokStyleCaptions`), lower thirds, animated charts, logo stings, Lottie | Source-available. **Free for individuals and companies of up to 3 people** (and non-profits). Otherwise Company Licence: Creators $25 per seat per month (AI agents need no seat), Automators $0.01 per render with $100/month minimum, Enterprise from $500/month [established, remotion.dev FAQ] |
 | Motion Canvas | explainer animations and diagrams | MIT, free |
 | Lottie | small animated icons and arrows | MIT player; each LottieFiles animation has its own licence |
+| **HyperFrames** (HeyGen) | HTML-to-video for animated charts, kinetic lower thirds, an animated end card. Its timelines are GSAP timelines, so Claude follows the official **GSAP skills** (greensock/gsap-skills) when writing them: paused, seekable timelines, the right eases, no properties that force layout on every frame | Apache 2.0, no company-size limit, no render fee; local renderer only (a hosted route uploads); Node install after the owner's yes (`workflow-tools.md` 6.6) |
+| Huashu Motion | packaging a talking head with a transparent overlay (name plate, number cards, keyword captions, chapter cards) | MIT; optional; its "Made with" end tag switched off every time (`workflow-tools.md` 6.6) |
+| Anidoodle | hand-drawn explainer inserts (a `feeling` or `contrast` picture, never `proof`) | Apache 2.0; optional (`workflow-tools.md` 6.6) |
 
-**Rule.** Use FFmpeg + ASS unless a graphic truly needs more. Offer Remotion only when the owner's business has 3 or fewer people, or they buy a seat; who the licensee is when one plugin runs for many businesses is not settled [to verify with Remotion]. Paid AI tools (Magnific, Higgsfield, HeyGen) only for a named effect, with the owner's yes. Smooth tracking, curved speed ramps and text tracked to surfaces go to the human editor via the DaVinci Resolve timeline and clip pack.
+**Rule.** Use FFmpeg + ASS unless a graphic truly needs more. Then HyperFrames first (no licence limit), with the 1.1 motion rules. Offer Remotion only when the owner's business has 3 or fewer people, or they buy a seat; who the licensee is when one plugin runs for many businesses is not settled [to verify with Remotion]. Paid AI tools (Magnific, Higgsfield, HeyGen) only for a named effect, with the owner's yes. Smooth tracking, curved speed ramps and text tracked to surfaces go to the human editor via the DaVinci Resolve timeline and clip pack.
 
 ---
 
@@ -336,9 +351,9 @@ perl -CSD -ne 'BEGIN{open F,"<","work/analysis/charset.txt";my $cs=<F>;for my $x
 
 **Setup once:** `ffmpeg-full` build confirmed; whisper models plus VAD; project `fonts/`; conjunct test line passed; safe-box overlays made.
 
-**V2 plan:** caption script from the ICP; caption style per video type (from the kit's `settings.md` and `styles.ass` when they exist); motion style sheet and style frame approved; every graphic listed with time, text, position, motive; owner's yes for cloud transcription (never for patients or children) or paid tools.
+**V2 plan:** caption script from the ICP; caption style per video type (from the kit's `settings.md` and `styles.ass` when they exist); motion style sheet and style frame approved; at the first video, the motion personality picked from 3 moving previews (section 8, item 4); every graphic listed with time, text, position, motive; owner's yes for cloud transcription (never for patients or children) or paid tools.
 
-**V4 checks:** script words with Whisper timings and the "said differently" list; glyph coverage; phrases broken at pauses and on meaning; Hindi ≤ 22 cps; ≥ 0.3 s per event; one highlight word; sync ≤ 2 frames; all inside the safe box; frames checked at every caption and graphic; SRT exported; end-screen area clear.
+**V4 checks:** the 1.1 motion rules and no unplanned screen furniture (QC 5.9, 5.16); script words with Whisper timings and the "said differently" list; glyph coverage; phrases broken at pauses and on meaning; Hindi ≤ 22 cps; ≥ 0.3 s per event; one highlight word; sync ≤ 2 frames; all inside the safe box; frames checked at every caption and graphic; SRT exported; end-screen area clear.
 
 ## Myths
 - "Captions add 80% completion": survey self-report, not a measured lift. The Facebook "+12% view time" has no primary source.

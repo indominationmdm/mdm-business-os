@@ -6,9 +6,9 @@ State as of 23 Dec 2026. Re-check facts marked [reported] or [to verify] online 
 
 > **Claude asks before installing anything** (Homebrew, FFmpeg, Python packages, Whisper models, fonts), says what it is for and how big it is, and **the owner answers any computer password or admin prompt**. Claude never types or stores a password.
 
-> **Where files live.** Raw and work files sit outside synced folders, by default `~/Movies/MDM Video Work/<business>/<video-id>/` (Windows `%USERPROFILE%\Videos\MDM Video Work\<business>\<video-id>\`). `raw_path` and `work_path` are absolute paths written in `video-status.md`. Every command here runs after `cd "<work_path>"`, so `raw/...` below means the video's raw folder (for a shoot shared by several videos, use the shared `raw_path` written in `video-status.md`) and `work/...`, `review/...`, `exports/...`, `fonts/` are inside work_path. The HQ run folder `07 Projects/A21 Video <YYYY-MM>/<video-id>/` keeps only the small files (status, plans, review notes, QC, `licences.csv`, results). The business's kit files (`glossary.md`, `spelling.md`, `settings.md`, `look.cube`, `styles.ass`, `lessons.md`, `broll-taste.md`, `music-library.md`, `music-licences.csv`, `references/reference-notes.md`) are in `07 Projects/A21 Video kit/`. The kit's music and SFX audio is large, so it sits outside the HQ in `~/Movies/MDM Video Work/<business>/kit-media/music/<mood>/` and `.../kit-media/sfx/<type>/` (path in the kit's `settings.md`, `sound.md` 9.9). Copy `look.cube`, `styles.ass` and the chosen music and SFX files into work_path before a render.
+> **Where files live.** Raw and work files sit outside synced folders, by default `~/Movies/MDM Video Work/<business>/<video-id>/` (Windows `%USERPROFILE%\Videos\MDM Video Work\<business>\<video-id>\`). `raw_path` and `work_path` are absolute paths written in `video-status.md`. Every command here runs after `cd "<work_path>"`, so `raw/...` below means the video's raw folder (for a shoot shared by several videos, use the shared `raw_path` written in `video-status.md`) and `work/...`, `review/...`, `exports/...`, `fonts/` are inside work_path. The HQ run folder `07 Projects/A21 Video <YYYY-MM>/<video-id>/` keeps only the small files (status, plans, review notes, QC, `licences.csv`, results). The business's kit files (`glossary.md`, `spelling.md`, `settings.md`, `look.cube`, `styles.ass`, `lessons.md`, `taste.md`, `benchmark.md`, `music-library.md`, `music-licences.csv`, `references/reference-notes.md`) are in `07 Projects/A21 Video kit/`. The kit's music and SFX audio is large, so it sits outside the HQ in `~/Movies/MDM Video Work/<business>/kit-media/music/<mood>/` and `.../kit-media/sfx/<type>/` (path in the kit's `settings.md`, `sound.md` 9.9). Copy `look.cube`, `styles.ass` and the chosen music and SFX files into work_path before a render.
 
-> **Long renders.** Claude Code stops a foreground command at 10 minutes. Before any full render, time a 10 s test of the same command and estimate the full time. Any render over about 5 minutes runs in the background with `-progress <work_path>/analysis/progress.txt -nostats` added, and Claude reads that file to report progress.
+> **Long renders.** Claude Code stops a foreground command at 10 minutes. Before any full render, time a 10 s test of the same command and estimate the full time. Any render over about 5 minutes runs in the background with `-progress work/analysis/render-progress.txt -nostats` added (inside work_path), and Claude reads that file to report progress. `-progress` empties its file each time it starts, so it never shares a file with the batch log (5.11).
 
 > **Privacy on every output.** Phone files carry GPS location and device tags. Every review copy, export, `_WA` cut and clip-pack file gets `-map_metadata -1 -map_chapters -1` (QC 7.8 checks it).
 
@@ -410,6 +410,46 @@ ffmpeg -ss S -t 3 -i work/edit/v03_cut.mp4 -filter_complex "[0:v]fps=4,scale=160
 ```
 Use the caption font that passed the glyph check (`motion-captions.md` 9.1): a Latin-only font shows Hindi words as empty boxes. For 9:16 the frames are taller (160×284); the strip stays 1920 wide, so the command works unchanged [checked 23 Dec 2026, FFmpeg 9.1, 16:9 and 9:16].
 
+### 5.10.1 Word-level match against the paper edit (QC 1.13, V3 and V4)
+1. Transcribe the render's audio locally (2.4, `whisper-cli` with word timings).
+2. Take the approved paper edit's lines from `edit-plan-V<n>.md`, in order, as plain words.
+3. Normalise both the same way: Unicode NFC, lower case, punctuation and । removed, numbers written as they are said, the kit's `spelling.md` applied to both; for Devanagari also ँ→ं, the nukta removed, ी→ि and ू→ु (Whisper writes गलतियां for गलतियाँ and खरिदना for खरीदना, which are not edit errors). Diff in one script: take the paper edit's words from `takes-packed.md` (the same Whisper engine and language flag as the render's transcript), never from a Roman Hinglish script, which would fail every word.
+4. Claude writes the small helper at run time in `work/analysis/`, never in the HQ or the plugin, using Python's standard `difflib` (nothing to install). It reads the render's `-ojf` JSON (`transcription[].text` and `offsets.from`/`to` in ms, with `-ml 1 -sow` for one word per entry, empty entries dropped) and runs three passes, listing each difference with its render timecode:
+   - (a) a `SequenceMatcher(autojunk=False)` diff of the two word lists: `delete` = dropped, `insert` = extra, `replace` = changed;
+   - (b) every render word equal to the word before it, when the paper edit has no such pair, is "doubled", whatever pass (a) said (a doubled word next to a spelling change is otherwise hidden inside a "changed" block);
+   - (c) inside each "changed" block, a paper and render word pair with similarity ratio ≥ 0.7 is a "near" suspect: likely a transcript-only spelling, checked on the waveform.
+   [checked 23 Dec 2026 on a Hindi test render with one word dropped, one doubled and one added: all three found, one near-spelling flagged, no false fails]
+5. For the first and last word of every line, use Whisper's times only to find the word: they can be 0.2 to 0.4 s off at edges. Judge the edge with `silencedetect=n=-35dB:d=0.2` on ±0.5 s around each cut and the frame pair (QC 3.14). A word cut inside its sound, or one Whisper returns as a fragment, is "clipped".
+6. Record the result under line 1.13 in `review/qc-v<nn>.md`. A difference the plan or a numbered note explains is marked "planned"; a Whisper mishearing confirmed on the waveform is marked "transcript only". Everything else is fixed in the EDL, re-rendered, and the match runs again before the copy is called done.
+
+### 5.10.2 Side by side: trial variants and the benchmark (QC 2.15)
+Bring each input to the same frame rate, height and pixel shape first (`fps=30,scale=-2:960,setsar=1`; without `fps`, a 30 fps and a 25 fps input give a broken 150 fps timebase), then `hstack=inputs=2` (or 3), with a `drawtext` label on each and the audio of one input only. Trial variants: the first 10 s of each. Benchmark: the first 10 s and one middle stretch (`-ss` before that input's `-i`). [checked 23 Dec 2026, FFmpeg 9.1: 3 inputs at 30 and 25 fps gave 1620×960 at 30 fps]
+```bash
+ffmpeg -t 10 -i work/edit/A.mp4 -t 10 -i work/edit/B.mp4 -t 10 -i <benchmark file> -filter_complex "[0:v]fps=30,scale=-2:960,setsar=1,drawtext=fontfile=fonts/<font>.ttf:text='A':x=20:y=20:fontsize=40:fontcolor=white:box=1:boxcolor=black@0.6[a];[1:v]fps=30,scale=-2:960,setsar=1,drawtext=fontfile=fonts/<font>.ttf:text='B':x=20:y=20:fontsize=40:fontcolor=white:box=1:boxcolor=black@0.6[b];[2:v]fps=30,scale=-2:960,setsar=1,drawtext=fontfile=fonts/<font>.ttf:text='Benchmark':x=20:y=20:fontsize=40:fontcolor=white:box=1:boxcolor=black@0.6[c];[a][b][c]hstack=inputs=3[v]" -map "[v]" -map 0:a:0 -map_metadata -1 -c:v libx264 -crf 26 -preset veryfast -pix_fmt yuv420p -c:a aac -b:a 128k -movflags +faststart review/sbs_v<nn>.mp4
+```
+
+### 5.10.3 Changed parts only (with review 2)
+Besides the full review-2 copy, render a short clip of only the stretches that changed since review 1: each changed range from comparing the two versions' edit lists (`edl_vNN.json`), turned into times on the **new version's output timeline** (by adding up the EDL segment lengths), with about 1 s of handle either side, joined in order, each opening with a 1 s card showing its note number from `review-notes.md`. Same small review-copy settings (section 6). The burned timecode of each part is offset by its start (`%{pts\:hms\:<start>}`), so it shows the full copy's time, not 0. The cards carry silent audio with the same rate and channels as the parts, so the concat demuxer can join without re-encoding. [checked 23 Dec 2026, FFmpeg 9.1: frames showed the right v04 times]
+```bash
+# one card and one part per changed range (S = start, D = length, N = note number); then list them in order in parts.txt
+ffmpeg -f lavfi -i "color=c=black:s=540x960:r=30:d=1" -f lavfi -i "anullsrc=r=48000:cl=stereo" -t 1 -vf "drawtext=fontfile=fonts/<font>.ttf:text='Note N':x=(w-tw)/2:y=(h-th)/2:fontsize=60:fontcolor=white" -c:v libx264 -pix_fmt yuv420p -c:a aac -ar 48000 -ac 2 work/analysis/card_N.mp4
+ffmpeg -ss S -t D -i review/<v04 copy>.mp4 -map 0:v:0 -map 0:a:0 -map_metadata -1 -vf "scale=540:-2,fps=30,drawtext=fontfile=fonts/<font>.ttf:text='%{pts\:hms\:S}  v04 changed':x=20:y=20:fontsize=26:fontcolor=white@0.85:box=1:boxcolor=black@0.5" -c:v libx264 -crf 26 -preset veryfast -pix_fmt yuv420p -c:a aac -ar 48000 -ac 2 work/analysis/part_N.mp4
+ffmpeg -f concat -safe 0 -i work/analysis/parts.txt -c copy -movflags +faststart review/<name>_v04_changed.mp4
+```
+For a 16:9 copy use `s=1280x720` for the cards and `scale=1280:-2` for the parts.
+
+### 5.11 Overnight background batch
+Long local jobs (a full-length final, a set of cut-downs, exports for several platforms) may run overnight in the background, like any long render (top of this file, `-progress`):
+- a job list in `work/analysis/batch.md`, written before starting and shown to the owner;
+- a batch log `work/analysis/batch-progress.txt`, one dated START, DONE or FAILED line per item, so the next sitting sees what finished (ffmpeg's own `-progress` goes to `work/analysis/render-progress.txt`; it empties its file on every start, so the two never share a file);
+- the runner is a short loop Claude writes at run time in `work/analysis/` (never in the HQ or the plugin): for each item, append START, run the command, append DONE, or append FAILED and stop. Run it in the background as `caffeinate -i -s zsh work/analysis/<runner>` (keeps the Mac awake on power only while the batch runs) [checked 23 Dec 2026: a missing input stopped the batch at that item, and later items did not run];
+- local work only: no uploads, no AI credits, no installs and no downloads inside the batch unless the owner said yes to each by name;
+- `caffeinate` (built into macOS) only with the owner's yes; the batch stops at the first failure instead of retrying;
+- the next sitting opens by reading `batch-progress.txt` and running the 7.3 checks on every finished file.
+
+### 5.12 Beat and onset times for music sync
+Method and fallback: `sound.md` 7.4. With the owner's yes for the install (name, source, size and licence stated, `workflow-tools.md` 6.6), Claude writes a short helper at run time in `work/analysis/` that loads the track with librosa, finds the tempo, beats and onsets, and writes `work/analysis/beats.json` (times in seconds). Call with keyword arguments: `librosa.beat.beat_track(y=y, sr=sr, units='time')` and `librosa.onset.onset_detect(y=y, sr=sr, units='time')`. The tempo comes back as a one-element array even for mono audio, so write `float(np.atleast_1d(tempo)[0])` and the times as plain lists (`.tolist()`), or the JSON write fails [checked against the librosa source, 23 Dec 2026]. The times are snapped to the frame grid in the EDL. Without librosa, the FFmpeg-only RMS method in `sound.md` 7.4 is the route. Always confirm the downbeat on a waveform image.
+
 ---
 
 ## 6. Review copies with burned timecode
@@ -440,7 +480,7 @@ ffmpeg -i work/analysis/scene_%02d.jpg -vf "tile=4x3" review/review_sheet_v03.jp
 | WhatsApp Status cut (`_WA`) | about 720×1280 | As master | H.264, 2 to 4 Mbps; Status length limit: a 90 s limit is reported rolling out, check in the app on the day [reported] | AAC 128k |
 | Review copy | 720p or 540×960 | As master | CRF 26, burned timecode | AAC 128k |
 
-Every export and review copy carries the bt709 tags and `-color_range tv` (limited range), so players and platforms do not shift the levels, and `-map_metadata -1 -map_chapters -1`, so no GPS location or device tags leave the machine (QC 7.8). Finals over about 5 minutes of render time run in the background with `-progress work/analysis/progress.txt` (top of this file).
+Every export and review copy carries the bt709 tags and `-color_range tv` (limited range), so players and platforms do not shift the levels, and `-map_metadata -1 -map_chapters -1`, so no GPS location or device tags leave the machine (QC 7.8). Finals over about 5 minutes of render time run in the background with `-progress work/analysis/render-progress.txt` (top of this file).
 
 ```bash
 # Reels / Shorts

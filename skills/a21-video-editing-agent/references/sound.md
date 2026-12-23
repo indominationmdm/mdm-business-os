@@ -265,7 +265,7 @@ From Hayden Hillier-Smith's teaching: decide the feelings first, then find music
 ```
 ffmpeg -i track.wav -af "asetnsamples=n=1024,astats=metadata=1:reset=1,ametadata=print:key=lavfi.astats.Overall.RMS_level:file=rms.txt" -f null -
 ```
-3. Optional extra tools (`aubio`, Python `librosa`) only if already installed or the owner agrees; they are not required.
+3. **librosa (optional, the most reliable beat and onset finder):** with the owner's yes for the install (name, source, size and licence, `workflow-tools.md` 6.6), Claude writes a short helper at run time in the work folder that finds tempo, beats and onsets and writes `beats.json`; the times are snapped to the frame grid in the EDL (`ffmpeg-cookbook.md` 5.12). `aubio` only if already installed. If the owner says no, method 2 (FFmpeg only) is the route; nothing else is required.
 4. Always confirm the grid: the downbeat is the hard part. Render a waveform image of a few seconds and check predicted beats sit on drum hits.
 
 ### 7.5 Trending audio on Reels

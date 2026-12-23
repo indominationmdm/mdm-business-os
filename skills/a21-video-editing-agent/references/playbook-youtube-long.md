@@ -78,7 +78,7 @@ Rules:
 
 - About 60 to 80% face. Trust is built on the face; examples carry the rest.
 - B-roll 3 to 6 s per shot: examples, screen recordings, the product in use, the place, real proof (reviews with permission, documents with private data blurred).
-- Tag every sentence `proof` (real footage and assets only), `illustration` (stock or AI allowed, licensed), `stay-on-face` or `cover`, and build the B-roll map for V2 (`filmmaking-broll.md` 3); real documents move by `motion-captions.md` 6.1.
+- Tag every sentence with its One Job tag: `proof` (real footage and assets only), `feeling` or `contrast` (stock, AI or drawn inserts allowed, licensed), `stay-on-face` or `cover`, and build the B-roll map for V2 (`filmmaking-broll.md` 3); real documents move by `motion-captions.md` 6.1.
 - Wides to breathe between chapters; medium and medium close-up for A-roll.
 
 ## 7. Sound

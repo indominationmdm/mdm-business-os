@@ -47,6 +47,13 @@ Rules:
 4. **Loop ending** where natural: the last line or frame leads back into the first (Shorts especially) [reported].
 5. A reason to send: the one-line answer to "why would someone send this?" with one STEPPS lever; none means flag it at V2 (`attention-emotion.md` 8). Problem language comes from the ICP and message map.
 
+**Story pattern options** (offered at V2 where they fit, never fixed rules; from Alex's video-editing course, in our words):
+- **Problem and fix pairs:** each beat shows a problem, then its fix, as `contrast` pictures (`filmmaking-broll.md` 3).
+- **Pictures first, then the face:** real pictures carry the first ~8 s under the voice, then the owner on camera.
+- **A real photo or document behind every name and date** said, when one exists (`filmmaking-broll.md` 3).
+- **A face card for each new person** not on camera, consent first (`motion-captions.md` 6).
+- **A photo grid as a chapter marker:** the grid changes only when the story moves on.
+
 ## 4. The hook
 
 Full method and the first-3-seconds check: `attention-emotion.md` section 4.
@@ -56,7 +63,7 @@ Full method and the first-3-seconds check: `attention-emotion.md` section 4.
 3. Speech or a meaningful sound within about 0.3 s.
 4. Face plus movement in frame 1 when the owner is the brand; frame 1 must read as a still (it is often the preview).
 5. Hook types: visual result, verbal claim, text promise, proof-first, identity call-out, pattern interrupt (only if it connects). It must be true to the body.
-6. V2 gives **2 to 3 opening variants** (a different first line, a proof-first frame, a different text hook), shown as frames or 3 to 5 s low-resolution renders, with Claude's recommendation; the owner picks and the choice is recorded (`story-for-edit.md` 1, creative alternatives). If the owner cannot choose and the account has 1,000+ followers, deliver two and suggest one as a Trial Reel (`platforms-now.md` 1).
+6. V2 gives **2 to 3 opening variants** (a different first line, a proof-first frame, a different text hook), shown as frames or 3 to 5 s low-resolution renders, with Claude's recommendation; the owner picks and the choice is recorded (`story-for-edit.md` 1, creative alternatives). If the owner cannot choose and the account has 1,000+ followers, deliver two and suggest one as a Trial Reel (`platforms-now.md` 1; variant rules in section 11).
 
 ## 5. Pace and cut rhythm
 
@@ -140,6 +147,8 @@ Settings and commands: `ffmpeg-cookbook.md` 7.1; rules: `platforms-now.md` 1, 2 
 - A Reel is usually the cut-down. From it: a 15 s ad version (hook plus proof), an alternative-hook Trial Reel, a WhatsApp Status cut, and stills for Stories.
 - One long owner interview usually yields 5 to 15 Reels, each with its own ABT (`story-for-edit.md` 1).
 - A Short meant to feed a long video names that video as its Related video; pull it from the long video's best-retention moment.
+- **Trial Reel variants** (when A3 asks with the reel id and the one change, or the owner cannot pick at V2): each variant changes one named thing (the opening, the length or pace, the ending, the graphics or structure), never only a flip, zoom or speed change (`platforms-now.md` 1). Each is rebuilt from the same EDL with that one change, QC'd like any cut-down, and the first 10 s of all variants are shown side by side (`ffmpeg-cookbook.md` 5.10.2). A21 makes and delivers them; A3 plans the trial and the owner posts.
+- **Variant route** (a Trial Reel variant request, lighter than a new video): same video id with suffix `-T<n>` in the original's folder; V0 is one line per variant (the change, the metric) and the owner's yes; V1 is skipped when the original EDL exists; V2 is one screen with the variants' first 10 s side by side as the one decision; one review round (QC as a cut-down, `qc-checks.md` 1.13 against the original paper edit plus the change); V5 delivers by the Trial hand-off in SKILL V5 (`06 Assets/Videos/<post_id>/trial-<n>-<change>_V<v>.mp4`, never over `final.mp4`; the owner posts in the app, not A17). If the reel was not edited by A21, only length and ending changes are made from the posted file; an opening change needs the raw clips.
 
 ## 12. What goes wrong with SME owner footage, and the fix
 
@@ -172,7 +181,8 @@ Settings and commands: `ffmpeg-cookbook.md` 7.1; rules: `platforms-now.md` 1, 2 
 From the owner's Insights screenshots (`attention-emotion.md` 5; `platforms-now.md` 7 step 6):
 1. Skip rate, average watch time, the retention chart; Shorts: viewed vs swiped, engaged views, Related video clicks.
 2. Sends ÷ reach, likes ÷ reach, saves, comments, follows, enquiries.
-3. Compare with the last 10 posts and the Trend Pulse prediction; map each dip to its transcript line; three lessons in `results.md`.
+3. Compare with the last 10 posts and the Trend Pulse prediction; map each dip to its transcript line and name its shape (`attention-emotion.md` 5: early cliff, middle drop, weak end); three lessons in `results.md`.
+4. **Trial variants:** A3 owns the result in its `trials.csv`; A21 reads it. The metric matches the change: opening → skip rate; length or pace → average watch time and watch %; ending → saves, sends (shares) and comments per 1,000 views. Compare trials only with this account's other trials, never with normal reels. A winner needs a skip rate 5+ points better, or about 1.5x per 1,000 views on its metric [reported, one creator's heuristic; calibrate]; otherwise call it a tie. The winning change goes in `lessons.md`, and into its Rules section if it wins twice.
 
 ## Sources
 1. Instagram Creators blog, 3-minute Reels and originality — https://creators.instagram.com/blog

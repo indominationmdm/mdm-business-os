@@ -73,6 +73,9 @@ Owners will not open Frame.io. A21 sends, in one WhatsApp message or Drive folde
 1. **The review copy**: 720p (or 540×960 vertical), small file, with a burned **timecode and version label** in a corner (cookbook, "Review copies"). Final files never carry it.
 2. **The numbered review sheet**: each scene with number, start time, one-line description, and a thumbnail (a contact sheet image with scene numbers works well).
 3. **Two or three focused questions** for this round only (round 1: "Is the order right? Is anything missing or extra?"; round 2: "Spellings, prices, names correct? Music feel OK?").
+4. **The cut summary** (top of the V3 sheet): one line, raw length → cut length, and the removed time grouped by kind (dead air and pauses, repeats and retakes, false starts, off-story lines, trims for pace), worked out from the EDL against the selects.
+5. **"Decisions I took without asking"** ("Faisle jo maine khud liye", with every review copy): a numbered list of the choices A21 made on its own (lines dropped or trimmed, take swaps, B-roll choices and swaps, music edits, holds, small order changes inside the plan), each with its timecode and a one-line reason. The owner can reverse any item by its number; a reversal is a normal review note.
+6. **Changed parts only** (with review 2): a short clip of only what changed since review 1, each part labelled with its note number (`ffmpeg-cookbook.md` 5.10.3). The full review copy still goes with it.
 
 The owner replies by scene number or by voice note naming times. Claude transcribes voice notes, turns them into numbered notes in `review/review-notes.md` under the round's heading ("Round 1 (story), v03", "Round 2 (feel and words), v04"), **reads them back for a "haan"**, then acts. Send the review file as a WhatsApp **document** (or a Drive link) so it is not recompressed.
 
@@ -91,6 +94,14 @@ When the rough cut needs 1 to 5 pickup lines (`story-for-edit.md` 1), A21 sends 
 3. **Matching, by Claude** (commands to test on first use): transcribe locally and pick the best take (`story-for-edit.md` 1); run the same cleanup chain as the main dialogue (`ffmpeg-cookbook.md` 5.6); compare the two spectrograms (`showspectrumpic`) and add a gentle EQ step so the pickup's low and high bands sit like the main take; lay the main shoot's room tone under it (`ffmpeg-cookbook.md` 5.6, room tone); match short-term loudness to the neighbouring lines within about 1 LU (`ebur128=framelog=info`, then `volume`). If it is a picture take, match colour to the hero shot (`color.md`).
 4. **When the match fails** (a different room, a clearly different voice): cover the line with B-roll so the face does not jump, or ask once for a re-record. A cloned voice instead of a recording only with the owner's written yes in a `proof.md` consent line, for lines the owner approved word for word, declared as the platform requires.
 
+### 3.6 Rules from mistakes (the kit's `lessons.md`)
+`lessons.md` has two parts: **Lessons** (what worked, from V6) and **Rules** (short dated lines every later video must follow). From the course practice "every mistake becomes a rule", in our words.
+1. **When a rule is written:** a review note shows an A21 mistake (a change of taste goes to `taste.md` instead); an edit-critic issue is seen twice, in two versions or two videos (`qc-checks.md` 10); or a V6 shape fix applies to future videos (`attention-emotion.md` 5).
+2. **How:** the date, one line saying what to do or never do, and its source (note number and version, critic file, or results file). No customer names.
+3. **When it is read:** at the start of every V2, V3 and V4, before the plan or the cut is touched. The edit critic checks against it.
+4. **The same mistake twice in one sitting** means stop, write the rule, then continue (in a fresh chat if the sitting is long).
+5. A rule changes only with the owner's yes, or when a later rule replaces it; the old one stays, marked "replaced" with the date.
+
 ---
 
 ## 4. Project folder layout
@@ -106,7 +117,7 @@ Video files are large, so they live **outside** the Business HQ and outside any 
   work/
     fixed/                   CFR and HDR-to-SDR copies (if needed)
     proxies/
-    analysis/                probe.json, frames/, sheets/, silences.txt, loudness.json, progress.txt
+    analysis/                probe.json, frames/, sheets/, silences.txt, loudness.json, render-progress.txt, batch-progress.txt
     assets/                  music/, sfx/, broll/, logo/, graphics/, look.cube (copied from the kit)
     edit/                    edl_vNN.json, filtergraph_vNN.txt, timeline_vNN.otio, captions_vNN.ass
   review/                    review copies BRAND_..._v03_RC_..., v04_FC_... (burned timecode)
@@ -145,16 +156,20 @@ Video files are large, so they live **outside** the Business HQ and outside any 
 07 Projects/A21 Video kit/
   glossary.md                  names, products and brand terms
   spelling.md                  Roman Hinglish and Devanagari spellings the owner approved
-  settings.md                  chosen transcription engine, arnndn model, loudness target, caption style
+  settings.md                  chosen transcription engine, arnndn model, loudness target, caption style,
+                               the motion personality pick (motion-captions.md 8), the AI style line (ai-models-map.md 3),
+                               optional tools installed with their versions (6.6)
   look.cube                    the business LUT
   styles.ass                   the caption and lower-third style block
-  lessons.md                   what worked and what to change, carried from video to video
-  broll-taste.md               the owner's B-roll likes and dislikes as short dated rules (filmmaking-broll.md 3)
+  lessons.md                   two parts: Lessons (what worked, from V6) and Rules (dated, from mistakes, 3.6)
+  taste.md                     the owner's likes and dislikes for pace, captions, music, colour, motion and B-roll,
+                               short dated lines from the owner's own words or approved picks (filmmaking-broll.md 3)
+  benchmark.md                 the yardstick reel: which one, where its file sits, why it works (set at the first video)
   music-library.md             index of licensed music and SFX by mood, with each file's path (sound.md 9.9)
   music-licences.csv           one row per library item (the audio files sit outside the HQ, below)
   references/reference-notes.md  5 to 10 analysed reference reels and their common patterns (platforms-now.md 7.1)
 ```
-Reference reel files themselves stay outside the HQ, in `~/Movies/MDM Video Work/<business>/references/`, and go to the Bin after analysis (owner's yes).
+Reference reel files themselves stay outside the HQ, in `~/Movies/MDM Video Work/<business>/references/`, and go to the Bin after analysis (owner's yes). The benchmark reel's file stays there for the V4 side-by-side check. Optional tools (6.6) and any helper scripts sit in `~/Movies/MDM Video Work/<business>/tools/` or the video's `work/analysis/`, never in the HQ.
 
 Rules:
 1. Claude never writes into `raw/`. All renders read `raw/` or `work/fixed/`.
@@ -188,6 +203,9 @@ Owner decision: **DaVinci Resolve timeline plus a clip pack. CapCut is not recom
 - Blocked in India since June 2020 (Section 69A IT Act), reportedly still blocked in 2026.
 - No official XML/FCPXML timeline import found. Its in-app music library splits personal and commercial tracks, a common licence trap.
 - So A21 makes no CapCut handoff. The handoff is always the Resolve timeline plus the clip pack (5.1, 5.2), saved in `handoff/`. Never ship CapCut library music.
+
+### 5.4 The last 5% route (the owner touches it up)
+The default stays: A21 delivers the video finished. If the owner wants to make the last small changes themselves (a trim, a caption word, an in-app sticker or audio), A21 hands over at about 95%: the clip pack (5.2) with the SRT and edit sheet for **VN, InShot or Instagram's Edits** on the phone, or the Resolve timeline (5.1) on a computer. **Never CapCut** (5.3). A21 says in one line which checks the owner's change can break (captions inside the safe box, loudness, licences), and offers to re-check their export (`ffmpeg-cookbook.md` 7.3) before it is posted.
 
 ---
 
@@ -239,11 +257,43 @@ Claude cannot watch video; locally it sees frames, transcripts and measurements.
 Use them for searching long footage ("every shot of the shop counter"), not for cut decisions on talking heads, where the transcript is better. Never upload footage showing customers who did not consent, or any footage showing patients or children.
 
 ### 6.5 What to avoid
-1. **CapCut**: never suggested for editing, handoff, captions or music (India block, licence traps, no XML import). It appears in A21 only on this "avoid" list and in the reason given in 5.3.
+1. **CapCut**: never suggested for editing, handoff, captions or music (India block, licence traps, no XML import). It appears in A21 only on this "avoid" list, in the reason given in 5.3, and as the "never" in the last-5% route (5.4).
 2. **Sora**: OpenAI announced on 24 Mar 2026 that the app, site and API are shutting down [reported, Axios/TechCrunch]. Do not plan around it.
 3. **FFmpeg MCP servers**: not needed. Claude Code runs FFmpeg directly; an MCP layer adds an unreviewed dependency.
 4. **evermeet.cx** FFmpeg builds on Apple Silicon Macs: Intel only, run through Rosetta.
 5. **Free tiers without commercial rights** (ElevenLabs Free, Kling free, app-library music not marked commercial).
+6. **Cloud modes of local tools** that upload footage (for example REA Video's model mode): never used (6.6).
+
+### 6.6 Optional runtime tools (owner's yes; nothing ships in the plugin)
+The plugin is Markdown only. When one of these tools would clearly help a video, Claude:
+1. says what it does for this video, and the fallback if the owner says no;
+2. names the tool, its source (the official repo only), its install size and its licence, and installs nothing (pip or venv, npm, git clone, model weights) before the owner's yes for that install;
+3. installs it and writes any helper script at run time in the owner's work folder (`~/Movies/MDM Video Work/<business>/tools/` or the video's `work/analysis/`), never in the HQ or the plugin;
+4. records the tool, version and date in the kit's `settings.md`, and in `licences.csv` if it shapes the final.
+
+| Tool | Job in A21 | Licence [checked 23 Dec 2026] | Caveats | Fallback |
+|---|---|---|---|---|
+| **librosa** (Python) | Beat, tempo and onset times for music sync (`sound.md` 7.4, `ffmpeg-cookbook.md` 5.12) | ISC | Pulls numpy, scipy and numba (a few hundred MB); a venv in the work folder, never the system Python | FFmpeg-only RMS method (`sound.md` 7.4) |
+| **REA Video** (JuneYaooo/rea-video) | Shot-by-shot breakdown of a reference reel: shot count, cut rhythm, framing changes, text timing, grade (`platforms-now.md` 7.1) | Apache 2.0 | **Local tools-only mode only**; its cloud model mode uploads the video and is never used. Its "remake with AI" plans are ignored. Official repo only (fake tokens use its name). Reference reels only with the owner's yes, analysis only | FFmpeg contact sheets, scene detection and a local transcript (`platforms-now.md` 7.1) |
+| **GSAP skills** (greensock/gsap-skills) | The reference Claude follows when it writes HyperFrames timelines (`motion-captions.md` 10) | MIT (skills); GSAP itself is free for commercial use under its own licence | Markdown only: guidance, not a renderer | Claude's own GSAP knowledge, checked frame by frame |
+| **HyperFrames** (heygen-com/hyperframes) | HTML-to-video for the few graphics FFmpeg and ASS do badly: animated charts, kinetic lower thirds, an animated end card (`motion-captions.md` 10) | Apache 2.0, no company-size limit | Needs Node; local renderer only, never a hosted route that uploads | FFmpeg + ASS |
+| **Huashu Motion** (alchaincyf/huashu-motion) | Packaging a talking head: name plate, number cards, keyword captions, chapter cards, as a transparent overlay over the cut | MIT (bundled GSAP and fonts keep their own licences) | Young (v0.2), tested on macOS only; its "Made with" end tag is **switched off every time**; the author's cartoon likeness is never reused; Devanagari tested on one still first | HyperFrames or FFmpeg + ASS overlays |
+| **Real-ESRGAN** (`realesrgan-ncnn-vulkan` macOS build) | Offline upscale of old founder photos, faded shop photos or a low-res logo, when Magnific credits are low or the owner does not want family photos uploaded | BSD-3-Clause | Unsigned 2022 build, no push since Aug 2024: macOS blocks it on first run and the owner approves it in System Settings, Privacy & Security; Claude never bypasses Gatekeeper. **Only the ncnn build, which has no face repair; never the Python build's `--face_enhance`**, so faces of real people are not restyled; nothing is invented: if the upscale changes a face, a label or any text, that result is not used; before and after shown to the owner. **Magnific stays the default upscaler** (`ai-models-map.md` 2) | Magnific upscale, or the photo as it is |
+| **Anidoodle** (alexgreensh/anidoodle) | Hand-drawn explainer inserts of 5 to 15 s (chalkboard, marker, flat vector, paper-craft) for a process or a problem and its fix | Apache 2.0 | Node install; the optional 373 MB sound pack is not needed; one author. A drawing is a `feeling` or `contrast` picture, never `proof`, and never replaces the owner's real footage | HyperFrames or FFmpeg graphics; a still with a slow push-in |
+
+Not adopted: Lemo Opuscar's style prompts are CC BY-NC and are never copied into A21 (an owner may install it on their own); the 3D and game-effect repos the owner shared have no editing job here.
+
+### 6.7 Helpers Claude can build on request (specs only)
+Small one-screen helpers, built by Claude in the chat **only after the owner's yes**, kept in the work folder, never shipped in the plugin (no .html in the repo). Each follows one recipe: show only the one thing the owner must decide, point at the problem, a few switches at most, one button for the answer.
+
+| Helper | What the owner sees | Built on |
+|---|---|---|
+| **Voice Enhance** | The same 10 s of voice in 2 to 3 cleanup versions, switches to compare them, one "this one" button | `sound.md` 3, `ffmpeg-cookbook.md` 5.6 |
+| **Drop-off Check** | The retention screenshot with each dip marked, the transcript line and frame at that moment, the named shape and cause | `attention-emotion.md` 5 |
+| **Cover Picker** | 3 to 5 candidate frames, each in the 3:4 grid crop beside the owner's last covers, one pick | `platforms-now.md` 1 (cover) |
+| **Footage Checker** | The test clip's frame with headroom, light, mic and background marked, and the one batched fix list | `filmmaking-broll.md` 9.6 |
+
+Without a helper, the same check is done in the chat with frames and a short list.
 
 ---
 
@@ -257,7 +307,7 @@ Use them for searching long footage ("every shot of the shop counter"), not for 
 
 ## 8. AI footage honesty rules
 
-1. AI B-roll is for **illustration only**: mood, concepts, processes, metaphors, generic places.
+1. AI B-roll is only for `feeling` and `contrast` pictures, and for `cover` beside such lines (`cover` beside a `proof` line stays real) (`filmmaking-broll.md` 3): mood, concepts, processes, metaphors, generic places. Never `proof`.
 2. **Never** generate a fake customer, testimonial, review, result, premises, product feature, team member, award or past event and present it as real.
 3. An AI re-enactment of the founder's real story is labelled on screen ("Recreation" or the owner's language equivalent).
 4. Turn on platform disclosure for realistic synthetic content: YouTube's "altered or synthetic content" setting, Meta's "AI info" label [established]. India's MeitY synthetic-content labelling rules and ASCI ad guidance: check the current text before stating legal requirements [to verify].

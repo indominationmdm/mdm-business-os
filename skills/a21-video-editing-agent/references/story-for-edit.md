@@ -97,7 +97,7 @@ The paper edit is written as a table with one row per script line or beat, so pi
 | # and timecode | Beat number; source clip and take, in and out; planned position on the timeline |
 | Line | The words, as said (or the script line it covers) |
 | P/N | New information or story move (P), or not (N, kept on purpose or cut; `editing-craft.md` 5.5) |
-| On screen | A-roll (size: wide, medium, close; punch-in), B-roll (shot and its line role: proof or illustration, `filmmaking-broll.md` 3), or graphic (text, document push-in, chapter card) |
+| On screen | A-roll (size: wide, medium, close; punch-in), B-roll (shot and its One Job tag: proof, feeling, contrast, stay-on-face or cover, `filmmaking-broll.md` 3), or graphic (text, document push-in, chapter card) |
 | Intended feeling | One word or phrase for what the viewer should feel here (the emotion map, `sound.md` 7.1) |
 | Sound | Music on/off and which track or mood, SFX on the word or event, silence, room tone, a drop-out |
 | Notes | Join flags, emotion hold, stillness bite, pickup needed, alternative A/B/C |
@@ -109,7 +109,7 @@ The owner never reads this table on the V2 screen; it is Claude's plan and the e
 Indian trailer editors build two or three openings and choose; the same habit avoids revision rounds here.
 1. **Always for the hook:** 2 to 3 opening variants (a different first line, a proof-first frame, a different on-screen text), each with its frames. Optionally a 3 to 5 s low-resolution render of each from the source (`-crf 30`, 540×960) so the owner sees, not reads.
 2. **Elsewhere only where a real choice exists:** for example two B-roll treatments of the proof section, or a chronological versus start-at-the-crisis order for a founder story. At most two such sections.
-3. The **one-screen limit holds:** the hook pick plus at most two other picks, so the owner never faces more than 3 decisions; every pick carries Claude's recommendation. Other sections go ahead on the recommendation, written in the plan. The stillness bite (`playbook-founder-story.md` 7) is approved inside the radio edit, not as a separate decision. Teaser opening variants are shown with the teaser's own review copy (V4 or V5), not on the V2 screen.
+3. The **one-screen limit holds:** the hook pick plus at most two other picks, so the owner never faces more than 3 decisions; every pick carries Claude's recommendation. Other sections go ahead on the recommendation, written in the plan. The stillness bite (`playbook-founder-story.md` 7) is approved inside the radio edit, not as a separate decision. At a business's first video, the motion personality pick (`motion-captions.md` 8) takes one of the two non-hook slots; it never adds a fourth decision. At a first video with AI jobs, the three slots are the hook, the motion pick and the AI jobs (`ai-models-map.md` 3; the AI style line rides inside the AI-jobs decision or is asked at the end of V1); creative alternatives wait for the next video or go ahead on the recommendation. Teaser opening variants are shown with the teaser's own review copy (V4 or V5), not on the V2 screen.
 4. The owner's choice, in their words, goes in `video-status.md` and the plan's Notes column; an unchosen variant is kept only as text, never rendered at full quality.
 
 ### Commands to test on first use

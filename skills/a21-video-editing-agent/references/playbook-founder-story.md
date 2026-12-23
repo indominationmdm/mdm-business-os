@@ -97,6 +97,7 @@ Rules:
 - **Kuleshov, honestly:** a quiet listening face followed by an old photo of the first shop reads as memory; never use juxtaposition to imply something untrue.
 - No stock laptops and skylines standing in for the real place. An AI re-enactment of a real past moment only with the owner's yes, labelled "Recreation" on screen and declared at upload.
 - Family members, first employee and first customer on screen only with their consent.
+- Story options that suit founder stories (`playbook-reels-shorts.md` 3, `filmmaking-broll.md` 3): a real photo or document behind every name and date said, and a face card for each new person not on camera (consent first, or the owner's yes for someone who has died).
 
 ## 7. Sound
 

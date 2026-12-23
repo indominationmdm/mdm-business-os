@@ -121,6 +121,13 @@ The strongest openings combine visual, verbal and text, all saying the same prom
 
 After publishing: compare skip rate or viewed-vs-swiped with the channel's median.
 
+**Stop / Stay / Act** (from Alex's video-editing course, in our words): three plain words for the owner. **Stop:** does the opening stop the thumb (this section)? **Stay:** does every part earn the next second (section 5, 10.1)? **Act:** is there one clear ask, and does the video end right there? Three tests check them, on every cut, and at the first video also on the owner's last 3 to 5 reels (SKILL V1), so the owner sees their own pattern before the edit:
+1. **Mute test:** with no sound, is the promise readable on screen by 2 s? (QC 5.15; the whole-video mute read is QC 5.11 and 9.1.)
+2. **Pause test:** stop on any frame of the contact sheet: what job is this picture doing? (QC 2.14, the One Job Rule in `filmmaking-broll.md` 3.)
+3. **Act test:** one ask only; on Reels and Shorts nothing after it but the planned end hold (QC 1.14).
+
+For the past-reels run the owner shares the files or screen recordings, with their yes; the files stay outside the HQ and go to the Bin after the notes. The result is a short list in `video-status.md` of what each test shows. No score.
+
 **Myth:** "you have 3 seconds because attention spans are 8 seconds". The 3-second figure comes from how feeds count views and from swipe behaviour. People watch two-hour films; they skip irrelevant openings.
 
 ---
@@ -149,6 +156,16 @@ The retention graph shows the share still watching at each moment. Shapes: an ea
 4. Name the likely cause from the list above.
 5. Write one lesson per dip into the video's `results.md` and the kit's `lessons.md` (`07 Projects/A21 Video kit/`), and apply it in the next V2 plan.
 6. Judge against the channel's own median, never internet benchmarks.
+
+**Shape → cause → fix (V6).** Name the shape first, then find its cause on the transcript line and the frame at that moment, then write the fix for the next V2 (`workflow-tools.md` 3.6):
+
+| Shape on the graph | Usual cause | Fix for the next video |
+|---|---|---|
+| **Early cliff** (a big drop in the first 1 to 3 s on Reels and Shorts, the first 30 s on long) | Unclear or slow opening; a cheap or unreadable frame 0; a hook that does not match the cover or title | A stronger first frame and first line (section 4); the promise readable on mute by 2 s; the run-up cut |
+| **Middle drop** (a dip or a slide after the hook held) | Nothing new for too long (P/N stall, sameness, 10.1); the picture not matching the words; a tangent or a repeat | Cut or tighten the stretch; a picture with a job on the exact word (`filmmaking-broll.md` 3); a size, B-roll or music change with a reason; a re-hook before the predicted dip |
+| **Weak end** (watching holds but few saves, sends, comments or enquiries; or a drop just before the ask) | No ask, several asks, or the end signalled early ("to wrap up") | One ask inside the content, then end (QC 1.14); no sign-off |
+
+One graph is a hint, not a verdict. A fix becomes a dated rule in `lessons.md` when its cause is clear on the line, or when the same shape shows on two videos [calibrate]. The next V2 checks the plan against those rules.
 
 ### Commands to test on first use
 

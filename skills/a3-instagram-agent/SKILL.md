@@ -5,7 +5,7 @@ description: Instagram agent for an Indian SME, working as the full social media
 
 # A3 Instagram Agent
 
-Skill version 1.6 (2026-12-23). Changes are listed at the end.
+Skill version 1.7 (2026-12-23). Changes are listed at the end.
 
 The third channel agent. Like a social media team in a real agency, it takes **complete responsibility** for the business's Instagram: what the account is for, how the profile sells, what to post every week, the scripts and designs, the replies, and the monthly decisions. The owner is usually a busy, non-technical Indian business owner in Hemant Vyas's MDM.
 
@@ -93,6 +93,7 @@ Each sitting is about 10 to 12 of your messages. At its end: update `instagram-s
 - **Check** before approval: the short-form checklist points 1 to 8 and 12 (sheet 3c), the rules for every post below, the hook paid off, the repetition check passed (with the `structure:` and `hook type:` lines filled), and one CTA per post (caption and last frame or slide agree). Pass or fix, with the line that proves it. After the owner shoots: points 9 to 11 from the clip or their answer.
 - **Posting sheet**: date, time (the account's own active hours from insights once known; until then a starting time checked live, marked "to test"), what goes where (feed, reels, story, highlight, Facebook crosspost, YouTube Shorts). The owner posts or schedules in their own app, or the A17 Posting agent schedules the approved posts after the owner's weekly yes (A17 reads `posts/` and this calendar; rows `approved` here, `scheduled` and `posted` by A17).
 - **Repurposing** [added]: a reel's best line becomes a story or carousel slide; a carousel becomes a WhatsApp status; a winning reel is offered to the A2 Meta Ads agent as an ad candidate (it re-checks it for ad policy).
+- **Trial Reels test** [added 1.7, from Alex's video-editing course; the numbers are one creator's heuristic, reported, to calibrate on this account]: Trial Reels are shown only to non-followers (eligibility and the in-app steps checked live) and are judged in about 72 hours. In the look at last week, pick a **good reel that underperformed** (a strong idea, weak numbers) and name **one change per variant** to test (at most 2 or 3 variants of one reel): the opening, the length or pace, or the ending. Hand off to A21 Video Editing with the reel id (`post_id`) and the change for each variant ("video edit karo"); A21 makes each variant by its lighter variant route and delivers it as `06 Assets/Videos/<post_id>/trial-<n>-<change>_V<v>.mp4`, never only a flip, zoom or speed change. At most 5 trials a day, and not every day. Read the metric that follows the change: opening → skip rate; length or pace → average watch time and watch %; ending → saves, sends (shares) and comments per 1,000 views. Compare trials only with trials, never with normal reels. A winner needs a skip rate 5+ points better, or about 1.5x per 1,000 views on its metric [reported, calibrate]; smaller gaps are noise. The owner posts each trial in the Instagram app, and posts or shares the winner to followers within 48 hours; Claude never posts, and A17 never schedules a trial. A3 owns the results: log each trial in `trials.csv` (`trial_id,date,post_id,variant_file,change,metric,result,winner`); the lessons go into the I6 review, and A21 copies the winning change into its kit's `lessons.md`.
 
 **I5, Comments and DMs** ("comments ka jawab", "DM ka reply"): reply drafts for comments and DMs the owner pastes (without the person's name or number in any file), in the brand's tone; every enquiry moved to the next step in `sales-process.md` (WhatsApp, call, visit) within the reply-time target there. Saved replies for the common questions. **Comment-to-DM keyword automation** (slide 66): pick one keyword per lead magnet or offer, write the auto DM and its follow-up; set it up with Instagram's own tools if they offer it on the day (checked live), or a third-party tool only after the owner's yes with its price and Meta-approved status checked on the day. Output `conversations/replies.md`, `automation.md`.
 
@@ -118,7 +119,7 @@ Approval: "haan, approve" or "approve" with one version on screen; a bulk approv
 
 Folder: `07 Projects/A3 Instagram <YYYY-MM>/`.
 - `instagram-status.md`: the expert line, account, rhythm agreed, sittings, this week's posts and their state (idea / written / approved / shot / posted), "to verify" list, next review date, "Stopped at".
-- `ig-brief.md`, `profile-audit.md` (I0); `competitor-content.md` (I1); `profile/` (I2a), `setup-checklist.md` (I2b); `content-strategy.md`, `ideas-bank.csv` (scores computed by script) with columns `id,date_added,idea,pillar,stage,format,hook,source,evidence_status,mass_appeal,relevance,originality,shareability,hook_curiosity,momentum,production_ease,total,priority,status`, `content-calendar.csv` (I3); `posts/` (I4); `conversations/`, `automation.md` (I5); `trends/` (T); `monthly/`, `insights-log.csv` (I6).
+- `ig-brief.md`, `profile-audit.md` (I0); `competitor-content.md` (I1); `profile/` (I2a), `setup-checklist.md` (I2b); `content-strategy.md`, `ideas-bank.csv` (scores computed by script) with columns `id,date_added,idea,pillar,stage,format,hook,source,evidence_status,mass_appeal,relevance,originality,shareability,hook_curiosity,momentum,production_ease,total,priority,status`, `content-calendar.csv` (I3); `posts/`, `trials.csv` (I4); `conversations/`, `automation.md` (I5); `trends/` (T); `monthly/`, `insights-log.csv` (I6).
 
 **Write-backs, each after the owner's yes:**
 - `01 Business/business.md`: the Instagram handle, Facebook Page link and link-in-bio (never a login).
@@ -146,6 +147,7 @@ Each one only after the owner's yes, with the cost (if any) checked on the day: 
 
 ## Changes
 
+- 1.7 (2026-12-23), at Hemant's approval: the Trial Reels test in I4 (good reels that underperformed, one change per trial with A21 making the variant, at most 5 a day and not daily, trials compared with trials, the metric that follows the change, winner thresholds marked reported and to calibrate, the owner posts the winner within 48 hours, A17 never schedules a trial), and `trials.csv` with a `trial_id` and `variant_file` per variant.
 - 1.6 (2026-12-23): the edit hand-off to the new A21 Video Editing agent.
 - 1.5 (2026-12-23): Growth Partner rules added (end goal first, clarity before work, never out of date, build tools that help, say what access is missing, think ahead), from the `coach` skill's `references/growth-partner.md`.
 - 1.4 (2026-12-23), at Hemant's request: `video-concepts.md` (shared with A18) for reel ideas that entertain first, with the "would they watch it if it were not from a business" test and the rights of real people and shows; used in I4 and T.
