@@ -6,7 +6,7 @@ State as of 23 Dec 2026. Re-check facts marked [reported] or [to verify] online 
 
 > **Claude asks before installing anything** (Homebrew, FFmpeg, Python packages, Whisper models, fonts), says what it is for and how big it is, and **the owner answers any computer password or admin prompt**. Claude never types or stores a password.
 
-> **Where files live.** Raw and work files sit outside synced folders, by default `~/Movies/MDM Video Work/<business>/<video-id>/` (Windows `%USERPROFILE%\Videos\MDM Video Work\<business>\<video-id>\`). `raw_path` and `work_path` are absolute paths written in `video-status.md`. Every command here runs after `cd "<work_path>"`, so `raw/...` below means the video's raw folder (for a shoot shared by several videos, use the shared `raw_path` written in `video-status.md`) and `work/...`, `review/...`, `exports/...`, `fonts/` are inside work_path. The HQ run folder `07 Projects/A21 Video <YYYY-MM>/<video-id>/` keeps only the small files (status, plans, review notes, QC, `licences.csv`, results). The business's kit files (`glossary.md`, `spelling.md`, `settings.md`, `look.cube`, `styles.ass`, `lessons.md`, `taste.md`, `benchmark.md`, `music-library.md`, `music-licences.csv`, `references/reference-notes.md`) are in `07 Projects/A21 Video kit/`. The kit's music and SFX audio is large, so it sits outside the HQ in `~/Movies/MDM Video Work/<business>/kit-media/music/<mood>/` and `.../kit-media/sfx/<type>/` (path in the kit's `settings.md`, `sound.md` 9.9). Copy `look.cube`, `styles.ass` and the chosen music and SFX files into work_path before a render.
+> **Where files live.** Big files sit in the business's MDM Video Studio, outside the HQ and any synced folder: `studio_path`, by default `~/Movies/MDM Video Studio/<Business>/` (Windows `%USERPROFILE%\Videos\MDM Video Studio\<Business>\`), written in the kit's `settings.md` (layout, setup and the drop-in check in `workflow-tools.md` 4). A video's `work_path` is `03 Projects/<video-id>/` inside it; its `raw_path` is the shoot folder in `02 Raw Footage/<category>/<YYYY-MM-DD> <shoot-name>/`, linked as `raw` inside work_path on a Mac (on Windows or an exFAT drive there is no link: use the full `raw_path`). Both are absolute paths written in `video-status.md`. Every command here runs after `cd "<work_path>"`, so `raw/...` below means the video's raw folder (for a shoot shared by several videos, the shared `raw_path` written in `video-status.md`) and `work/...`, `review/...`, `exports/...`, `fonts/` are inside work_path. The HQ run folder `07 Projects/A21 Video <YYYY-MM>/<video-id>/` keeps only the small files (status, plans, review notes, QC, `licences.csv`, results). The business's kit text files (`glossary.md`, `spelling.md`, `settings.md`, `styles.ass`, `lessons.md`, `taste.md`, `benchmark.md`, `music-library.md`, `music-licences.csv`, `references/reference-notes.md`) are in `07 Projects/A21 Video kit/`. The media live in the Studio: music in `05 Background Music/<mood>/`, SFX in `06 Sound Effects/<type>/` (`sound.md` 9.9), fonts, logos and `look.cube` in `07 Graphics & Assets/` (`Fonts/`, `Logo & Brand/`, `LUTs & Looks/`). Before a render, copy `styles.ass`, `look.cube` and the chosen music, SFX and font files into work_path (`work/assets/`, `fonts/`). Approved finals are also copied to `04 Final Videos/<type>/<YYYY>/<MM>/` (`workflow-tools.md` 4.4).
 
 > **Long renders.** Claude Code stops a foreground command at 10 minutes. Before any full render, time a 10 s test of the same command and estimate the full time. Any render over about 5 minutes runs in the background with `-progress work/analysis/render-progress.txt -nostats` added (inside work_path), and Claude reads that file to report progress. `-progress` empties its file each time it starts, so it never shares a file with the batch log (5.11).
 
@@ -57,7 +57,7 @@ winget install -e --id Gyan.FFmpeg
 - **After the winget install** the open chat does not see the new PATH yet: either call ffmpeg by its full path (find it with `where.exe ffmpeg` in a new terminal, or under `%LOCALAPPDATA%\Microsoft\WinGet\Packages\Gyan.FFmpeg_*\...\bin\`), or ask the owner to restart the chat.
 - Claude Code on Windows runs commands in **Git Bash**, so `grep`, `tail` and `head` in this file work as written.
 - Fonts: drawtext `fontfile` and ASS `fontsdir` point to the run's `fonts/` folder (`fontfile=fonts/NotoSans-Regular.ttf`), never a system font path. If a filter needs an absolute Windows path, escape the drive colon: `C\:/Users/...`.
-- Windows work folder: `%USERPROFILE%\Videos\MDM Video Work\<business>\<video-id>\`.
+- Windows Studio: `%USERPROFILE%\Videos\MDM Video Studio\<Business>\` (or `%USERPROFILE%\MDM Video Studio\<Business>\` when Videos is backed up by OneDrive), the video's work_path `03 Projects\<video-id>\` inside it. No `raw` link on Windows (Git Bash `ln -s` may copy the files): use the full `raw_path`.
 
 ### 1.5 Check the build (Claude runs this after every install)
 ```bash
@@ -393,7 +393,7 @@ eq=contrast=1.05:gamma=1.03:saturation=1.05
 curves=master='0/0.02 0.25/0.22 0.5/0.5 0.75/0.78 1/0.98'
 split[a][b];[b]lut3d=file=work/assets/look.cube:interp=tetrahedral[l];[a][l]blend=all_mode=normal:all_opacity=0.4
 ```
-Measure with signalstats before and after. Creative LUTs at 20 to 50% for business content [to verify blend syntax]. `look.cube` is the business LUT from the kit folder (`07 Projects/A21 Video kit/look.cube`), copied into `work/assets/` for the render.
+Measure with signalstats before and after. Creative LUTs at 20 to 50% for business content [to verify blend syntax]. `look.cube` is the business LUT from the Studio (`07 Graphics & Assets/LUTs & Looks/look.cube`), copied into `work/assets/` for the render.
 
 ### 5.10 After every render: measure, then the edit critic (V3, V4)
 Never report a render as done from the command alone. Before it, write the expected length, size and frame rate in the plan notes; after it, probe the file (7.3 commands) and compare. Then gather the inputs for the edit-critic pass (`qc-checks.md` 10):
@@ -549,7 +549,7 @@ Send finals as a WhatsApp **document** or a Drive link, never as a normal WhatsA
 - Writing ASS colours in RGB order; mixing `\k` centiseconds with `\t` milliseconds.
 - No `fontsdir`, so the render silently uses a fallback font without Devanagari.
 - Rendering finals from review copies (timecode burned in, double compression).
-- Unquoted paths with spaces (`07 Projects`, `MDM Video Work`).
+- Unquoted paths with spaces or `&` (`07 Projects`, `MDM Video Studio`, `Hooks & Openings`).
 - Forgetting `-map_metadata -1 -map_chapters -1`, so the shop's or home's GPS location goes out with the video.
 - Letting FFmpeg pick the audio track on an iPhone file with several tracks.
 - Running a long render in the foreground (stopped at 10 minutes) instead of in the background with `-progress`.

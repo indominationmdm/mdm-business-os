@@ -321,10 +321,10 @@ How the agent briefs an owner to shoot missing shots. Send **one batched brief**
 - No staged "customers" presented as real customers, no invented results.
 
 ### 9.3 Sending originals (footage in)
-- Claude opens the video's `raw_path` folder (from `video-status.md`, default `~/Movies/MDM Video Work/<business>/<video-id>/raw/`, Windows `%USERPROFILE%\Videos\MDM Video Work\...`) in Finder or Explorer, and the owner puts the files there.
+- Claude opens the Studio's Inbox, `<studio_path>/02 Raw Footage/00 Inbox - naya footage yahan/` (default `~/Movies/MDM Video Studio/<Business>/...`, Windows `%USERPROFILE%\Videos\MDM Video Studio\<Business>\...`), in Finder or Explorer, and the owner puts the files there. With the owner's yes, Claude sorts a checked copy into the shoot folder, which becomes `raw_path` (`workflow-tools.md` 4.3); the original is never deleted by the sort.
 - Ways to send: AirDrop, a cable, Google Drive, or WhatsApp Desktop as a **document/file**, never as a normal WhatsApp video (it is heavily compressed) [established].
 - If clips already came compressed through WhatsApp, ask **once** for the originals. If they are not available, use the clips, note "soft" for them in `intake.md`, and do colour matching only (no heavy grading or punch-ins on them).
-- Owners never drop footage in `08 Inbox`; footage goes only to `raw_path`.
+- Owners never drop footage in the HQ's `08 Inbox`; footage goes only to the Studio's `02 Raw Footage/` Inbox.
 - Do not edit, filter or trim clips in the phone before sending.
 - Keep the original file names.
 

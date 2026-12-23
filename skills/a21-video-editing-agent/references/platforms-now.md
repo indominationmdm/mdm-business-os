@@ -180,7 +180,7 @@ Output: a one-page, dated "what's working now" brief with sources and a confiden
 6. Posting time suggestion.
 7. Risks: originality, music rights, AI labels.
 8. Confidence (high, medium, low) and what would change it.
-9. Whether the business's reference library (7.1) still holds: patterns confirmed, patterns gone tired, references to add (owner's yes).
+9. Whether the business's reference library (7.1) still holds, after the Studio's drop-in check (`workflow-tools.md` 4.3) has picked up any new files or `links.md` rows: patterns confirmed, patterns gone tired, references to add (owner's yes).
 
 **Step 6. Results check (V6) at 48 hours and 7 days.** Ask for Insights screenshots. Compute sends ÷ reach and likes ÷ reach, compare with the account's last 10 posts and with the brief's prediction. Shorts: engaged views and viewed vs swiped; long-form: retention at 0:30 and average percentage viewed against the channel's own similar videos. Save what was learnt in `results.md` for this video and in the kit's `lessons.md` (`07 Projects/A21 Video kit/lessons.md`) so the next plan starts smarter.
 
@@ -191,16 +191,16 @@ Output: a one-page, dated "what's working now" brief with sources and a confiden
 4. Collect no private individuals' personal data beyond what the analysis needs; India's DPDP Act 2023 applies to personal data [established law; application to public social data to verify].
 5. Small runs. **No paid run without the owner's yes on the estimated cost.**
 
-### 7.1 The business's reference library (kit folder, built once, refreshed with each Trend Pulse)
+### 7.1 The business's reference library (files in the Studio, notes in the kit; built once, refreshed with each Trend Pulse)
 
-A per-business set of 5 to 10 reference reels the owner likes or the niche scan shows working, analysed so every plan starts from what fits this ICP. Kept in `07 Projects/A21 Video kit/references/reference-notes.md`. **Analysis only, after the owner's yes:** no footage, music, text, covers or exact structure of another creator is reused, and no reference is used as a template.
+A per-business set of 5 to 10 reference reels the owner likes or the niche scan shows working, analysed so every plan starts from what fits this ICP. The files and links sit in the Studio's `01 Reference Library/` (its subfolders by what the owner liked, and `links.md`, `workflow-tools.md` 4); the analysis is kept in the HQ kit's `07 Projects/A21 Video kit/references/reference-notes.md`. The owner may drop a file or add a link row at any time; the drop-in check at the start of each sitting finds it and offers the analysis (`workflow-tools.md` 4.3). **Analysis only, after the owner's yes:** no footage, music, text, covers or exact structure of another creator is reused, and no reference is used as a template.
 
 **Getting the material** (each route needs the owner's yes):
-1. **The owner shares** a link or the file (a saved Reel, a screen recording, a YouTube link). Files go to `~/Movies/MDM Video Work/<business>/references/` (outside the HQ and synced folders), never into `raw/` or a video's `work/`.
+1. **The owner shares** a link or the file (a saved Reel, a screen recording, a YouTube link): a file into the fitting `01 Reference Library/` subfolder (`Reference Videos/` when unsure), a link as a row in `01 Reference Library/links.md`. Never into `02 Raw Footage/`, `raw/` or a video's `work/`; frames and transcripts made for the analysis go to `03 Projects/_a21/references/<file name>/`.
 2. **Apify** (section 7 step 2) only with the owner's yes on the cost: metadata and a transcript, from public data. The video-download add-on only if the owner also says yes to it.
 3. **Frames and data via FFmpeg** on the file: contact sheet at one frame per second, frames at 0, 0.5, 1, 2 and 3 s, scene detection for the cut rate (`ffmpeg-cookbook.md` 2.2 and 2.3), and a local `whisper-cli` transcript (no cloud transcription). Loudness and silences as in 2.5 and 2.6.
 4. **Shot breakdown with REA Video (optional):** after the owner's yes for the install (`workflow-tools.md` 6.6), run it on the reference file in its **local tools-only mode**, never its cloud model mode, which uploads the video. Keep only the movement facts: shot count, cut rhythm, framing changes, text timing and grade, for points 2 to 5, 7 and 8 below. Its remake suggestions are ignored. Without it, item 3 gives the same facts more slowly.
-5. After the notes are written, the reference files are listed and moved to the Bin as one batch after the owner's yes; the notes stay.
+5. After the notes are written, the reference files stay in `01 Reference Library/`: it is the owner's own library, and A21 never moves or deletes anything there (a file the owner no longer wants goes to `08 Archive/Unused Assets/` only with their yes). Each note names its file or `links.md` row.
 
 **Ten points per reference** (one block each in `reference-notes.md`, with the account handle, link, date viewed and views versus that account's median):
 1. **Hook:** the first spoken line and the on-screen text, in one line each, described rather than copied.

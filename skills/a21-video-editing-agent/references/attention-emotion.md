@@ -130,7 +130,7 @@ After publishing: compare skip rate or viewed-vs-swiped with the channel's media
 2. **Pause test:** stop on any frame of the contact sheet: what job is this picture doing? (QC 2.14, the One Job Rule in `filmmaking-broll.md` 3.)
 3. **Act test:** one ask only; on Reels and Shorts nothing after it but the planned end hold (QC 1.14).
 
-For the past-reels run the owner shares the files or screen recordings, with their yes; the files stay outside the HQ and go to the Bin after the notes. The result is a short list in `video-status.md` of what each test shows. No score.
+For the past-reels run the owner shares the files or screen recordings, with their yes; the files go to the Studio's `01 Reference Library/Reference Videos/` with the prefix `own_` (`workflow-tools.md` 4) and stay there as the owner's own; nothing is deleted. The result is a short list in `video-status.md` of what each test shows. No score.
 
 **Myth:** "you have 3 seconds because attention spans are 8 seconds". The 3-second figure comes from how feeds count views and from swipe behaviour. People watch two-hour films; they skip irrelevant openings.
 

@@ -125,7 +125,7 @@ Notes:
 
 **Rule.** Burn captions with the `subtitles` (or `ass`) filter, which uses libass with HarfBuzz shaping. Use `ffmpeg-full` (it ships libass 0.17.x, HarfBuzz, FreeType, fontconfig and whisper); the plain Homebrew `ffmpeg` formula cannot burn captions or draw text. [established, checked 23 Dec 2026] Use `drawtext` only for simple static labels, and only after the test line passes. [to verify on our build]
 
-**Project fonts.** Copy font files into the project `fonts/` folder and always pass `fontsdir=`, so the render never depends on system fonts. All below are SIL Open Font License 1.1 on Google Fonts, free for commercial video:
+**Project fonts.** Copy font files into the project `fonts/` folder (from the Studio's `07 Graphics & Assets/Fonts/`, where only fonts that passed the glyph check (9.1) and are licensed for video are kept, `workflow-tools.md` 4.1) and always pass `fontsdir=`, so the render never depends on system fonts. All below are SIL Open Font License 1.1 on Google Fonts, free for commercial video:
 - **Noto Sans Devanagari**: widest coverage, many weights; the safe default.
 - **Mukta**: modern, friendly, 7 weights including ExtraBold; good for bold Reels.
 - **Hind**: clean, 5 weights.

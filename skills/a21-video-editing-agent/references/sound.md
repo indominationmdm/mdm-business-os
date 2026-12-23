@@ -416,15 +416,17 @@ item,type,source,url,licence_or_plan,ai_tool_model,date,where_used
 
 No row, no delivery. This is the first thing a Content ID dispute or a legal notice asks for. Before V5, check that every audio item in the timeline has a row and that each "where_used" is allowed by its licence.
 
-### 9.9 The business's music and SFX library (kit folder)
+### 9.9 The business's music and SFX library (index in the kit, files in the Studio)
 
 Licensed tracks and sounds that suit this business, chosen once and reused across its videos, so the brand sounds the same and each video does not start a new search.
 
-**Where:** the small files in the HQ kit `07 Projects/A21 Video kit/`, the audio outside the HQ and any synced folder (audio files are large, the same rule as footage):
+**Where:** the small files in the HQ kit `07 Projects/A21 Video kit/`, the audio in the business's MDM Video Studio (`studio_path` in the kit's `settings.md`, outside the HQ and any synced folder, `workflow-tools.md` 4):
 - `music-library.md` (HQ kit): the index, one table per mood, with each file's full path;
-- `~/Movies/MDM Video Work/<business>/kit-media/music/<mood>/` (Windows `%USERPROFILE%\Videos\MDM Video Work\<business>\kit-media\music\<mood>\`): the audio files, by mood: `calm`, `hopeful`, `driving`, `emotional`, `playful`, `tense`, `triumph` (add a mood only when a real video needs it); the `kit-media` path is written in the kit's `settings.md`;
-- `~/Movies/MDM Video Work/<business>/kit-media/sfx/<type>/`: `whoosh`, `hit`, `riser`, `click`, `ambience` (real recorded ambience of this business's own place is the best ambience);
+- `<studio_path>/05 Background Music/<mood>/`: the music files, in these mood folders: `Calm`, `Hopeful`, `Emotional`, `Motivational`, `Energetic`, `Cinematic`, `Corporate`, `Playful`, `Suspense & Dramatic`. The owner (or Claude, with the owner's yes) may add a mood folder; it is then added to the index. The emotion map's feelings (7.0) are matched to these moods, for example grit or drive to `Energetic` or `Motivational`, doubt or tension to `Suspense & Dramatic`, pride or a win to `Motivational` or `Cinematic`, relief to `Hopeful` or `Calm`;
+- `<studio_path>/06 Sound Effects/<type>/`: `Whooshes & Transitions`, `Impacts & Hits`, `Risers & Drops`, `Ambience` (real recorded ambience of this business's own place is the best ambience), `Clicks & UI`, `Nature & Real World`;
 - `music-licences.csv` (HQ kit): one row per item in the standard columns `item,type,source,url,licence_or_plan,ai_tool_model,date,where_used`, where `where_used` lists the video ids that used it.
+
+**Owner drops.** The owner may drop a track or a sound into the right folder at any time. The drop-in check at the start of each sitting finds it (`workflow-tools.md` 4.3): Claude adds its index row and its licence row, asking the owner for the source and plan if they are not known. An item whose licence is unknown is marked "licence unknown: not used" in the index, gets no licence row until the owner gives its source and plan, and is never used in any video before that.
 
 **Index fields per item** in `music-library.md`: item (title and library ID), mood, BPM and key if the library gives them, stems and cutdowns available (15, 30, 60 s), the feeling it suits in this brand, where it fits (founder story, Reels, YouTube chapter changes, end card), the plan it was downloaded under, and notes from use ("worked under fast Hindi speech", "too bright for clinic content"). No customer names.
 
@@ -434,7 +436,7 @@ Licensed tracks and sounds that suit this business, chosen once and reused acros
 3. Before reusing an item in a new video, check the subscription is still active and the use is allowed [to verify the library's current terms after cancelling]; copy its row into that video's `licences.csv` with `where_used` filled, and add the video id to the kit row.
 4. The library belongs to this business only. It is never copied into another business's kit (that would be client work, and the plan may not cover it).
 5. The brand sound decided in section 6 (soft and organic, or punchy) is recorded in the brand kit (section 6); the library holds the matching files and the sonic logo file, if any.
-6. Grow it from V2 shortlists and V6 lessons; ask the owner before adding a new paid download.
+6. Grow it from V2 shortlists, V6 lessons and the owner's own drops; ask the owner before adding a new paid download. An item no longer wanted moves to `08 Archive/Unused Assets/` with the owner's yes, its rows kept and marked "archived".
 
 ---
 

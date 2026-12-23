@@ -238,7 +238,7 @@ Mistakes: matching saturation before balance; making every phone look like the w
 split[a][b];[b]lut3d=file=look.cube[l];[a][l]blend=all_mode=normal:all_opacity=0.4
 ```
 (both inputs in the same pixel format; syntax to test on first use).
-- **Generate a LUT per business:** render a Hald identity (`haldclutsrc`), run it through the approved correction-and-look chain, save it, and apply with `haldclut` (or write a `.cube`). Save it as `look.cube` in that business's kit folder (`07 Projects/A21 Video kit/look.cube`) so every future video uses the same look; copy it into the video's `work/assets/` for each render.
+- **Generate a LUT per business:** render a Hald identity (`haldclutsrc`), run it through the approved correction-and-look chain, save it, and apply with `haldclut` (or write a `.cube`). Save it as `look.cube` in that business's MDM Video Studio (`07 Graphics & Assets/LUTs & Looks/look.cube`, its one home, `workflow-tools.md` 4) so every future video uses the same look; copy it into the video's `work/assets/` for each render.
 
 ### 7.3 LUT licensing
 
@@ -282,7 +282,7 @@ A brand's colour lives mostly in wardrobe, backdrop, props and graphics, and onl
 2. Turn mood into tone first: contrast (soft or crisp), black level (deep or slightly matte), saturation (restrained or vivid), white temperature (warm or neutral-cool).
 3. Turn brand colour into a small nudge: teal/blue brand → slightly cooler shadows; saffron/gold brand → slightly warmer highlights. `colorbalance` ±0.02–0.04.
 4. Protect skin: re-measure the face after the look. Skin hue may move no more than about 3–5°, chroma no more than about 10–15% **[calibrate]**. If more, lower the strength or restore reds/yellows with `selectivecolor`/`huesaturation`.
-5. Save the look as the business's LUT, `07 Projects/A21 Video kit/look.cube` (section 7.2), and note its strength and source chain in the kit's `settings.md`.
+5. Save the look as the business's LUT, `<studio_path>/07 Graphics & Assets/LUTs & Looks/look.cube` (section 7.2), and note its strength and source chain in the HQ kit's `settings.md`.
 6. Composite graphics **after** the grade with exact brand hex values, so the logo colour stays true.
 
 By type: Reels and YouTube series need the strongest consistency (the feed is a wall of videos); brand films may carry a slightly stronger look; founder stories lean natural-warm whatever the brand colour.

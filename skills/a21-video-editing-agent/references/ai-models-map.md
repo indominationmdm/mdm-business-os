@@ -17,7 +17,7 @@ Marks: [official] = the platform's own tool catalogue, cost tool or pricing page
 | Cutting, joining, the radio edit, pacing | **FFmpeg** (local) | Frame-exact, free, private. Magnific's free `video_cut` and `video_concatenate` need an upload. |
 | Captions (Hindi, Hinglish, English, Devanagari), lower thirds, end cards | **FFmpeg + libass**, `whisper-cli` transcript | Exact brand fonts and kit spellings. AI caption burners get Devanagari and names wrong. |
 | Dialogue cleanup, loudness, ducking, music edit | **FFmpeg** (`arnndn`, `loudnorm`, sidechain) first | Free, good for most phone audio. |
-| Colour, shot matching, the brand LUT | **FFmpeg** (`lut3d`, `zscale`) | Repeatable, uses the kit's `look.cube`. Magnific grades at most 20 s a clip. |
+| Colour, shot matching, the brand LUT | **FFmpeg** (`lut3d`, `zscale`) | Repeatable, uses the business's `look.cube` (Studio `07 Graphics & Assets/LUTs & Looks/`). Magnific grades at most 20 s a clip. |
 | Reframing, speed, zooms, Ken Burns, final export, metadata removal, QC | **FFmpeg** | Free, no upload. The final file is never made on a cloud tool. |
 | B-roll the shoot lacks, VFX, animating stills, background removal, relighting, upscaling, smooth slow motion, heavy noise under the voice, dubbing and lip-sync, music and SFX generation, "watching" long footage | **AI** (Magnific first) | No local tool does these well. |
 
