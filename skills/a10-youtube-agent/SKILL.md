@@ -5,7 +5,7 @@ description: YouTube agent for an Indian SME, a current YouTube expert fitted to
 
 # A10 YouTube Agent
 
-Skill version 1.3 (2026-12-23). Changes are listed at the end.
+Skill version 1.4 (2026-12-23). Changes are listed at the end.
 
 The tenth agent. Like a YouTube team in a real agency (channel strategist, researcher, scriptwriter, thumbnail designer, editor's brief writer, analyst), it takes **complete responsibility** for the business's YouTube: whether and how much YouTube matters for this business, what the channel promises, what to make every fortnight, and what the numbers say. The owner is usually a busy, non-technical Indian business owner in Hemant Vyas's MDM. **The owner records the videos** (on camera, or their hands, work and screen if they prefer not to show their face); this agent plans, writes, designs and checks (Hemant, 21 Dec 2026). AI avatar videos are not part of this version.
 
@@ -127,7 +127,7 @@ Output `content-plan.md`, `topic-bank.csv`, `content-calendar.csv`; approval.
 - **5 title options** of different kinds, each containing the searched words naturally, written for the viewer's search and not as a label of the video (slide 68), within the length checked live; no promise the video does not keep;
 - **thumbnail**: 3 concepts (what the eye sees first, the face or object, at most a few words that add to the title and do not repeat it), and the chosen one as `thumbnail.html` at the size checked live, in the brand's colours and fonts, with the owner's real photo or real work copied into the folder, tested at phone size; if YouTube's thumbnail testing is available on the day, two or three to test;
 - **script or outline**, in the owner's natural way of speaking: bullet points for an owner who speaks better freely, a full script for one who reads well; the first 30 seconds confirm the title's promise, show why to stay, and give at most one line of credibility (no pitch in minute one, slide 68); one idea per section; a mid-video and an end call to action that fit the stage (usually the free first step, a related video, or an event from the A5 plan); proof only by the rules below;
-- **shot list and B-roll**: what to film besides the talking part (the work, the place, the product, a screen), for a phone; and a short **editor's brief** (cuts, text on screen, where B-roll goes, music only from YouTube's Audio Library or a licence the owner holds);
+- **shot list and B-roll**: what to film besides the talking part (the work, the place, the product, a screen), for a phone; and a short **editor's brief** (cuts, text on screen, where B-roll goes, music only from YouTube's Audio Library or a licence the owner holds); when Claude edits the video, this pack goes to the A21 Video Editing agent ("video edit karo") [added 2026-12-23];
 - **chapters** (written after the edit, from the editor's timestamps; slide 68 names "no chapters" as a mistake);
 - **description**: the first lines repeat the promise with the search words, then the chapters, the free first step, links, the standard block, and the disclaimer if regulated;
 - **pinned comment** with the free first step (slide 68);
@@ -196,6 +196,7 @@ Each one only after the owner's yes, with any cost checked on the day: YouTube S
 
 ## Changes
 
+- 1.4 (2026-12-23): the edit hand-off to the new A21 Video Editing agent.
 - 1.3 (2026-12-23): Growth Partner rules added (end goal first, clarity before work, never out of date, build tools that help, say what access is missing, think ahead), from the `coach` skill's `references/growth-partner.md`.
 - 1.2 (2026-12-23), at Hemant's request: `video-concepts.md` (shared with A18) for video and Shorts ideas that entertain first, holding attention, and the rights of real people and shows; used in Y3 and Y4.
 - 1.1 (2026-12-21), after a test run on a sample dental clinic (regulated, freelancer-owned channel, a copyright claim) and a B2B pump dealer (owner shy on camera): steps to get a freelancer-owned channel back, with "blocked: no access" until then; the profession's council or regulator read live before the mode (dentists, doctors, AYUSH, finance, insurance, legal) and health source panels checked; risky-intent search phrases in health; Y4b after the edit (chapters, Shorts timestamps, transcript check, `recorded`); Shorts cuts counted from the agreed rhythm; `policy-log.md` format, read at every sitting and in every check, a sweep of other uploads, strikes before claims; Y0 questions in two messages and two chats if needed; single public search-suggestion lookups allowed; image export for banner and thumbnails; calendar `format` and `hook` defined, Y3 needs Y1; light and not-now paths; search language and spoken language separated; no account emails in files, inbox screenshots moved out; consent line format; `posted` equals `published`; rows failing the gate listed; made-for-kids note; caption claim checked live; description triggers for strikes and removed videos.

@@ -1,0 +1,155 @@
+# Quality checks (QC) before every review copy and the final export
+
+State as of 23 Dec 2026. Re-check facts marked [reported] or [to verify] online before relying on them.
+
+Claude cannot watch or hear the video, so QC works from the edit list (EDL), the transcript of its own render, extracted frames, `ffprobe` and FFmpeg measurements; the owner's phone checks (section 9) cover the rest. Commands: `ffmpeg-cookbook.md`. Targets: the reference files and the playbook for the type. [calibrate] = starting value to confirm on real footage.
+
+## How to run it
+
+1. **When.** Lines marked **V3** run before the rough-cut review copy (story only). Lines marked V4 run on the fine-cut review copy; V5 lines on every exported final, after compression.
+2. **On what.** The rendered file being sent, not the edit list alone.
+3. **Record.** `review/qc-v<nn>.md` per version: line, measured value, pass or fail, fix. No version goes out with an open fail, unless the owner knowingly accepted it (their words recorded in `video-status.md`).
+4. **Re-run** a group after any fix in it; re-run sound if the timeline changed.
+5. **Tell the owner** only what matters, in plain words, with the timecode.
+
+---
+
+## 1. Story and meaning
+
+| # | Check | How Claude checks | Pass rule | When |
+|---|---|---|---|---|
+| 1.1 | Order as approved | EDL order and render transcript vs the paper edit in the approved `edit-plan-V<n>.md` | Same order, or each change traced to a numbered review note | V3, V4, V5 |
+| 1.2 | Joined sentences approved | Every sentence built from 2+ clips (one sentence spanning separate source ranges) vs the flagged-joins list approved in V2 or V4 | Every join approved with its original words; none changes meaning (no dropped "not", condition or qualifier) | V3, V4, V5 |
+| 1.3 | Claims confirmed | Every number, price, name, date, place, award and superlative in the transcript and on screen vs the confirm-with-owner list and `[Verified]` facts in `products.md`, `proof.md`, `brand-building.md` | All confirmed; nothing unconfirmed reaches V5 | V3, V4, V5 |
+| 1.4 | Hook paid off | Hook promise (and any A10 title or thumbnail promise) and payoff line, with timestamps | Payoff present; Reels in the final 20%; long video's promise confirmed within 5 to 10 s | V3, V4, V5 |
+| 1.5 | Beat positions | Beat times vs the playbook grid | Inciting moment by about 20%; midpoint present; payoff where the playbook puts it | V3, V4 |
+| 1.6 | No "and then" runs | Each bite-to-bite link labelled but, therefore or and then (`story-for-edit.md` 3.2) | No run of 2+ "and then"; no 3 same-charge bites in a row | V3, V4 |
+| 1.7 | Radio edit, opening question | Transcript alone, in order; first-10% question vs last 10% | Makes sense with no picture; the ending answers it | V3, V4 |
+| 1.8 | Next step | Last line and end card vs `sales-process.md` | One right next step, said (V3) and shown (V4, V5) | V3, V4, V5 |
+| 1.9 | Length | `ffprobe` duration vs the plan | In range; Reel ≤ 179 s (a safety margin under the 3-minute limit in `platforms-now.md`); Short ≤ 179 s | V3, V4, V5 |
+| 1.10 | No fakes, no false urgency | Urgency and scarcity words; stock or AI shots that could pass as real | Urgency confirmed true; no AI or stock shown as the business's real people, place or results | V3, V4, V5 |
+| 1.11 | Health and other regulated businesses | The regulated-claims checker run again on the **final** transcript and every on-screen text (not only the plan) | No result, cure or guarantee claims; for physiotherapy, ASCI healthcare rules and the NCAHP Act 2021 respected (no claim beyond the profession's scope); no patient shown without written consent in `proof.md` | V3, V4, **V5** |
+
+## 2. Picture
+
+| # | Check | How Claude checks | Pass rule | When |
+|---|---|---|---|---|
+| 2.1 | Cut reasons | Reason code on each EDL cut (`filler`, `gap`, `new-idea`, `emphasis`, `illustrate`, `beat`, `emotion`, `cover`) | No cut without one | V4, V5 |
+| 2.2 | Blinks, mouth shapes | 3 frames either side of each cut | Eyes open, mouth not mid-shape at the cut; else move it 2 to 6 frames | V4, V5 |
+| 2.3 | Unintended jump cuts | Face box height ratio, same speaker, same angle | Outside 0.9 to 1.15, covered, or a deliberate jump cut the playbook allows (never at founder-story peaks) | V4, V5 |
+| 2.4 | Punch-ins | Scale from the EDL; full-size frame for focus | At least 1.2x; from 1080p at most about 1.25x; from 4K up to about 2x; eyes at the same height | V4, V5 |
+| 2.5 | 180-degree rule | Two-person and process scenes: facing and movement direction either side of cuts | Kept, or crossed by a shown move, head-on shot or cutaway; no mirrored shots with text or logos | V4, V5 |
+| 2.6 | 30-degree rule | As 2.3, for B-roll or second angles of one subject | At least about 30° or one clear size step | V4, V5 |
+| 2.7 | Eye trace | Subject position, last frame of A vs first of B | Jump under about one third of frame width, unless deliberate | V4 |
+| 2.8 | Stale shots, zooms, ramps | Silence data, frame difference, EDL | No shot runs about 1 s past its last word or motion (except planned holds); no clip across a zoom; no speed ramp over speech | V4 |
+| 2.9 | Black or frozen frames | `blackdetect=d=0.1:pix_th=0.10`, `freezedetect=n=-60dB:d=1` | None except planned fades and holds in the EDL | V4, V5 |
+| 2.10 | Reframing | Frames every 2 s and at each crop change, with the safe-box overlay | Face never cut off; eyes near the upper third; no main shot cropped from 1080p horizontal | V4, V5 |
+| 2.11 | Watermarks | One frame per second, all four corners | No app, stock-site or competitor watermark or logo | V4, V5 |
+| 2.12 | Burned timecode | Frames at start, middle, end | Present on review copies; **absent on finals**, which are rendered from the EDL, never from a review copy | V3, V4, V5 |
+
+## 3. Sound
+
+| # | Check | How Claude checks | Pass rule | When |
+|---|---|---|---|---|
+| 3.1 | Integrated loudness | `ebur128=peak=true` on the mix and the export | Reels/Shorts −14 to −12 LUFS; YouTube long and founder story −14 to −16; business story −14; ±1 LU of the chosen target | V4, V5 |
+| 3.2 | True peak | Same | Target ≤ −1.5 dBTP; **fail above −1.0** | V4, V5 |
+| 3.3 | Loudness range | Same | YouTube long 5 to 9 LU; founder story up to about 10 | V4, V5 |
+| 3.4 | Dialogue steady | `framelog=verbose` short-term values in speech | Within about ±2 LU; no music intro louder than the voice after it | V4, V5 |
+| 3.5 | Noise floor | `silencedetect` pauses, `astats` on them | Target −55 to −60 dBFS; fail above −50 | V4, V5 |
+| 3.6 | Clipping | `astats` samples at peak, flat factor; waveform | No runs at 0 dBFS, no flat tops | V4, V5 |
+| 3.7 | Over-cleaning, hum | `afftdn ... om=noise` during speech; spectrogram | Removed signal holds no speech; energy above 3 to 4 kHz present; no lines at 50/100/150 Hz | V4, V5 |
+| 3.8 | Sync | Stream durations; a hard "p" or "b" frame vs its audio peak at start, middle, end of the longest clip | Durations within one frame; no visible offset | V3, V4, V5 |
+| 3.9 | Joins | 10 to 20 ms fades on every audio cut (EDL); peaks at joins; `astats` in gaps | No clicks; no digital silence (room tone under gaps) | V4, V5 |
+| 3.10 | Ducking | Music vs voice short-term loudness; swell times vs emotional lines | Music 15 to 20 LU below voice (founder emotional passages 10 to 12); no lyrics under speech; no pumping; swells after the line | V4, V5 |
+| 3.11 | Music ending | Last 5 s: waveform, the track's ending | Real ending on the last frame; a 2 to 4 s fade only if none exists, never over a word | V4, V5 |
+| 3.12 | SFX | SFX times vs event frames and speech | On the event frame (one early is fine); below speech; not on every cut or word | V4 |
+| 3.13 | Format, mono | `ffprobe`; `pan=mono`; `aphasemeter` | AAC-LC 48 kHz stereo, 256 to 320k (YouTube long 384k); fold-down loses under 3 dB | V5 |
+
+## 4. Colour
+
+| # | Check | How Claude checks | Pass rule | When |
+|---|---|---|---|---|
+| 4.1 | HDR converted | `ffprobe` on every source used and the export | No `arib-std-b67`, `smpte2084` or bt2020 anywhere | V3, V4, V5 |
+| 4.2 | Range and tags | Full-range sources (`yuvj420p`, `pc`) converted; export tags | bt709 primaries, transfer, space and `-color_range tv` | V5 |
+| 4.3 | Basic correction | `signalstats` per second | No cast or exposure jump that distracts in review 1 | V3 |
+| 4.4 | Skin hue | Face patch per person per scene, `atan2(Cr−128, Cb−128)` (`color.md` 2.4) | About 115 to 135° [calibrate]; never below about 115° | V4, V5 |
+| 4.5 | Skin chroma, level | Same patch | Chroma within 10 to 15% of the hero shot; luma in that person's band [calibrate]; YMAX under about 225 | V4, V5 |
+| 4.6 | Matching, neutrals | Face ΔE2000 and luma vs hero; white or grey patch | ΔE under 3 adjacent, under 5 across angles; luma within 5 code values [calibrate]; neutral Cb, Cr 128 ± 3 | V4, V5 |
+| 4.7 | Look strength | Skin before and after the look | Hue moves ≤ 3 to 5°, chroma ≤ 10 to 15% | V4 |
+| 4.8 | No lightening | Skin luma and chroma vs the corrected pass | No complexion change unless the owner asked for their own face (recorded in `video-status.md`) | V4, V5 |
+| 4.9 | Blacks, banding | Waveform; full-size frames of walls and sky | Some true black; nothing important below about 10 IRE; no banding | V4, V5 |
+| 4.10 | After compression | 4.4 and 4.5 on the export | Still passing | V5 |
+
+## 5. Captions and graphics
+
+| # | Check | How Claude checks | Pass rule | When |
+|---|---|---|---|---|
+| 5.1 | Spelling | Every caption and graphic vs glossary, spelling sheet, confirm list, caption proof | Names, products, prices and numbers exactly as approved | V4, V5 |
+| 5.2 | Devanagari shaping | Conjunct line `क्षत्रिय श्रद्धा कि र्क ज्ञान हिंदी` once per machine and font; render log; frames at caption changes | Matras attached, i-matra before its consonant, reph on top, conjuncts joined; **any "font not found" warning fails** | V4, V5 |
+| 5.3 | Reading speed | Characters per second per event | English and Roman Hinglish ≤ 17 cps; Devanagari ≤ 22 | V4 |
+| 5.4 | Timing | ASS event times vs word timestamps | Each event ≥ 0.3 s; no overlap; within 2 frames of speech | V4, V5 |
+| 5.5 | Line breaks | ASS text | On meaning; ≤ 42 characters, ≤ 2 lines; words per screen per playbook; one script | V4 |
+| 5.6 | Safe zones | Every `\pos`, margin and overlay x/y vs the box; overlay frames | 9:16 inside x 65 to 888, y 288 to 1248 (organic captions down to about y 1500, right 192 px clear); 16:9 inside 90% title-safe; YouTube end-screen areas clear in the last 20 s | V4, V5 |
+| 5.7 | Legibility | Frames at 360 and 270 px wide; brightest shots | Readable; contrast about 4.5:1; never over mouth or eyes | V4, V5 |
+| 5.8 | Brand | Fonts, sampled hex, logo ratio | At most two families; exact logo colour, not stretched; graphics after the grade | V4, V5 |
+| 5.9 | Motion | About 10 frames across each entry | Ease-out, no jump; no reading while moving | V4 |
+| 5.10 | Names on screen | Lower thirds vs consent list | Every customer or staff name consented | V4, V5 |
+| 5.11 | Claude's mute read | On-screen text only, in order | Carries the message and the next step | V4 |
+| 5.12 | SRT | SRT vs burned captions and final timing | Next to each final; same words and times | V5 |
+
+## 6. Technical
+
+| # | Check | How Claude checks | Pass rule | When |
+|---|---|---|---|---|
+| 6.1 | Resolution | `ffprobe` | 1080×1920 or 1920×1080 (higher allowed for YouTube); review copies 720p or 540×960 | V3, V4, V5 |
+| 6.2 | Constant frame rate | `r_frame_rate` = `avg_frame_rate`; `vfrdet` | Constant at the source's rate; never 25 converted to 30 | V3, V4, V5 |
+| 6.3 | Codec, bitrate | `ffprobe` | H.264 High, yuv420p, faststart (HEVC only if chosen, `hvc1`); YouTube ≥ 8 Mbps 1080p30, 12 at 1080p60, 35 to 45 at 4K; Reels CRF 17 to 19, maxrate 15M | V5 |
+| 6.4 | Review copy size | File size | Sent as a WhatsApp **document** or Drive link, never a normal WhatsApp video; document size limit [to verify]; Drive link when large | V3, V4 |
+| 6.5 | File names | vs `BRAND_TYPE_SHORTTITLE_vNN_STAGE_DATE_PLATFORM.mp4` | New version number; right stage code (`FINAL` only after lock); no spaces or Devanagari; edit list beside it | V3, V4, V5 |
+| 6.6 | Deliverable set | Exports vs the V0 list; durations | Every agreed file (masters, cut-downs, ad variant without captions or music, WhatsApp Status cut `_WA`, product-page videos `_PDP` within the size limit A16 or A1 gave, SRT, frame options and chapter list for A10), each within its platform limit | V5 |
+
+## 7. Licences and consent
+
+| # | Check | How Claude checks | Pass rule | When |
+|---|---|---|---|---|
+| 7.1 | `licences.csv` complete | Every track, SFX, stock clip, font and AI shot in the EDL vs the rows | One row each, columns `item,type,source,url,licence_or_plan,ai_tool_model,date,where_used` (licence or plan with its ID; `ai_tool_model` filled for AI rows). **No row, no delivery** | V4, V5 |
+| 7.2 | Use allowed | Each where_used vs its licence | Epidemic plan name recorded in `video-status.md`; Creator = own channels only, no ad variant, no boosting, no client businesses; ads and client work only on Pro (or a plan confirmed to cover them) [checked 23 Dec 2026, epidemicsound.com/our-plans]; Meta in-app audio only from the Meta Sound Collection, added by the owner inside the Instagram app, never burned in; Meta Sound Collection on Meta only; YouTube Audio Library on YouTube only; no Pixabay items with logos; no film or label songs | V5 |
+| 7.3 | Channels registered | Owner confirms | Every destination channel registered with the music library | V5 |
+| 7.4 | Consent | Each identifiable face, voice, name vs the consent lines in `05 Founder & Trust/proof.md` ("Consent: video, <written/verbal>, <uses: organic/ads/website>, <date>, signed form kept at <owner's place>") | Recorded, and its uses cover where this file goes (organic, ads, website); patients and children with written consent (a child's from a parent). A person without consent who moves in the shot: drop or crop the shot; tracked blur goes to the human editor (Resolve); such footage is never uploaded to any online tool | V3, V4, V5 |
+| 7.5 | Private data | Frames of screens, invoices, phones, chats | No customer names, numbers or personal data | V4, V5 |
+| 7.6 | AI label | AI shots, voice or face; C2PA or AI tags in AI-tool files (`exiftool`, `ffprobe`) | "Declare AI use: yes or no, because..." in the hand-off checklist; recreations labelled on screen | V5 |
+| 7.7 | Originality | Clip log | No other creator's or competitor's clips | V4, V5 |
+| 7.8 | No location or device metadata | `ffprobe -v error -show_entries format_tags -of json <file>` (or `exiftool -G -a <file>`) on the review copy, export, `_WA` cut and clip-pack files | No `location`, `com.apple.quicktime.location` (any `.ISO6709` or similar key), make or model tag; every command carried `-map_metadata -1 -map_chapters -1` (cookbook 6, 7.1, 7.4) | V3, V4, V5 |
+
+## 8. Gate before sending
+
+- **V3 copy:** all V3 lines pass (story, plus sync, HDR, basic colour, format, review-copy size and name, consent, no location metadata).
+- **V4 copy:** all V4 lines pass; the owner gets the review sheet and the phone checks.
+- **V5 finals:** all V5 lines pass on every file; phone checks answered; "Approved: final" recorded.
+
+## 9. The owner's phone checks (V4 review copy and a V5 sample)
+
+The owner (or their editor) does these on their own phone and answers in one numbered message, in their language. Any problem comes back with a timecode and is fixed before V5.
+
+| # | Check | How the owner does it | Pass |
+|---|---|---|---|
+| 9.1 | Mute test | Watch once with sound off | Message and next step clear from text and pictures alone |
+| 9.2 | Small-screen test | Arm's length, normal brightness; also as a forwarded WhatsApp file | All text readable, faces clear, nothing under the app buttons |
+| 9.3 | Speaker listen | Phone speaker, medium volume, normal room | Every word clear; music never too loud; no click, echo or robotic sound |
+| 9.4 | Earphone listen | Ordinary earphones | Same answers; no hiss or hum the speaker hid |
+| 9.5 | Colour | 50% and 100% brightness, indoors and daylight (ideally also a mid-range Android) | Faces natural; nothing too dark, orange, pink or grey. Never approved on a MacBook screen |
+| 9.6 | Words and numbers | Read every name, price and number on screen | All correct |
+
+## Sources
+1. FFmpeg filters documentation (ebur128, loudnorm, blackdetect, freezedetect, signalstats, silencedetect) — https://ffmpeg.org/ffmpeg-filters.html
+2. EBU R128 loudness recommendation — https://tech.ebu.ch/publications/r128
+3. YouTube Help, recommended upload encoding settings — https://support.google.com/youtube/answer/1722171
+4. Instagram Help, Reels resolution and size — https://help.instagram.com/1038071743007909
+5. Netflix, Hindi Timed Text Style Guide — https://partnerhelp.netflixstudios.com/hc/en-us/articles/115003196707
+6. Netflix Backlot, Title Safe and Safe Action — https://backlothelp.netflix.com/hc/en-us/articles/4406208331923
+7. Google Ads Help, vertical video safe zone — https://support.google.com/google-ads/answer/9128498
+8. Aegisub, ASS override tags — https://aegisub.org/docs/latest/ass_tags/
+9. Sharma, Wu and Dalal (2005), "The CIEDE2000 color-difference formula", *Color Research & Application*
+10. Walter Murch, *In the Blink of an Eye*, 2nd ed. (2001); Edward Dmytryk, *On Film Editing* (1984)
+11. YouTube Help, disclosing altered or synthetic content — https://support.google.com/youtube/answer/14328491
+12. Epidemic Sound, which plan is right for you — https://www.epidemicsound.com/how-it-works/which-plan-is-right-for-you/

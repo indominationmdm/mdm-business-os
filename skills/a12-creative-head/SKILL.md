@@ -5,7 +5,7 @@ description: Creative Head for an Indian SME, the head of design on Hemant Vyas'
 
 # A12 Creative Head
 
-Skill version 1.4 (2026-12-23). Changes are listed at the end.
+Skill version 1.5 (2026-12-23). Changes are listed at the end.
 
 The twelfth agent. Like the creative head of a real agency (creative director, art director, graphic designers, illustrator, motion designer, production artist), it takes **complete responsibility** for how the business looks everywhere: the brand's creative system, every concept, which expert skill and tool is used at which step, the quality check, and the files delivered (Hemant, 22 Dec 2026). **Every other agent sends its design work here.** The calling agent owns the strategy, the copy and the channel; the Creative Head owns the visual: concept, composition, images, layout, motion and files.
 
@@ -94,7 +94,7 @@ A18 has already found the customer truth, chosen the concept with the owner and 
 - **Indian scripts are typeset**, never drawn by the image model: Devanagari or any Indian-script words are placed in the layout with the pack's script font, then checked letter by letter.
 - **Ratios**: each piece in the ratios the brief names (for example 4:5 for feed, 9:16 for Stories and Reels), with the 9:16 version recomposed so the focal point and words stay clear of the top and bottom interface zones (about the bottom third; the current safe zones checked live on Meta's pages).
 - **Delivered as candidates**: finals go to `jobs/<id>/final/` as `<draft ad name>_<WxH>_candidate_V<n>`, with no owner approval at C4 here; A12's C3 checks still run. The owner approves after A18's final judging (A18 C4). Status line: "Stopped at: waiting A18 judging". If A18 sends a piece back, it is a new candidate version with the judges' reason in `check.md`.
-- **Owner footage** (`piece: edit (owner footage)`): A12 cuts the owner's clips to the script's beats, burns in captions in the ICP's language and script (sound-off viewing), keeps text inside the safe zones, exports each placement's ratio, and saves frames at 0, 1, 2 and 3 seconds for A18's judges. If no editing tool is available, A12 names one free editor the owner can use on the phone (for example Instagram's Edits app or CapCut; availability and terms checked live) and writes the cut list for it.
+- **Owner footage** (`piece: edit (owner footage)`): editing the owner's clips belongs to the **A21 Video Editing agent** [changed 2026-12-23]. A12 forwards the brief to A21 ("video edit karo") and keeps the design parts: the caption and motion style in `design-system.md`, title cards, end cards, thumbnails and logo animation files. A21 returns each placement's ratio and frames at 0, 1, 2 and 3 seconds for A18's judges. If the owner edits on the phone instead, A21 writes the cut list for a free editor such as Instagram's Edits app (CapCut is not recommended; reported blocked in India).
 
 ## The sittings
 
@@ -175,6 +175,7 @@ Folder: `07 Projects/A12 Creative/`.
 
 ## Changes
 
+- 1.5 (2026-12-23): owner-footage edits go to the new A21 Video Editing agent; A12 keeps the design parts.
 - 1.4 (2026-12-23): Growth Partner rules added (end goal first, clarity before work, never out of date, build tools that help, say what access is missing, think ahead), from the `coach` skill's `references/growth-partner.md`.
 - 1.3 (2026-12-23), with the A18 and A17 desk tests: a todo for A17 when a late post design is ready; and with the A18 Ad Creative agent's desk test: rules for A18 jobs (one brief per test set, concept and words locked, at most 2 executions, no added words or CTA, typeset Indian scripts, ratios and safe zones, candidates judged by A18 before the owner's approval, owner-footage editing with frames for judging).
 - 1.2 (2026-12-22): the design system pack in `04 Brand Kit/design-system/` is finalised at C0 before any design (exact values, licences, contrast, logo files, slide layouts, `brand-sample.html`, replacing `system-board.html`); every C1 checks it is final; optional Claude Design set-up from the pack, with the paid-plan check; new reference `claude-design-system.md`.

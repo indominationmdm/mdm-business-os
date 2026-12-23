@@ -1,0 +1,315 @@
+# Motion, captions, text on screen and simple VFX
+
+State as of 23 Dec 2026. Re-check facts marked [reported] or [to verify] online before relying on them.
+
+Use this file in V2 (edit plan: caption script, style sheet, graphics list) and V4 (fine cut: build and check captions and graphics). Evidence marks: [established] craft or official docs; [research] study; [reported, date] trade or vendor data; [to verify] test before trusting.
+
+**Ground rule for every graphic: it needs a motive.** It explains, it emphasises, or it shifts the emotion. If it does none of these, cut it. The plain cut is still the best transition. [established]
+
+---
+
+## 1. Motion basics: easing and timing in frames
+
+**Rule.** Nothing that moves position or scale moves at constant speed. Things entering ease out (fast start, soft landing); things leaving ease in (soft start, fast exit). [established; Thomas and Johnston's principles of animation, School of Motion]
+
+**Why.** Real objects have mass; linear motion reads as mechanical and cheap.
+
+**Working numbers** (30 fps: 1 frame ≈ 33 ms; 25 fps: 40 ms) [established craft range; exact values are convention]:
+
+| Element | Entry | Exit |
+|---|---|---|
+| Caption word pop | 3 to 6 frames | cut or 2 to 3 frames |
+| Lower third | 10 to 15 frames | 8 to 12 frames |
+| Title or chapter card | 15 to 24 frames | about 70 to 80% of entry |
+| Callout draw-on (arrow, circle) | 8 to 12 frames | 6 to 8 frames |
+| Logo sting | 1.5 to 3 s total | — |
+
+More rules:
+1. Linear only for opacity fades, tickers and progress bars.
+2. Overshoot on a pop: about 105 to 115%, settling to 100% over 2 to 4 frames. Premium or corporate brands: little or none.
+3. Several elements entering: stagger 2 to 4 frames each, so the eye reads them in order. One thing asks for attention at a time.
+4. Exit faster than entry.
+5. Never make the viewer read text *while* it is moving.
+6. Curves to start from: standard ease-out cubic-bezier (0, 0, 0.2, 1); emphasised decelerate (0.05, 0.7, 0.1, 1); emphasised accelerate for exits (0.3, 0, 0.8, 0.15). [reported, Material 3 values via secondary sources; to verify]
+
+**By video type.** Reels and Shorts snappy; YouTube long medium, one consistent package; founder story slow fades that never compete with emotion; business story premium and restrained.
+
+**How Claude does it.**
+- ASS: `\t(t1,t2,accel,tags)`; accel below 1 gives ease-out, above 1 ease-in.
+- FFmpeg expressions: ease-out cubic is `1-pow(1-t/T,3)` inside `overlay` or `crop` expressions.
+- Check: extract about 10 frames across each graphic's entry and confirm the step sizes shrink towards the end and nothing jumps.
+
+**Mistakes.** Every effect in one video; default "easy ease" everywhere; moves too slow for Reels.
+
+---
+
+## 2. Captions: style now
+
+**What is current** [reported, Dec 2026, mostly caption-tool vendor blogs; directional only]:
+- Word-by-word, or 2 to 3 words at a time synced to speech, is the norm for Reels and Shorts. Full-sentence static blocks look dated on short-form.
+- The bold yellow all-caps "Hormozi" look is called saturated by some vendors; the named successor is cleaner: white or off-white base, one brand-colour highlight word, medium-bold, little motion. Verify in the Trend Pulse scan of the owner's niche (see `platforms-now.md`), not from vendor claims.
+- Vendor watch-time uplift numbers (for example "+34%") have no published method. Ignore them.
+
+**Why captions are the default.** Many viewers watch muted in public (Verizon–Publicis 2019 survey) and captions aid comprehension and memory (Gernsbacher 2015 review, contested for native speakers) [research]. No India study exists. Always caption Reels, Shorts and ads; keep founder-story captions quiet.
+
+**Style table** (A21 working defaults for 1080×1920 and 1920×1080; test, these are not platform rules):
+
+| Setting | Reels and Shorts | YouTube long (16:9) | Founder story | Business story |
+|---|---|---|---|---|
+| Words on screen | 1 to 4, one phrase | subtitle line ≤ 42 chars, ≤ 2 lines | 3 to 7 words, one line | social versions: 1 to 4, refined; 16:9 master: none or minimal, with an SRT |
+| Animation | highlight word, small pop 3 to 6 frames | none | gentle fade | fade only |
+| Size | font about 70 to 110 px in a 1920-high frame (about 6 to 8% of height for mid-range phones) | about 4 to 5% of height (45 to 55 px) | medium | small, refined |
+| Weight | 700 to 900 | regular or medium | medium or semi-bold | light or regular brand font |
+| Edge | 4 to 8 px outline, shadow or semi-transparent box | 2 to 3 px outline or box | soft shadow | shadow or scrim |
+| Highlight | one meaning word per phrase, brand accent | none | rare, the emotional word only | none |
+| Position | centre about 60 to 70% from top, inside safe box | bottom centre inside 90% title-safe | lower third | lower third or centre |
+
+**Rules.**
+1. **Break phrases on meaning, not word count.** Never split an adjective from its noun, a first name from a surname, or a verb from its helper ("kar raha hai" stays together). [established, Netflix line-break rules]
+2. **Reading speed.** English and Roman Hinglish ≤ 17 characters per second; Devanagari Hindi ≤ 22 (Netflix Hindi guide; SDH up to 25). Max 42 characters per line, 2 lines. [established]
+3. **Minimum on screen 0.3 s** per word or chunk, even if spoken faster; hold the last chunk of a sentence a little longer. [established convention]
+4. **One highlight colour plus the base colour.** Highlight the number, the result or the pain, never filler.
+5. **Numbers as digits** on social ("₹5 lakh", "3x"), unlike formal subtitling. [established for social]
+6. **Emoji:** at most one on a key word every few lines; none for premium or B2B brands.
+7. **YouTube long:** burned-in is optional; always upload an SRT too. Reels and Shorts: burn in, because in-app auto captions vary, especially for Hindi. **Business stories:** captions burned in on every social version (refined style, little motion); the YouTube or website master may stay clean with an SRT.
+8. **Devanagari has no capitals.** "All caps" does nothing; emphasise with weight and size.
+9. **Sync within 2 frames** of the word timestamps; word highlight makes any drift obvious.
+
+**How Claude builds them.**
+1. Transcript with word timestamps (section 9).
+2. Correct against Business HQ: brand and product names, prices, numbers, people and places. The per-business vocabulary lives in the kit's `glossary.md` and `spelling.md` (`07 Projects/A21 Video kit/`).
+3. Group into phrases (rules above), then write the ASS file (section 4).
+4. For videos carrying an offer or price, send the owner a **caption proof**: text with timestamps, before render.
+
+**Checks.** Script-check every event: characters per second, duration ≥ 0.3 s, position inside the safe box. Extract 6 to 10 frames at caption changes: clipped text, broken conjuncts, contrast on bright shots, caption over face or mouth. Scale a frame to 360 px wide and check it is still readable.
+
+**Mistakes.** Captions over the mouth or under the app's buttons; the owner's own brand name misspelt; every word a different colour; rainbow captions.
+
+---
+
+## 3. Roman Hinglish or Devanagari: chosen from the ICP
+
+There is no independent Indian study comparing the two. [to verify] It is an owner decision in V0, backed by the ICP:
+
+| ICP | Caption script |
+|---|---|
+| Speaks and types Hinglish, city audience, roughly under 40 | Roman Hinglish |
+| Hindi-first, tier-2 and tier-3, traditional, devotional, government or education | Devanagari |
+| English-dominant speech, metro or B2B | English |
+
+Notes:
+- Most urban social users type Hindi in Roman script [reported, weak data]. Instagram added Devanagari fonts for Reels text (reported Nov 2025), so Devanagari is normal on-platform.
+- Mixed script (Hindi in Devanagari, English words in Roman, as Whisper and Sarvam `codemix` output) is accurate but looks messy in big word-by-word captions. It suits YouTube subtitle-style captions.
+- Never mix scripts inside one video's burned captions unless it is a deliberate subtitle style.
+- Roman Hinglish: fix spellings once ("hai", "hain", "nahi", "kya") in the business's `spelling.md` in the kit folder (`07 Projects/A21 Video kit/`), and keep them. Names and brand terms go in the kit's `glossary.md`.
+- Caption the speech as spoken. Do not turn Hinglish speech into formal Hindi.
+- Netflix writes English words in Devanagari (वेरी सॉरी); that is formal subtitling, not social style.
+
+---
+
+## 4. Devanagari rendering: ASS + libass + HarfBuzz
+
+**The problem.** Devanagari needs shaping: conjuncts (क्ष, त्र, ज्ञ, श्र), the short i-matra that displays before its consonant (कि), reph (र्क), nukta, anusvara and chandrabindu placement. Without shaping, letters draw in typed order and break. FFmpeg tickets #8738 and #9200 show this exact failure on builds without HarfBuzz. [established]
+
+**Rule.** Burn captions with the `subtitles` (or `ass`) filter, which uses libass with HarfBuzz shaping. Use `ffmpeg-full` (it ships libass 0.17.x, HarfBuzz, FreeType, fontconfig and whisper); the plain Homebrew `ffmpeg` formula cannot burn captions or draw text. [established, checked 23 Dec 2026] Use `drawtext` only for simple static labels, and only after the test line passes. [to verify on our build]
+
+**Project fonts.** Copy font files into the project `fonts/` folder and always pass `fontsdir=`, so the render never depends on system fonts. All below are SIL Open Font License 1.1 on Google Fonts, free for commercial video:
+- **Noto Sans Devanagari**: widest coverage, many weights; the safe default.
+- **Mukta**: modern, friendly, 7 weights including ExtraBold; good for bold Reels.
+- **Hind**: clean, 5 weights.
+- Also: Baloo 2 (playful, heavy), Tiro Devanagari Hindi or Noto Serif Devanagari (premium serif).
+- Mukta, Hind and Noto include matching Latin, so mixed text keeps the same weight and x-height. Many Latin brand fonts have no Devanagari: pair them with one of these.
+
+**Render the conjunct test line first**, once per machine and once per new font or style:
+`क्षत्रिय श्रद्धा कि र्क ज्ञान हिंदी`
+Extract the frame and look: matras attached, i-matra before its consonant, reph on top, conjuncts joined. A libass "font not found" warning counts as a failure. If anything looks wrong, try `shaping=complex` in the filter. For a reference, render the same line in a browser with the same font and compare.
+
+**Devanagari typography.**
+- Line height about 1.3 to 1.5 times; the headline bar and matras need room.
+- No letter-spacing (it breaks the headline bar). No italic, no faux bold.
+- Outline above about 6 to 8 px fills the small counters; prefer a medium outline plus shadow, or a box.
+
+### Commands to test on first use
+
+```bash
+# confirm the build has what we need
+ffmpeg -hide_banner -buildconf | grep -E "libass|libharfbuzz|libfreetype|libfontconfig|whisper"
+
+# burn an ASS caption file with project fonts
+ffmpeg -i in.mp4 -vf "subtitles=caps.ass:fontsdir=./fonts" -c:a copy out.mp4
+
+# pull frames around a caption change for checking (here 12.0 to 12.5 s)
+ffmpeg -ss 12.0 -t 0.5 -i out.mp4 -vf fps=30 check_%03d.png
+```
+
+### ASS timing traps
+1. Set `PlayResX: 1080` and `PlayResY: 1920` (or 1920/1080) in `[Script Info]` so style numbers equal pixels.
+2. Colours are `&HAABBGGRR`: alpha, blue, green, red. Writing RGB order is the most common colour bug.
+3. `\k` and `\kf` durations are **centiseconds**, running in sequence from the line start.
+4. `\t(t1,t2,...)` times are **milliseconds from the event start**, not from each word. Mixing these units is the most common timing bug.
+5. **Robust word pop: one ASS event per word state.** Each event shows the whole phrase with the current word styled (colour, `\fscx`/`\fscy` with `\t`) and its own start and end. Simpler and more reliable than stacking `\k` and `\t` maths.
+6. Alignment numbers: 2 bottom centre, 5 middle centre, 8 top centre. Useful tags: `\pos`, `\an5`, `\fad(in,out)`, `\bord`, `\shad`, `\blur`, `\1c`, `\3c`, `\alpha`, `\fs`.
+7. Adjacent events must not overlap by a frame, or two phrases flash together; check end of one ≤ start of next.
+
+---
+
+## 5. Safe zones
+
+Platforms publish safe zones **for ads** only; organic Reels and Shorts carry the same overlays, so the ad numbers are the best reference. [established] Margins vary by guide; re-check against a current app screenshot each quarter.
+
+**9:16 at 1080×1920:**
+
+| Platform | Top | Bottom | Left | Right |
+|---|---|---|---|---|
+| Instagram and Facebook Reels | 14% (≈269 px) | 35% (672 px) | 6% (≈65 px) | 6% (≈65 px) |
+| Reels ad with disclaimer | — | 40% (768 px) | — | — |
+| YouTube Shorts | 288 px | 672 px | 48 px | 192 px (buttons) |
+
+[reported, 2026: Meta Ads Guide and Google Ads safe-zone image via Socialync summaries]
+
+**A21 default safe box (clears both): x 65 to 888, y 288 to 1248.** All key text, logos and faces go inside it. For organic-only style, a caption baseline may drop to about y = 1500, keeping the right 192 px clear. Check on the phone.
+
+**Profile grid:** Reels show on the grid cropped to 3:4 (1080×1440), losing about 240 px top and bottom [reported, 2026; some guides say 4:5]. Cover text and face go in the central 3:4 area.
+
+**16:9 at 1920×1080:** title-safe 90% (keep text ≥ 96 px from the sides and ≥ 54 px from top and bottom), action-safe 93% (SMPTE ST 2046-1; Netflix uses the same). Avoid the bottom strip where player controls appear on hover. **YouTube end screen:** video must be at least 25 s; up to 4 elements in the last 5 to 20 s; keep the last 20 s free of key graphics in the end-screen areas. [established]
+
+**Claude check.** Make transparent safe-box overlay PNGs once (`drawbox`) for 9:16 and 16:9. Overlay on extracted frames to make a check image. Script-check every ASS `\pos` and margin, and every overlay x/y, against the box.
+
+```bash
+# commands to test on first use: draw the 9:16 safe box on a frame
+ffmpeg -i frame.png -vf "drawbox=x=65:y=288:w=823:h=960:color=red@0.8:t=4" frame_safe.png
+```
+
+---
+
+## 6. Lower thirds, titles, callouts and layouts
+
+**Lower thirds.**
+- Two lines at most: name (bold), then role or business (regular, about 60 to 70% of the name size).
+- On 16:9, inside title-safe, baseline about 80 to 90% down the frame.
+- Enter 10 to 15 frames after the speaker starts; never on a shot's first frame. Stay 4 to 6 s.
+- Vertical: above the caption zone, or merged into the first caption.
+- Show a customer's or employee's name only with their consent.
+
+**Title and chapter cards.** Readable for at least 2 s plus 0.3 s per word. Brand font, lots of space. Chapter titles also go in the YouTube description.
+
+**Hook text (Reels and Shorts).** A 3 to 7 word headline in the top-middle of the safe box for the first 1 to 3 s, matching the spoken hook. It can double as the cover text. [reported, common practice]
+
+**Callouts** (arrow, circle, a number popping in): one at a time; it points to what is visible or being said *now*; on screen 1.5 to 3 s; draw-on 8 to 12 frames.
+
+**Progress bars.** No published test shows they help. [to verify] Only for list and tutorial videos, never stories; thin (8 to 12 px), brand colour, away from the app's own bottom progress line.
+
+**Punch-ins (digital zoom on talking heads).** [established]
+1. Change scale by at least 1.2x between neighbouring cuts (100% to 120% or more), or the cut reads as a mistake.
+2. Quality limit: from a 1080p source at most about 1.25x; from 4K into 1080 up to 2x. Check source resolution with `ffprobe` first. A 9:16 crop from 16:9 4K already uses most of the headroom.
+3. After the zoom, eyes near the upper-third line; never crop the chin at the mouth.
+4. Hard punch-in on the cut is cleanest; slow push-in 100 to 108% over 3 to 8 s for a founder-story emotional beat; snap zoom rarely.
+5. Frequency: Reels a visual change every 2 to 4 s; YouTube long every 5 to 15 s; founder story only where emotion turns. [reported]
+
+**Speed ramps.** On B-roll and action only, never over speech. Clean slow motion needs a high-frame-rate source: 0.5x from 60 fps is clean, from 30 fps it stutters (FFmpeg `minterpolate` is slow and leaves artefacts). In FFmpeg, split into short segments with stepped `setpts` speeds; for smooth curved ramps, mark them in the edit sheet for the human editor in DaVinci Resolve. [established]
+
+**Split screen and picture-in-picture.**
+- Split screen for before and after, two options, or a reaction. In 9:16, top and bottom halves (1080×960 each), captions on the dividing line, inside the safe box.
+- PiP speaker: 25 to 35% of frame width, top-left (Shorts: never right side), 2 to 4 px brand border or soft shadow. In a commentary layout the speaker keeps at least 40% of the frame. [reported]
+- FFmpeg: `vstack`, `xstack`, `overlay`, `scale` plus `pad`, PNG masks for rounded corners.
+
+---
+
+## 7. Green screen, simple VFX and what looks cheap
+
+**Chroma key** [established, FFmpeg docs]:
+- Use `chromakey` (YUV, suits filmed green); `colorkey` only for flat synthetic backgrounds.
+- Start similarity about 0.10 to 0.15, blend about 0.05 to 0.10. Raise similarity until the fringe goes; lower it if hair or clothes vanish. Then `despill` (type green).
+- Phone footage (4:2:0, noisy) keys poorly; an evenly lit smooth screen matters more than settings. A light `hqdn3d` before keying may help. [to verify on real clips]
+- **Usually better: AI background removal** without a green screen (Magnific `video_remove_background`, HeyGen, Higgsfield) — paid, so only with the owner's yes. Then match light and colour temperature to the new background and add a slight background blur.
+
+```bash
+# commands to test on first use: key a green-screen clip over a background
+ffmpeg -i bg.mp4 -i fg_green.mp4 -filter_complex \
+"[1:v]chromakey=0x00FF00:0.12:0.07,despill=type=green[fg];[0:v][fg]overlay=shortest=1" out.mp4
+```
+
+**Simple VFX that work:** subtle grain; gentle vignette; one light leak in a celebration piece; blur-to-sharp reveals; clean animated numbers or maps; text behind the person (needs an AI person matte). Screen replacement and tracked text go to the human editor.
+
+**What looks cheap** [reported, wide editor agreement]: stock slide and spin transitions; overused zoom transitions; flame or anime overlays; glitch on serious brands; lens flares; bad key edges; more than 2 fonts; template lower thirds; rainbow captions.
+
+**Honesty.** Realistic AI scenes, AI people, or a cloned voice saying new words need a platform AI label (see `platforms-now.md`). Never present AI people as real customers.
+
+---
+
+## 8. Brand kit to a motion style sheet, approved once
+
+Turn the Business HQ brand kit into a motion style sheet in V2. It is part of the edit plan:
+
+1. **Colours.** Primary (bars, backgrounds), accent (the single caption highlight and callouts), neutral (caption base, usually white or off-white), dark (outline, shadow). Caption text against its outline or box at least 4.5:1 contrast; pure brand red or yellow text with no outline fails on varied footage.
+2. **Fonts.** At most two families: one display (titles, hook), one text (captions, lower thirds). If Hindi captions are planned, it must have Devanagari or be paired with Mukta, Hind or Noto Sans Devanagari.
+3. **Logo.** Sting of 1.5 to 3 s (scale 96 to 100% with ease-out and fade, or a mask reveal) at the end of YouTube long and business stories. On Reels skip the opening logo (it costs the hook); handle in the closing frame; optional corner watermark at 60 to 80% opacity inside the safe box, top-left safest. Never stretch or recolour the logo against the brand guide.
+4. **Motion personality.** One of: calm or premium (slow ease-outs, no overshoot), friendly (small overshoot, rounded shapes), energetic (fast, more stagger). Use it for every graphic and across the series.
+5. **Templates per business.** Save the ASS `[V4+ Styles]` block as `styles.ass`, and the caption style name in `settings.md`, in that business's kit folder (`07 Projects/A21 Video kit/`) for reuse. Built from its own brand kit; never shared between businesses.
+
+**The style frame.** Render one still with caption (normal and highlighted word), lower third, title card and logo, in the chosen script and inside the safe box. The owner approves it once, **before** the full render. This one approval prevents most graphics revisions in review 2.
+
+---
+
+## 9. Transcription for captions
+
+Captions, the cut list and B-roll timing all depend on word timestamps.
+
+| Option | Strength | Script | Price (checked 23 Dec 2026) |
+|---|---|---|---|
+| **Local `whisper-cli` large-v3-turbo** with VAD — **the default** | Fast, small quality loss vs large-v3; no Hindi benchmark; private | Hindi in Devanagari, English mostly Roman, inconsistent | Free |
+| Local whisper.cpp large-v3 with VAD | Good on clean Hindi; slower; can hallucinate on silence (VAD helps); private | same | Free; final captions when turbo accuracy is low |
+| FFmpeg `whisper` filter | Same models inside FFmpeg | segment-level SRT or JSON only, no word highlight data | Free; needs `--enable-whisper` |
+| AI4Bharat IndicWhisper | Hindi WER 13.6% avg on 7 benchmarks vs Google 23.9% (2023 paper); less tested on Hinglish | Devanagari | Free, MIT |
+| **Sarvam Saaras v4** | Built for Indian code-mixing; modes `translit` (all Roman) and `codemix` (Hindi Devanagari, English Roman); use v4, not legacy v3 | chosen by mode | ₹0.49/min (₹0.59 with diarization); ₹100 free credit [reported]; word timestamps [to verify] |
+| AssemblyAI STT-3.7 | Hindi–English code-switching (not on Universal-2) | mixed | $0.21/hour [reported] |
+| Deepgram Nova-3 Multi, Google Chirp | no independent Hindi benchmark | mixed / Devanagari | $0.0052/min; $0.016/min [reported] |
+
+**Method.**
+1. **Default: local `whisper-cli` (whisper.cpp, comes with `ffmpeg-full`) with `large-v3-turbo`**, VAD and word timestamps. Footage never leaves the computer.
+2. **Final captions:** if accuracy is low (many corrections, Hindi words wrong), re-run the caption passage with `large-v3`.
+3. **Online engines** (Sarvam `translit` or `codemix`, about ₹0.5 for a 60 s Reel; AssemblyAI STT-3.7 as second choice) only after the owner's yes for cloud upload, and **never for footage showing patients or children**.
+4. Always run Claude's correction pass against the kit's `glossary.md` and `spelling.md`.
+5. **Measure accuracy on the owner's own voice** (no public Hinglish benchmark exists for stock Whisper): on the first project, hand-correct 60 s of the owner's speech, compute word error rate (wrong + missing + extra words ÷ words in the corrected text) for each engine tried, record the result and the chosen engine in the kit's `settings.md`, and use that engine for this owner. Re-test if the mic or setting changes.
+6. Never "fix" a transcript in a way that changes what the owner meant.
+
+---
+
+## 10. Code-driven motion tools
+
+| Tool | Use | Licence and price |
+|---|---|---|
+| **FFmpeg (ffmpeg-full) + ASS — the default** | captions, labels, PNG overlays, crops and zooms, layouts, chroma key, grain, vignette, fades, `xfade`, whisper | Free (LGPL/GPL) |
+| Remotion (React to video) | kinetic captions (`createTikTokStyleCaptions`), lower thirds, animated charts, logo stings, Lottie | Source-available. **Free for individuals and companies of up to 3 people** (and non-profits). Otherwise Company Licence: Creators $25 per seat per month (AI agents need no seat), Automators $0.01 per render with $100/month minimum, Enterprise from $500/month [established, remotion.dev FAQ] |
+| Motion Canvas | explainer animations and diagrams | MIT, free |
+| Lottie | small animated icons and arrows | MIT player; each LottieFiles animation has its own licence |
+
+**Rule.** Use FFmpeg + ASS unless a graphic truly needs more. Offer Remotion only when the owner's business has 3 or fewer people, or they buy a seat; who the licensee is when one plugin runs for many businesses is not settled [to verify with Remotion]. Paid AI tools (Magnific, Higgsfield, HeyGen) only for a named effect, with the owner's yes. Smooth tracking, curved speed ramps and text tracked to surfaces go to the human editor via the DaVinci Resolve timeline and clip pack.
+
+---
+
+## 11. Checklist
+
+**Setup once:** `ffmpeg-full` build confirmed; whisper models plus VAD; project `fonts/`; conjunct test line passed; safe-box overlays made.
+
+**V2 plan:** caption script from the ICP; caption style per video type (from the kit's `settings.md` and `styles.ass` when they exist); motion style sheet and style frame approved; every graphic listed with time, text, position, motive; owner's yes for cloud transcription (never for patients or children) or paid tools.
+
+**V4 checks:** meaning-based phrases; Hindi ≤ 22 cps; ≥ 0.3 s per event; one highlight word; sync ≤ 2 frames; all inside the safe box; frames checked at every caption and graphic; SRT exported; end-screen area clear.
+
+## Myths
+- "Captions add 80% completion": survey self-report, not a measured lift. The Facebook "+12% view time" has no primary source.
+- "More zooms keep attention": past a point they tire viewers and look cheap.
+
+## Sources
+1. Aegisub, ASS override tags reference — https://aegisub.org/docs/latest/ass_tags/
+2. FFmpeg filters documentation (subtitles, drawtext, whisper, chromakey) — https://ffmpeg.org/ffmpeg-filters.html
+3. Homebrew, ffmpeg-full formula — https://formulae.brew.sh/formula/ffmpeg-full
+4. Netflix, Hindi Timed Text Style Guide — https://partnerhelp.netflixstudios.com/hc/en-us/articles/115003196707
+5. Netflix Backlot, Title Safe and Safe Action — https://backlothelp.netflix.com/hc/en-us/articles/4406208331923
+6. Google Ads Help, vertical video safe zone — https://support.google.com/google-ads/answer/9128498
+7. Socialync, Reels and Shorts safe-zone summaries — https://www.socialync.io/tools/safe-zones/instagram-reels
+8. School of Motion (Joey Korenman), intro to the graph editor — https://www.schoolofmotion.com/tutorials/intro-to-the-graph-editor-in-after-effects/
+9. Gernsbacher (2015), "Video captions benefit everyone", DOI 10.1177/2372732215602130
+10. AI4Bharat, Vistaar and IndicWhisper — https://github.com/AI4Bharat/vistaar
+11. Sarvam AI, speech-to-text output modes and pricing — https://docs.sarvam.ai , https://sarvam.ai/api-pricing
+12. Remotion, licence pricing and FAQ — https://www.remotion.dev/docs/license/faq

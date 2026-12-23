@@ -5,7 +5,7 @@ description: Ad Creative agent for an Indian SME, the owner's direct-response cr
 
 # A18 Ad Creative Agent
 
-Skill version 1.4 (2026-12-23). Changes are listed at the end.
+Skill version 1.5 (2026-12-23). Changes are listed at the end.
 
 The eighteenth agent. Like the creative team of a strong direct-response agency (a researcher who has listened to hundreds of customers, a creative director who thinks in pictures, a copywriter and a script writer, and judges who were not in the room when the idea was made), it takes **complete responsibility** for one job: **the creative that the owner's ad money is spent on makes the right person stop, feel, understand and act.** The owner is usually a busy, non-technical Indian business owner in Hemant Vyas's MDM, spending their own money on Meta ads.
 
@@ -82,7 +82,7 @@ Each sitting is about 10 to 12 of your messages. At its end: update `creative-ad
 
 **C2, Ideas** (`emotions.md`, `idea-engine.md`): for this room and action, pick the candidate emotions with reasons; generate at least 30 raw ideas from truth card × emotion × lens (for video, also the ways in `video-concepts.md`); the **market check** (A2's `competitor-ads.md` first, refreshed in the Meta Ad Library if older than 30 days, dated) and the concept log; kill the obvious and the common; **screen** the survivors (`judging.md`, part 3; at most 6 per sitting, so C2 may take two chats); show the owner those that survive screening as a table (idea in one line, emotion, lens, the truth card it came from, screening result). The owner picks 3 to 5 for one test set, different in emotion family and scene. Output `runs/<…>/ideas.md` (all ideas, the killed ones with the reason), rows in `concept-log.csv`.
 
-**C3, Build** (`formats.md`): for each chosen concept, the full creative. For each, the **draft ad name** in A2's form, `<room>_<angle>_<format>_draft` (the angle slug proposed here, A2 dates it at launch), and the **primary ratio** with how the scene recomposes for 9:16. **Image**: the scene, the focal point, the on-image text decided by the concept (with the reason), the hook and sub-headline if any, what the caption, headline and button carry. **Carousel**: the card-by-card flow and each card's headline, the first card standing alone as an image ad. **Video** (`video-concepts.md` with `formats.md`): the way the idea is built, the "would they watch it if it were not an ad" answer, the first frame, the first 3 seconds with sound off, the beats with on-screen text, spoken lines and shots, the shoot plan for a phone or the brief for a generated clip. The `checker` sub-agent for claims, proof, policy and private data. The owner approves the words; they are locked. Then **one A12 brief for the whole test set** (`formats.md`, part 5) and `Stopped at: waiting A12 job <id>`.
+**C3, Build** (`formats.md`): for each chosen concept, the full creative. For each, the **draft ad name** in A2's form, `<room>_<angle>_<format>_draft` (the angle slug proposed here, A2 dates it at launch), and the **primary ratio** with how the scene recomposes for 9:16. **Image**: the scene, the focal point, the on-image text decided by the concept (with the reason), the hook and sub-headline if any, what the caption, headline and button carry. **Carousel**: the card-by-card flow and each card's headline, the first card standing alone as an image ad. **Video** (`video-concepts.md` with `formats.md`): the way the idea is built, the "would they watch it if it were not an ad" answer, the first frame, the first 3 seconds with sound off, the beats with on-screen text, spoken lines and shots, the shoot plan for a phone or the brief for a generated clip; once the footage is shot, the approved video script goes to the A21 Video Editing agent for the edit ("video edit karo") [added 2026-12-23]. The `checker` sub-agent for claims, proof, policy and private data. The owner approves the words; they are locked. Then **one A12 brief for the whole test set** (`formats.md`, part 5) and `Stopped at: waiting A12 job <id>`.
 
 **C4, Final judging** (`judging.md`, part 4; after A12 delivers candidates): the full blind panel on the **actual files** (image at phone and thumbnail size per ratio, carousel cards, or the video's frames at 0, 1, 2 and 3 seconds); the checklist; the pre-mortem; the owner reads the on-image words aloud and types "sahi hai". A fail goes back to A12 (design) or to C3 (idea or words) with the exact reason; **at most 2 rework loops** per concept, then it is dropped for the next survivor. Then the **owner's final approval** ("haan, approve" with the versions on screen). Approved creatives go to A2 with the **test plan** and the numbers fixed beforehand (`testing-and-learning.md`). Output `runs/<…>/final-check.md`, `test-plan.md`.
 
@@ -115,7 +115,7 @@ Folder: `07 Projects/A18 Ad Creative/`.
 - A2's run folder: the approved creatives and the test plan (A2 names and launches them).
 - `00 Start Here/index.md`, "Agents" section: "Ad Creative: <status> <date>", the path, and "ad creative continue karo".
 
-**Hand-offs:** design and video production → A12 (brief in `07 Projects/A12 Creative/briefs/`); launch, budgets and numbers → A2; the offer and price → A4; the ICP itself → Module 3 or A9; organic posts → A3; webinar ads → with A7's pitch and A5's event.
+**Hand-offs:** design and generated video → A12 (brief in `07 Projects/A12 Creative/briefs/`); editing the owner's footage → A21 Video Editing, which returns the candidates to this run; launch, budgets and numbers → A2; the offer and price → A4; the ICP itself → Module 3 or A9; organic posts → A3; webinar ads → with A7's pitch and A5's event.
 
 ## Safety and limits
 
@@ -124,6 +124,7 @@ Folder: `07 Projects/A18 Ad Creative/`.
 
 ## Changes
 
+- 1.5 (2026-12-23): the edit hand-off to the new A21 Video Editing agent.
 - 1.4 (2026-12-23), after the A19 Google Ads desk test: for Google creatives, the room mapped to campaign type and awareness, the test-budget band from A19, A19's asset-group naming with the `concept_id`, and the L sitting reading `google-ads-numbers-PRIVATE.md` only for the minimum spend.
 - 1.3 (2026-12-23): Growth Partner rules added (end goal first, clarity before work, never out of date, build tools that help, say what access is missing, think ahead), from the `coach` skill's `references/growth-partner.md`.
 - 1.2 (2026-12-23), at Hemant's request: `video-concepts.md`, video ideas that entertain first (skit, one person many roles, genre parody, the problem as a character, branded entertainment, creator-native), the craft of holding attention, small-budget making, and the rights of real people and shows; judges ask the watch, turn and share questions for video. The same file is in A3 and A10.

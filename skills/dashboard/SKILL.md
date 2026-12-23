@@ -5,7 +5,7 @@ description: Builds and refreshes the owner's MDM dashboard - one page with the 
 
 # Dashboard
 
-Plugin version 0.17.0 (2026-12-23).
+Plugin version 0.18.0 (2026-12-23).
 
 One page the owner can open any time to see where the business stands. Two copies of the same page:
 - **Local**: `00 Start Here/Dashboard.html` in the HQ. Opens by double-click in any browser, works without internet (the fonts fall back to system fonts).
