@@ -5,7 +5,7 @@ description: The owner's weekly business report for MDM Business OS - every Mond
 
 # Weekly Report
 
-Plugin version 0.18.0 (2026-12-23).
+Plugin version 0.18.1 (2026-12-23).
 
 One page every week that tells the owner, in five minutes, how the business did and what to do next. It does not run any agent's work; it reads what they have written and joins it up. The owner is usually a busy, non-technical Indian business owner in Hemant Vyas's MDM.
 
