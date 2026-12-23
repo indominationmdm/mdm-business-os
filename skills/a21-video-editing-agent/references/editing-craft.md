@@ -171,6 +171,18 @@ ffmpeg -i in.mp4 -vf "select='gt(scene,0.3)',showinfo" -f null - 2> scenes.txt
 ffmpeg -i in.mp4 -af "silencedetect=noise=-35dB:d=0.3" -f null - 2> silences.txt
 ```
 
+### 5.5 Progressive information: the P/N tag (V1 tag, V2 plan, V3 check)
+From Mario Joos's teaching [reported, interviews]: pace is the rate of new information, not the rate of cuts. A fast-cut stretch where nothing new is learnt still loses viewers; a calm stretch where every sentence moves the story holds them.
+1. **Tag every sentence** of the transcript (in `takes-packed.md`, then the breakdown's P/N column): **P** = new information or a story move (a new fact, a turn, a step, a reveal, a stake raised, the payoff); **N** = nothing new (a repeat, an aside, a joke that does not move the point, throat-clearing, a second example of the same thing).
+2. **Measure stalls** from the word timings: the longest run of consecutive N time. Flag:
+   - YouTube long: any stretch of more than about **20 to 30 s** with no P;
+   - Reels and Shorts: any stretch of more than about **5 s** with no P;
+   - founder and business stories: more than about 30 s, **not counting** a planned emotion hold or the stillness bite (those are deliberate and tagged as such in the plan).
+   These are starting values to calibrate against the owner's V6 retention graphs [calibrate].
+3. **Fix in this order:** cut the N sentence; tighten it to its one new part; move a later P earlier; or keep one N beat per section on purpose (a laugh that makes the owner likable) and say why in the plan.
+4. **Not the same as re-hooks:** the 60 to 120 s re-hook rule (`story-for-edit.md` 7) is about planned structural turns; the P/N check is sentence by sentence. Both run.
+5. **Claude check (V3, QC 1.12):** re-run the tag on the render's own transcript; every flagged stall is cut, tightened or explained.
+
 ---
 
 ## 6. Talking-head method
@@ -192,6 +204,20 @@ Most A21 work. [established practice; Larry Jordan; PremiumBeat; documentary met
 - Never clip the end of a word; leave a few frames of tail.
 - Audio join: 5 to 20 ms crossfade at each join; cut on silence or a zero crossing where possible.
 
+### 6.2.1 Where a cut may land: word boundaries graded by the silence gap
+From the open-source video-use skill's craft notes, in our words. **No cut edge ever sits inside a word.** Each candidate edge is snapped to a word boundary from the word timings, then to a frame (`ffmpeg-cookbook.md` 4.4), and graded by the silence gap between the last word kept and the next word:
+
+| Gap between the words | Grade | What Claude does |
+|---|---|---|
+| 400 ms or more | Clean | Cut in the gap; the default |
+| 150 to 400 ms | Check | Look at the waveform of that span (a breath or a tail may sit in it) and the frame pair either side (blink, mouth shape); cut only if both are clean |
+| Under 150 ms | Avoid | Do not cut here; find another boundary, cover with B-roll and an L-cut, or keep the words. Only with a written reason in the edit list |
+
+- **Pads:** transcript word times drift by tens of milliseconds, so every edge keeps at least about **40 to 80 ms** of air beyond the word (roughly 1 to 2 frames). The cookbook's default pads (2 to 4 frames before the first syllable, 4 to 8 frames after the last) already exceed this and stay the default; a pad never reaches into the neighbouring word, which is why gaps under 150 ms are avoided.
+- **Speaker change:** leave about 400 to 600 ms of air when the next line is a different person, unless a J-cut overlaps them on purpose.
+- **Reactions stay:** a laugh or a reaction is often the beat; it is not "silence" to be removed.
+- **QC 3.14** checks every edge of the render against these grades.
+
 ### 6.3 Punch-ins
 - Alternate two or three framings: 100%, about 120 to 130%, and about 150% for emphasis only on 4K sources.
 - Tight framing for emphasis, emotion and punchlines; back to wide for a new section.
@@ -209,6 +235,7 @@ Most A21 work. [established practice; Larry Jordan; PremiumBeat; documentary met
 - Defaults: start at 6 to 12 frames for dialogue leads, 0.5 to 2 s for section changes, then tune by ear and in the owner's review.
 
 ### 6.6 Checks at every cut
+- Edge on a word boundary, graded clean or checked (6.2.1); none inside a word.
 - Frames either side: eyes open, no framing jump between 0.9x and 1.15x scale.
 - Loudness: momentary loudness should not jump sharply across a dialogue cut (a few LU at most [to verify threshold]).
 - No clicks: check peaks around joins.
@@ -252,9 +279,18 @@ Documentary editors join parts of different sentences ("frankenbites") to make a
 2. Structure is found in the edit: the best opening is often not where the interview starts.
 3. Founder story selects by beat (origin, struggle, turning point, lesson, today, invitation), radio edit, then B-roll and photos chosen with Kuleshov logic, music last.
 4. Business story: owner, staff and customer bites cross-cut with process B-roll; match cuts between process steps; montages to music; sound bridges between chapters.
-5. Let moments breathe: hold on the face after the words end at emotional peaks.
+5. Let moments breathe: hold on the face after the words end at emotional peaks (the emotion hold, 8.1).
 6. Cut long first, then remove. Rough cuts usually lose a large share of length by the fine cut.
 7. Screenings: the owner watches the rough cut (V3) and marks only three things: wrong, boring, missing.
+
+### 8.1 The emotion hold
+From Tony Zhou's teaching (*Every Frame a Painting*): emotions take time, and the eyes tell the editor when the feeling has landed. Trimming to the last word kills the feeling.
+1. **Where:** only on lines tagged emotional in the plan (a hard memory, a parent's sacrifice, the turning point, a customer's thanks). Never on a Reel hook, and not in list or explainer passages.
+2. **How long:** stay on the face about **1.5 to 3 s** after the emotional line ends.
+3. **Where to cut:** at the first eye change after the line: a look down, a blink after a held gaze, a look away, a breath before speaking again. Not when the words stop.
+4. **How Claude finds it:** the line's last word end from the word timings (T); frames every 0.1 s for 3 s after it: `ffmpeg -ss T -t 3 -i clip.mp4 -vf "fps=10,scale=480:-2" hold_%02d.jpg`. Read the eyes frame by frame; the out-point is the frame before the first clear change. If the eyes never change in 3 s, cut at about 2 s.
+5. **Sound under it:** room tone stays; music, if any, does not swell until after the hold (music swells after the line, `sound.md` 7.1). No caption on the silent hold.
+6. **Checks:** the hold is listed in the plan's Notes column; QC 2.8 (stale shots) treats a planned hold as allowed; the owner hears it in the radio edit or sees it in review 1.
 
 **Stage map:** selects and transcript, radio edit, rough cut (V3, story only, cut long), fine cut (V4, timing, punch-ins, J/L, B-roll, pace check), lock, then sound, colour, captions, graphics.
 

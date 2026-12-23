@@ -41,11 +41,12 @@ Starting grid for a 12-minute video; scale by percentage for 5 to 20 minutes:
 
 Rules:
 1. **Chapters:** 3 to 7, each a mini-ABT with its own small hook. YouTube needs the first at 00:00, at least three, each at least 10 s [established].
-2. **Re-hooks** about every 60 to 120 s or at each chapter change: a new question, a reveal, a short story, a visual change. Flag any stretch over about 90 s with nothing new.
+2. **Re-hooks** about every 60 to 120 s or at each chapter change: a new question, a reveal, a short story, a visual change. Flag any stretch over about 90 s with no re-hook. Separately, sentence by sentence, flag any 20 to 30 s with no new information (the P/N tag, `editing-craft.md` 5.5).
 3. **Stack loops:** open the next question before closing the current one; give partial payoffs. Re-hook before the soft spot 25 to 35% in [reported].
 4. Heavier explanation after the viewer is invested, not in the first minute.
 5. **End:** pay off, one CTA from `sales-process.md`, end. No early "to wrap up"; no long outro.
 6. Build a **retention map** in the V2 plan: timestamp, hook, re-hook, payoff, chapter.
+7. **Structural signposting** (Mario Joos's "structural context", the Vox and Kurzgesagt habit): the viewer always knows where they are. At every chapter: a spoken signpost from the owner's own words ("ab doosra step"), a chapter card (section 9), the same short sound sting each time from the kit's SFX library, and the same chapter in the YouTube description chapters. A list video can also carry a small corner counter ("2/5"). A missing spoken signpost can be a pickup line (`story-for-edit.md` 1).
 
 ## 4. The hook
 
@@ -57,7 +58,7 @@ Rules:
 4. No pause over 0.7 s in the first 30 s (silencedetect).
 5. Glimpse the payoff (result, finished work, number).
 6. Every title and thumbnail promise is paid off, timestamp noted (YouTube removes egregious clickbait, India first, Dec 2024).
-7. V2 gives one cold open plus one alternative.
+7. V2 gives 2 to 3 cold-open variants for the owner's pick, each with Claude's recommendation (`story-for-edit.md` 1, creative alternatives).
 
 ## 5. Pace and cut rhythm
 
@@ -77,7 +78,7 @@ Rules:
 
 - About 60 to 80% face. Trust is built on the face; examples carry the rest.
 - B-roll 3 to 6 s per shot: examples, screen recordings, the product in use, the place, real proof (reviews with permission, documents with private data blurred).
-- Tag every sentence `proof`, `stay-on-face` or `cover`, and build the B-roll map for V2.
+- Tag every sentence `proof` (real footage and assets only), `illustration` (stock or AI allowed, licensed), `stay-on-face` or `cover`, and build the B-roll map for V2 (`filmmaking-broll.md` 3); real documents move by `motion-captions.md` 6.1.
 - Wides to breathe between chapters; medium and medium close-up for A-roll.
 
 ## 7. Sound
@@ -110,7 +111,7 @@ Rules:
 | Reading speed | English and Roman Hinglish ≤ 17 cps; Devanagari ≤ 22 cps |
 | Script | From the ICP at V0; mixed Devanagari and Roman (Sarvam `codemix`) is acceptable here because it is subtitle-style |
 | Lower thirds | Name bold, role regular at 60 to 70% size; enter 10 to 15 frames after the speaker starts; stay 4 to 6 s; consent for any customer or staff name |
-| Chapter cards | Readable at least 2 s plus 0.3 s per word; brand font; titles match the description chapters |
+| Chapter cards | Readable at least 2 s plus 0.3 s per word; brand font; titles match the description chapters; the same short sting from the kit's SFX library on every card, below speech; one card per chapter, no more |
 | Logo | Sting of 1.5 to 3 s at the end, not the start |
 | Safe areas (1920×1080) | Title-safe 90%: text at least 96 px from the sides and 54 px from top and bottom; avoid the bottom strip where player controls appear |
 | End screen | Video at least 25 s; up to 4 elements in the last 5 to 20 s; keep the last 20 s free of key graphics in the end-screen areas |
@@ -156,7 +157,7 @@ Length follows the content: 5 to 20 minutes; do not pad to a target. In the V2 p
 **What the owner sees.** The owner gets **one screen**, not the plan file: the hook frames, the style frame, the joins-and-numbers list (every flagged join with its original words, every number, price, name and claim to confirm), and **at most 3 yes/no decisions**, each with A21's recommendation. The full plan below stays in `edit-plan-V<n>.md` for A21 and anyone who wants the detail; the owner's reply to the one screen is the approval.
 
 1. The ABT for the video and each chapter; the chapter list with draft titles.
-2. The cold open (and one alternative), and where its promise is paid off.
+2. The cold open (the pick among 2 to 3 variants), and where its promise is paid off; the chapter signposts.
 3. The retention map: hooks, re-hooks, payoffs with timestamps.
 4. The paper edit with timecodes, the **flagged joins**, and the confirm-with-owner list.
 5. The B-roll map, screen recordings needed, and any shoot or pickup list.

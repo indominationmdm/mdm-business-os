@@ -140,7 +140,7 @@ Wireless lav mic clipped 15–20 cm below the chin; fans, AC and TV off for the 
 ```
 ffmpeg -i final.mp4 -af ebur128=peak=true -f null -
 ```
-Read I (integrated), LRA and true peak from the summary. `ebur128=framelog=verbose` prints momentary and short-term loudness every 100 ms; parse it to find sections that are too loud or too quiet.
+Read I (integrated), LRA and true peak from the summary. `ebur128=framelog=info` prints momentary and short-term loudness every 100 ms (`framelog=verbose` prints nothing at FFmpeg's default log level [checked 23 Dec 2026, FFmpeg 9.1]; add `-map 0:a -nostats` so only the audio is decoded); parse it to find sections that are too loud or too quiet.
 
 ### 4.3 Two-pass loudnorm, on the final mix only
 
@@ -219,6 +219,15 @@ Transcript-driven version (closer to hand-riding, no pumping on breaths): build 
 
 ## 7. Music: choice, beats, endings
 
+### 7.0 The emotion map comes before any track
+
+From Hayden Hillier-Smith's teaching: decide the feelings first, then find music for them; never start from a track you like.
+1. **Write the map** from the line-by-line breakdown (`story-for-edit.md` 1): one feeling per section ("doubt", "grit", "relief", "pride"), with its energy (low, rising, high) and where music is off. This is the feeling column of the sound map (section 1, rule 6).
+2. **Shortlist per feeling:** 2 to 3 tracks for each feeling, first from the business's own mood library (9.9), then from Epidemic Sound by mood and tempo within the plan on record. Trending audio is reference only, never a candidate.
+3. **One track, or a change at a real turn:** a short video usually keeps one track whose own build matches the map; a long video changes track at chapter or story turns, never mid-thought.
+4. **Montages and music-led sections:** lock the track first, find its bars and phrases (7.4), and cut the picture to **4- and 8-bar phrases**: shot changes on bar starts, section changes on phrase starts, the reveal on the downbeat after a build. Talking-head sections still follow speech (7.2).
+5. **Check:** each music peak sits after its emotional line; the feeling of each section in the map matches the track's mode and tempo (7.1 table). The map, the shortlist and the choice go in the V2 plan.
+
 ### 7.1 Choose by emotion and tempo [established craft; tempo is a guide]
 
 | BPM | Feel | Typical use |
@@ -232,6 +241,7 @@ Transcript-driven version (closer to hand-riding, no pumping on breaths): build 
 - Sparse piano or strings for struggle; plucks and light percussion for progress; full drums for the win. Indian instruments can root a brand; avoid tourism-ad cliché.
 - Under speech (especially fast Hindi or regional speech) use simple beds with little melody in 1–4 kHz: pads, low piano, rhythm.
 - **Energy curve follows the story.** Founder story: soft or no music on the hook → sparse under the struggle → drop out at the lowest point or turning line → build under the turnaround → full at the resolution → clean ending under the CTA.
+- **Earned stillness, chosen by video type** (from Hayden Hillier-Smith's teaching): in a founder story the single most serious moment may drop music, effects and jump cuts completely, once per film, so the return of the music feels earned (method in `playbook-founder-story.md` 7). A trailer-style teaser is the opposite case: no dead air at all (`playbook-business-story.md` 11). Reels keep only the short 0.3 to 1 s drop-out (section 6).
 - Long YouTube: change track at chapter changes; one loop for 12 minutes tires the ear [reported].
 
 ### 7.2 Cutting picture on bars and phrases
@@ -267,7 +277,7 @@ ffmpeg -i track.wav -af "asetnsamples=n=1024,astats=metadata=1:reset=1,ametadata
 
 ## 8. How Claude checks audio without hearing it
 
-1. **Loudness:** `ebur128` summary and `framelog=verbose` (I, LRA, true peak, short-term per section).
+1. **Loudness:** `ebur128` summary and `framelog=info` (I, LRA, true peak, short-term per section).
 2. **Noise floor:** find pauses with `silencedetect=n=-45dB:d=0.5`, then `astats` on those spans (via `atrim`). After cleanup aim for about −55 to −60 dBFS; above −45 is audibly noisy.
 3. **Clipping:** `astats` peak level and samples at peak; runs of samples at 0 dBFS mean clipping.
 4. **Spectrogram image** (`showspectrumpic=s=1600x800:legend=1`): horizontal lines at 50/100/150 Hz = hum; bright 5–8 kHz bursts on "s" = sibilance; grey fog = hiss; nothing above 3–4 kHz = over-processed or poor audio.
@@ -366,6 +376,26 @@ item,type,source,url,licence_or_plan,ai_tool_model,date,where_used
 - *where_used*: platforms and placements (Instagram organic, Meta ad, YouTube, website).
 
 No row, no delivery. This is the first thing a Content ID dispute or a legal notice asks for. Before V5, check that every audio item in the timeline has a row and that each "where_used" is allowed by its licence.
+
+### 9.9 The business's music and SFX library (kit folder)
+
+Licensed tracks and sounds that suit this business, chosen once and reused across its videos, so the brand sounds the same and each video does not start a new search.
+
+**Where:** the small files in the HQ kit `07 Projects/A21 Video kit/`, the audio outside the HQ and any synced folder (audio files are large, the same rule as footage):
+- `music-library.md` (HQ kit): the index, one table per mood, with each file's full path;
+- `~/Movies/MDM Video Work/<business>/kit-media/music/<mood>/` (Windows `%USERPROFILE%\Videos\MDM Video Work\<business>\kit-media\music\<mood>\`): the audio files, by mood: `calm`, `hopeful`, `driving`, `emotional`, `playful`, `tense`, `triumph` (add a mood only when a real video needs it); the `kit-media` path is written in the kit's `settings.md`;
+- `~/Movies/MDM Video Work/<business>/kit-media/sfx/<type>/`: `whoosh`, `hit`, `riser`, `click`, `ambience` (real recorded ambience of this business's own place is the best ambience);
+- `music-licences.csv` (HQ kit): one row per item in the standard columns `item,type,source,url,licence_or_plan,ai_tool_model,date,where_used`, where `where_used` lists the video ids that used it.
+
+**Index fields per item** in `music-library.md`: item (title and library ID), mood, BPM and key if the library gives them, stems and cutdowns available (15, 30, 60 s), the feeling it suits in this brand, where it fits (founder story, Reels, YouTube chapter changes, end card), the plan it was downloaded under, and notes from use ("worked under fast Hindi speech", "too bright for clinic content"). No customer names.
+
+**Rules:**
+1. Only licensed sources: Epidemic Sound within the plan on record (Creator: own channels only, no ads, no boosting, no client businesses; Pro for those), Freesound CC0 or CC BY with the credit kept, AI music only with its terms recorded and the owner's yes (9.7). Meta Sound Collection and trending audio never enter the library: in-app audio is added by the owner inside the Instagram app; trending audio is reference only.
+2. An item downloaded under Creator is marked "Creator: no ads, no client work" in the index; it is never picked for an ad variant or for another business.
+3. Before reusing an item in a new video, check the subscription is still active and the use is allowed [to verify the library's current terms after cancelling]; copy its row into that video's `licences.csv` with `where_used` filled, and add the video id to the kit row.
+4. The library belongs to this business only. It is never copied into another business's kit (that would be client work, and the plan may not cover it).
+5. The brand sound decided in section 6 (soft and organic, or punchy) is recorded in the brand kit (section 6); the library holds the matching files and the sonic logo file, if any.
+6. Grow it from V2 shortlists and V6 lessons; ask the owner before adding a new paid download.
 
 ---
 

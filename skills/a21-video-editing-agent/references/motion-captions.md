@@ -65,7 +65,7 @@ More rules:
 | Position | centre about 60 to 70% from top, inside safe box | bottom centre inside 90% title-safe | lower third | lower third or centre |
 
 **Rules.**
-1. **Break phrases on meaning, not word count.** Never split an adjective from its noun, a first name from a surname, or a verb from its helper ("kar raha hai" stays together). [established, Netflix line-break rules]
+1. **Break at real pauses first, then on meaning, not word count.** A caption chunk never runs across a pause of more than about 0.3 s in the word timings; the pause ends the chunk. Never split an adjective from its noun, a first name from a surname, or a verb from its helper ("kar raha hai" stays together). [established, Netflix line-break rules]
 2. **Reading speed.** English and Roman Hinglish ≤ 17 characters per second; Devanagari Hindi ≤ 22 (Netflix Hindi guide; SDH up to 25). Max 42 characters per line, 2 lines. [established]
 3. **Minimum on screen 0.3 s** per word or chunk, even if spoken faster; hold the last chunk of a sentence a little longer. [established convention]
 4. **One highlight colour plus the base colour.** Highlight the number, the result or the pain, never filler.
@@ -76,7 +76,7 @@ More rules:
 9. **Sync within 2 frames** of the word timestamps; word highlight makes any drift obvious.
 
 **How Claude builds them.**
-1. Transcript with word timestamps (section 9).
+1. Transcript with word timestamps (section 9); when an approved script exists, its words aligned to those timings (9.1).
 2. Correct against Business HQ: brand and product names, prices, numbers, people and places. The per-business vocabulary lives in the kit's `glossary.md` and `spelling.md` (`07 Projects/A21 Video kit/`).
 3. Group into phrases (rules above), then write the ASS file (section 4).
 4. For videos carrying an offer or price, send the owner a **caption proof**: text with timestamps, before render.
@@ -191,7 +191,7 @@ ffmpeg -i frame.png -vf "drawbox=x=65:y=288:w=823:h=960:color=red@0.8:t=4" frame
 - Vertical: above the caption zone, or merged into the first caption.
 - Show a customer's or employee's name only with their consent.
 
-**Title and chapter cards.** Readable for at least 2 s plus 0.3 s per word. Brand font, lots of space. Chapter titles also go in the YouTube description.
+**Title and chapter cards.** Readable for at least 2 s plus 0.3 s per word. Brand font, lots of space. Chapter titles also go in the YouTube description. **Signposting** (chapter cards for long video, a small "2/3" corner counter for list Reels, the same short sound sting each time) is in `playbook-youtube-long.md` 9 and `playbook-reels-shorts.md` 9. A counter is a persistent small element (brand font, inside the safe box, top-left or top-right clear of Shorts buttons), changed on the frame the new item is said.
 
 **Hook text (Reels and Shorts).** A 3 to 7 word headline in the top-middle of the safe box for the first 1 to 3 s, matching the spoken hook. It can double as the cover text. [reported, common practice]
 
@@ -212,6 +212,30 @@ ffmpeg -i frame.png -vf "drawbox=x=65:y=288:w=823:h=960:color=red@0.8:t=4" frame
 - Split screen for before and after, two options, or a reaction. In 9:16, top and bottom halves (1080×960 each), captions on the dividing line, inside the safe box.
 - PiP speaker: 25 to 35% of frame width, top-left (Shorts: never right side), 2 to 4 px brand border or soft shadow. In a commentary layout the speaker keeps at least 40% of the frame. [reported]
 - FFmpeg: `vstack`, `xstack`, `overlay`, `scale` plus `pad`, PNG masks for rounded corners.
+
+### 6.1 Document and archive animation
+
+For the owner's real bills, old photos, certificates and newspaper cuttings (what to collect and the honesty rules: `filmmaking-broll.md` 4.4). The look follows Vox and Johnny Harris's way of making archive move [own, observed]: a slow push-in, one highlight on the line that matters, a paper texture, a soft sound. Never fabricate a document; AI-made documents are never used as evidence.
+
+**Order of work** (each step checked on a frame before the next):
+1. **Blur private data on the still first**, so the blur moves with the paper. Box coordinates are read off a frame of the photo:
+```bash
+# blur one box (X,Y,W,H in the photo's pixels); gblur works on boxes of any size (boxblur=25 fails on boxes under about 100 px high)
+ffmpeg -i work/assets/docs/doc01.jpg -filter_complex "[0:v]crop=W:H:X:Y,gblur=sigma=20:steps=3[b];[0:v][b]overlay=X:Y" -frames:v 1 work/assets/docs/doc01_safe.png
+# two or more boxes in one pass: split, blur each crop, overlay in turn
+ffmpeg -i work/assets/docs/doc01.jpg -filter_complex "[0:v]split=3[base][s1][s2];[s1]crop=W1:H1:X1:Y1,gblur=sigma=20:steps=3[b1];[s2]crop=W2:H2:X2:Y2,gblur=sigma=20:steps=3[b2];[base][b1]overlay=X1:Y1[t];[t][b2]overlay=X2:Y2" -frames:v 1 work/assets/docs/doc01_safe.png
+```
+   For account, phone or GST numbers a solid box (`drawbox=x=X:y=Y:w=W:h=H:color=black:t=fill`) is safer than a blur. Check the result at full size.
+2. **Highlight and push-in** from the blurred still. The highlight is drawn first, in the photo's own pixels, so it stays on the line; it appears at 1.5 s. The still is then fitted into a large canvas of the video's shape (zoompan stretches anything of another shape) so the slow zoom neither distorts nor jitters:
+```bash
+# 6 s at the project rate (25 here); push from 100% to about 125%; highlight box HX,HY,HW,HH in the original photo's pixels
+ffmpeg -loop 1 -framerate 25 -t 6 -i work/assets/docs/doc01_safe.png -filter_complex "[0:v]drawbox=x=HX:y=HY:w=HW:h=HH:color=yellow@0.35:t=fill:enable='gte(t,1.5)',scale=4320:7680:force_original_aspect_ratio=decrease,pad=4320:7680:(ow-iw)/2:(oh-ih)/2:color=white,setsar=1,zoompan=z='min(1+0.0017*on,1.25)':d=1:x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':s=1080x1920:fps=25,format=yuv420p[v]" -map "[v]" -c:v libx264 -crf 17 -preset medium work/edit/doc01_push.mp4
+```
+   For a 16:9 video use `scale=7680:4320:force_original_aspect_ratio=decrease,pad=7680:4320:(ow-iw)/2:(oh-ih)/2:color=white` and `s=1920x1080`. If the highlight is far from the centre, aim the push at it instead of the centre (set `x` and `y` toward the highlight). A landscape document in a 9:16 frame sits on a paper-texture or blurred background (the blurred-pad layout in `ffmpeg-cookbook.md` 5.5) rather than being cropped so far that the key line is lost.
+3. **Paper texture** (optional): a licensed texture image under the document at low opacity, logged in `licences.csv`; or light grain for old photos. Not on certificates, where clarity matters more.
+4. **Sound:** one soft paper or page sound from the kit's SFX library on the entry, below speech; never a whoosh.
+- **Timing:** 4 to 8 s per document, push speed about 100 to 125% over that time, the highlight on screen while the line about it is said; only one document moves at a time.
+- **Checks:** blur still covers the data at every frame (first, middle, last at full size); the highlighted text is readable at 360 px wide; numbers and dates shown match the confirm-with-owner list; QC 7.5.
 
 ---
 
@@ -273,6 +297,26 @@ Captions, the cut list and B-roll timing all depend on word timestamps.
 5. **Measure accuracy on the owner's own voice** (no public Hinglish benchmark exists for stock Whisper): on the first project, hand-correct 60 s of the owner's speech, compute word error rate (wrong + missing + extra words ÷ words in the corrected text) for each engine tried, record the result and the chosen engine in the kit's `settings.md`, and use that engine for this owner. Re-test if the mic or setting changes.
 6. Never "fix" a transcript in a way that changes what the owner meant.
 
+### 9.1 Script words, Whisper timings, and the glyph check (V4)
+
+From the subtitles skill in OpenAI's plugins repository, in our words.
+1. **Script words, Whisper timings.** When an approved script exists (A3, A10, A18 or `founder-story.md`), the caption words come from the script, so names, brand terms, numbers and Hinglish spellings are right; the **timings always come from Whisper** on the video's own audio. Align line by line: match each script line to the transcript span that says it, then map script words onto Whisper's word times (same word count: one to one; otherwise spread the script words across that span's word times in order).
+2. **Said differently on camera.** Where the owner said something other than the script (a different word, a dropped or added phrase, a different number), the caption follows **what was said**, because captions never change meaning, and the line goes on a "said differently" list with both versions and the timecode. A different number or claim also goes on the confirm-with-owner list. The owner sees the list with the V4 review copy (QC 5.13).
+3. **Breaks at real pauses** (section 2, rule 1): a gap over about 0.3 s between words ends a caption chunk; then break on meaning within the 1 to 4 word or 42-character limits.
+4. **Glyph check before burning.** List every distinct character in the caption and graphics text, then confirm the chosen font file covers each one. Devanagari letters, matras and the virama, the rupee sign ₹ (U+20B9), curly quotes and any emoji are the usual gaps. With fontconfig (installed with `ffmpeg-full` as a dependency; on Apple Silicon `/opt/homebrew/bin/fc-query` and `/opt/homebrew/bin/fc-list`, on Intel `/usr/local/bin/`; call the full path, because Claude's shell may not have that folder on PATH) [checked 23 Dec 2026 on Hemant's Mac]:
+```bash
+# the font's coverage as Unicode ranges (look for 900-97f for Devanagari, 20b9 for ₹)
+# a .ttc file holds several faces and prints one line per face: pick the face with -i <index> (0 = first)
+/opt/homebrew/bin/fc-query -i 0 --format='%{charset}\n' fonts/Mukta-Bold.ttf > work/analysis/charset.txt
+# fc-list sees only fonts installed on the computer, not the project fonts/ folder: use it to find an installed font
+# that has ₹ and the parts of क्ष (क ् ष); ignore LastResort.otf (a placeholder font)
+/opt/homebrew/bin/fc-list --format='%{file}\n' ':charset=20b9 0915 094d 0937' | grep -v LastResort | sort -u
+# every character of the ASS captions checked against the charset; prints only what is missing, with its line
+# (macOS awk cannot read hex, so this uses the perl that ships with macOS)
+perl -CSD -ne 'BEGIN{open F,"<","work/analysis/charset.txt";my $cs=<F>;for my $x(split " ",$cs){my @p=split /-/,$x;push @r,[hex $p[0],hex $p[-1]]}} next unless s/^Dialogue:(?:[^,]*,){9}//; s/\{[^}]*\}//g; s/\\N/ /g; for my $c(split //){my $o=ord $c; next if $o<=32 or $seen{$o}++; my $ok=0; for my $q(@r){if($q->[0]<=$o&&$o<=$q->[1]){$ok=1;last}} printf "MISSING U+%04X %s in: %s",$o,$c,$_ unless $ok}' work/captions.ass
+```
+   Claude builds the character list from the ASS file at run time (in `work/`), checks each against the ranges (the command above), and lists any missing character with the line it is in. Graphics text (titles, lower thirds) is checked the same way. Apple's system fonts (Kohinoor, ITF Devanagari) are not copied into `fonts/` or a handoff pack; prefer open-licence fonts (Noto Sans Devanagari, Mukta, Hind) and log the font in `licences.csv`. A missing character is a fail (QC 5.14): pick a covering font from the kit or Google Fonts (`Noto Sans Devanagari` covers the most), or rewrite the text (digits instead of an unsupported sign). Coverage is not shaping: the conjunct test line (section 4) still runs for every new font or style.
+
 ---
 
 ## 10. Code-driven motion tools
@@ -294,7 +338,7 @@ Captions, the cut list and B-roll timing all depend on word timestamps.
 
 **V2 plan:** caption script from the ICP; caption style per video type (from the kit's `settings.md` and `styles.ass` when they exist); motion style sheet and style frame approved; every graphic listed with time, text, position, motive; owner's yes for cloud transcription (never for patients or children) or paid tools.
 
-**V4 checks:** meaning-based phrases; Hindi ≤ 22 cps; ≥ 0.3 s per event; one highlight word; sync ≤ 2 frames; all inside the safe box; frames checked at every caption and graphic; SRT exported; end-screen area clear.
+**V4 checks:** script words with Whisper timings and the "said differently" list; glyph coverage; phrases broken at pauses and on meaning; Hindi ≤ 22 cps; ≥ 0.3 s per event; one highlight word; sync ≤ 2 frames; all inside the safe box; frames checked at every caption and graphic; SRT exported; end-screen area clear.
 
 ## Myths
 - "Captions add 80% completion": survey self-report, not a measured lift. The Facebook "+12% view time" has no primary source.

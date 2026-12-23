@@ -56,7 +56,7 @@ Full method and the first-3-seconds check: `attention-emotion.md` section 4.
 3. Speech or a meaningful sound within about 0.3 s.
 4. Face plus movement in frame 1 when the owner is the brand; frame 1 must read as a still (it is often the preview).
 5. Hook types: visual result, verbal claim, text promise, proof-first, identity call-out, pattern interrupt (only if it connects). It must be true to the body.
-6. V2 gives one hook plus **one alternative**. If the owner cannot choose and the account has 1,000+ followers, deliver both and suggest one as a Trial Reel (`platforms-now.md` 1).
+6. V2 gives **2 to 3 opening variants** (a different first line, a proof-first frame, a different text hook), shown as frames or 3 to 5 s low-resolution renders, with Claude's recommendation; the owner picks and the choice is recorded (`story-for-edit.md` 1, creative alternatives). If the owner cannot choose and the account has 1,000+ followers, deliver two and suggest one as a Trial Reel (`platforms-now.md` 1).
 
 ## 5. Pace and cut rhythm
 
@@ -68,6 +68,7 @@ Detail: `editing-craft.md` sections 2, 5 and 6; `attention-emotion.md` 1 and 10.
 - Jump cuts are accepted grammar here: rhythmic, eyes open both sides, each with a reason code (Dmytryk rule 1).
 - Punch-ins at least 1.2x; from 1080p about 1.2 to 1.25x, from 4K up to about 2x. Land on the stressed word.
 - One new stimulus per beat. On the key number or instruction, hold the shot with one caption line.
+- **New information, not just new pictures:** flag any stretch over about 5 s with no new information or story move (the P/N tag, `editing-craft.md` 5.5); fast cuts over a stalled line do not save it.
 - Pattern interrupt every 15 to 40 s, only for a new idea; the same effect at most about 3 times in 30 s.
 
 ## 6. A-roll vs B-roll balance
@@ -116,6 +117,7 @@ Detail: `editing-craft.md` sections 2, 5 and 6; `attention-emotion.md` 1 and 10.
 - **Safe box: x 65 to 888, y 288 to 1248** at 1080×1920 for key text, logos and faces; organic captions may drop to about y 1500, right 192 px clear.
 - No opening logo. Logo in the closing frame; optional corner mark at 60 to 80% opacity, top-left.
 - End frame: the one next step from `sales-process.md`, held long enough to read.
+- **List Reels** ("3 galtiyan", "5 steps"): a small persistent counter ("2/3") in the brand font inside the safe box, changed on the frame the new item is said, with the same soft sting from the kit's SFX library at each change. The spoken signpost ("doosri galti") stays; the counter does not replace it.
 - Cover: title and face inside the central 3:4 area; 3 to 6 words.
 
 ## 10. Length, aspect ratio and export
@@ -156,7 +158,7 @@ Settings and commands: `ffmpeg-cookbook.md` 7.1; rules: `platforms-now.md` 1, 2 
 **What the owner sees.** The owner gets **one screen**, not the plan file: the hook frames, the style frame, the joins-and-numbers list (every flagged join with its original words, every number, price, name and claim to confirm), and **at most 3 yes/no decisions**, each with A21's recommendation. The full plan below stays in `edit-plan-V<n>.md` for A21 and anyone who wants the detail; the owner's reply to the one screen is the approval.
 
 1. The one idea and the ABT.
-2. The hook (picture, spoken line, on-screen text) and one alternative.
+2. The hook (picture, spoken line, on-screen text): the pick among 2 to 3 variants.
 3. The bite order with timecodes, the **flagged joins**, and the confirm-with-owner list (every number, price, name, claim).
 4. The B-roll map, with missing shots and where each comes from.
 5. The music mood and licence route, SFX style, and whether ads are planned (the plan must cover them).

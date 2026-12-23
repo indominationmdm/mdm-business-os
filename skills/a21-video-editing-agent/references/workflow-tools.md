@@ -29,7 +29,7 @@ Film and agency post (Hollyn's *Film Editing Room Handbook*, the Frame.io Workfl
 | **V0 Kaam ki samajh** | Creative brief, scope | Reads Business HQ (brand kit, ICP, founder story, offer). Asks what it needs (goal, platform, length, CTA, must-include, must-avoid, language and caption script, deadline), at most 3 questions per message, so V0 may take several messages. Writes the Kaam ki samajh, including the review rules (section 3). | Answer, send raw files | "Haan, yahi samajh hai" |
 | **V1 Footage and Trend Pulse** | Ingest, logging, selects, research | Probes every file, fixes VFR/HDR, makes proxies, frames, contact sheets, transcript, silence and loudness data. Marks best takes. Flags noise, shake, bad framing, missing B-roll. Runs Trend Pulse (Apify, public data) on what works now in the owner's niche once per series or when the last one is over 30 days old; a quick platform-rules check every sitting (`platforms-now.md`). | Re-shoot or send more only if A21 asks | None (internal), unless a re-shoot is needed |
 | **V2 Edit plan** | Paper edit, treatment | The hook, the story order as timecoded transcript lines, length, B-roll per section, music mood, caption style, graphics style frame, list of paid tools (with cost) if any, licence and consent needs. | Read once, reply in one go | **"Approved: edit plan V<n>"**, the biggest gate |
-| **V3 Rough cut** | Assembly to rough cut | Builds the approved order with plain cuts. No music polish, no grade, captions optional. | Watch for **story only** | Review 1 notes, then "Story OK" |
+| **V3 Rough cut** | Assembly to rough cut | Builds the approved order with plain cuts. No music polish, no grade, captions optional. Writes the pickup sheet if the cut shows a gap (3.5). Runs the edit-critic pass before sending (`qc-checks.md` 10). | Watch for **story only**; record pickups if asked | Review 1 notes, then "Story OK" |
 | **V4 Fine cut** | Fine cut, then lock | Pacing, B-roll, captions, music, SFX, colour, graphics, end card. | Watch for **feel and words** (spellings, prices, names) | Review 2 notes, then **"Lock"** |
 | **V5 Delivery** | Finishing, QC, delivery, archive | Loudness, final colour, safe zones, exports per platform (plus the WhatsApp Status cut `_WA`), SRT, frame options and chapter list for A10 (titles and thumbnails are A10's), `licences.csv`, handoff pack if a human editor will touch it. Archive. | Download, post | **"Approved: final <video-id>"** |
 | **V6 Results** | Post-mortem | Reads results at 48 hours and 7 days (views, retention, shares, saves, comments, leads). Writes what to keep or change for the next video. | Send screenshots if no data connector | None |
@@ -84,6 +84,13 @@ The owner replies by scene number or by voice note naming times. Claude transcri
 - Each version has its edit list file next to it (`edl_v03.json`) and the notes it answers, so any version can be rebuilt exactly.
 - No spaces or Devanagari in file names Claude renders.
 
+### 3.5 Pickup recordings (V3)
+When the rough cut needs 1 to 5 pickup lines (`story-for-edit.md` 1), A21 sends one pickup sheet in the same message as the review copy, so recording does not add a round.
+1. **The sheet:** each line numbered, with the timecode it goes at, why it is needed in one plain sentence, the line in the owner's words, and how to say it (calm or energetic, the same pace as the main take).
+2. **Recording, for the owner:** the **same phone, the same room and spot, the same distance** (or the same clip-on mic) as the main shoot; fans and AC in the same state as that day; the phone's own camera or voice-memo app, 3 takes per line with a 2-second pause before each, then 20 to 30 s of silence in the room. Sent as a **document** (AirDrop, cable, Drive, or WhatsApp Desktop as a file), never as a WhatsApp voice note or video message (both are compressed). Files go to `raw/pickups/<video-id>/` (so a shared raw folder keeps each video's pickups apart) with new take ids.
+3. **Matching, by Claude** (commands to test on first use): transcribe locally and pick the best take (`story-for-edit.md` 1); run the same cleanup chain as the main dialogue (`ffmpeg-cookbook.md` 5.6); compare the two spectrograms (`showspectrumpic`) and add a gentle EQ step so the pickup's low and high bands sit like the main take; lay the main shoot's room tone under it (`ffmpeg-cookbook.md` 5.6, room tone); match short-term loudness to the neighbouring lines within about 1 LU (`ebur128=framelog=info`, then `volume`). If it is a picture take, match colour to the hero shot (`color.md`).
+4. **When the match fails** (a different room, a clearly different voice): cover the line with B-roll so the face does not jump, or ask once for a re-record. A cloned voice instead of a recording only with the owner's written yes in a `proof.md` consent line, for lines the owner approved word for word, declared as the platform requires.
+
 ---
 
 ## 4. Project folder layout
@@ -94,7 +101,7 @@ Video files are large, so they live **outside** the Business HQ and outside any 
 
 ```
 ~/Movies/MDM Video Work/<business>/<video-id>/          (Windows: %USERPROFILE%\Videos\MDM Video Work\<business>\<video-id>\)
-  raw/                       originals, read-only, never modified (raw_path)
+  raw/                       originals, read-only, never modified (raw_path); pickups/<video-id>/ for pickup recordings
                              one shoot used by several videos: one shared raw folder, referenced by each video
   work/
     fixed/                   CFR and HDR-to-SDR copies (if needed)
@@ -106,6 +113,10 @@ Video files are large, so they live **outside** the Business HQ and outside any 
   exports/                   platform masters, WhatsApp Status cut (..._WA), .srt, frame options for A10
   handoff/                   Resolve timeline (OTIO, FCPXML), clip pack, edit sheet
   fonts/                     brand and Devanagari font files (passed as fontsdir and fontfile)
+
+~/Movies/MDM Video Work/<business>/kit-media/       the kit's audio, shared by all videos of this business
+  music/<mood>/              licensed tracks by mood (index and licences in the HQ kit, sound.md 9.9)
+  sfx/<type>/                licensed sounds by type
 ```
 
 `raw_path` and `work_path` are written as **absolute paths** in `video-status.md`, and every command runs after `cd "<work_path>"`.
@@ -120,10 +131,10 @@ Video files are large, so they live **outside** the Business HQ and outside any 
                                decisions, approvals in the owner's exact words, "Stopped at"
     brief.md                   V0
     intake.md, clip-log.md     V1 ("soft" noted for clips that came compressed)
-    transcript/                transcript.json/.srt with word timings
+    transcript/                takes-packed.md (all clips, cached by size and modified time), <clip>_words.json, .srt
     trend-pulse.md             V1
     edit-plan-V<n>.md          V2, with style-frame.png
-    review/                    review-notes.md (one heading per round), qc-v03.md, qc-v04.md
+    review/                    review-notes.md (one heading per round), qc-v03.md, qc-v04.md, critic-v03.md, critic-v04.md, pickup sheet
     licences.csv               one row per music track, SFX, stock clip, font and AI item
     results.md                 V6
 ```
@@ -138,7 +149,12 @@ Video files are large, so they live **outside** the Business HQ and outside any 
   look.cube                    the business LUT
   styles.ass                   the caption and lower-third style block
   lessons.md                   what worked and what to change, carried from video to video
+  broll-taste.md               the owner's B-roll likes and dislikes as short dated rules (filmmaking-broll.md 3)
+  music-library.md             index of licensed music and SFX by mood, with each file's path (sound.md 9.9)
+  music-licences.csv           one row per library item (the audio files sit outside the HQ, below)
+  references/reference-notes.md  5 to 10 analysed reference reels and their common patterns (platforms-now.md 7.1)
 ```
+Reference reel files themselves stay outside the HQ, in `~/Movies/MDM Video Work/<business>/references/`, and go to the Bin after analysis (owner's yes).
 
 Rules:
 1. Claude never writes into `raw/`. All renders read `raw/` or `work/fixed/`.

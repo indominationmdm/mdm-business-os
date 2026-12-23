@@ -6,7 +6,7 @@ State as of 23 Dec 2026. Re-check facts marked [reported] or [to verify] online 
 
 > **Claude asks before installing anything** (Homebrew, FFmpeg, Python packages, Whisper models, fonts), says what it is for and how big it is, and **the owner answers any computer password or admin prompt**. Claude never types or stores a password.
 
-> **Where files live.** Raw and work files sit outside synced folders, by default `~/Movies/MDM Video Work/<business>/<video-id>/` (Windows `%USERPROFILE%\Videos\MDM Video Work\<business>\<video-id>\`). `raw_path` and `work_path` are absolute paths written in `video-status.md`. Every command here runs after `cd "<work_path>"`, so `raw/...` below means the video's raw folder (for a shoot shared by several videos, use the shared `raw_path` written in `video-status.md`) and `work/...`, `review/...`, `exports/...`, `fonts/` are inside work_path. The HQ run folder `07 Projects/A21 Video <YYYY-MM>/<video-id>/` keeps only the small files (status, plans, review notes, QC, `licences.csv`, results). The business's kit files (`glossary.md`, `spelling.md`, `settings.md`, `look.cube`, `styles.ass`, `lessons.md`) are in `07 Projects/A21 Video kit/`; copy `look.cube` and `styles.ass` into work_path before a render.
+> **Where files live.** Raw and work files sit outside synced folders, by default `~/Movies/MDM Video Work/<business>/<video-id>/` (Windows `%USERPROFILE%\Videos\MDM Video Work\<business>\<video-id>\`). `raw_path` and `work_path` are absolute paths written in `video-status.md`. Every command here runs after `cd "<work_path>"`, so `raw/...` below means the video's raw folder (for a shoot shared by several videos, use the shared `raw_path` written in `video-status.md`) and `work/...`, `review/...`, `exports/...`, `fonts/` are inside work_path. The HQ run folder `07 Projects/A21 Video <YYYY-MM>/<video-id>/` keeps only the small files (status, plans, review notes, QC, `licences.csv`, results). The business's kit files (`glossary.md`, `spelling.md`, `settings.md`, `look.cube`, `styles.ass`, `lessons.md`, `broll-taste.md`, `music-library.md`, `music-licences.csv`, `references/reference-notes.md`) are in `07 Projects/A21 Video kit/`. The kit's music and SFX audio is large, so it sits outside the HQ in `~/Movies/MDM Video Work/<business>/kit-media/music/<mood>/` and `.../kit-media/sfx/<type>/` (path in the kit's `settings.md`, `sound.md` 9.9). Copy `look.cube`, `styles.ass` and the chosen music and SFX files into work_path before a render.
 
 > **Long renders.** Claude Code stops a foreground command at 10 minutes. Before any full render, time a 10 s test of the same command and estimate the full time. Any render over about 5 minutes runs in the background with `-progress <work_path>/analysis/progress.txt -nostats` added, and Claude reads that file to report progress.
 
@@ -150,7 +150,19 @@ ffmpeg -i work/analysis/c01_16k.wav -af "whisper=model=$HOME/Models/whisper/ggml
 - `whisper-cli` gives token times for word-by-word captions and tight cuts; one word per segment is `-ml 1 -sow -osrt` [checked 23 Dec 2026]. For Hindi, `-sow` is required: `-ml 1` alone splits Devanagari into single characters. Names and places can be misspelt (for example a city name), so every transcript is corrected against the kit's `glossary.md` before captions.
 - Filter options: `model` (required), `language` (auto by default), `queue` (default 3 s; 10 to 20 is more accurate on files), `destination`, `format` (text, srt, json), `max_len`, `use_gpu`, `vad_model`, `vad_threshold` [established, FFmpeg filter docs]. The filter gives **segment** timing only, not reliable word timing.
 - `language=hi` writes Devanagari. For Roman Hinglish captions, Claude transliterates (an online `translit` service only with the owner's yes, as above). Names and brand terms come from the kit's `glossary.md` and `spelling.md` (`07 Projects/A21 Video kit/`); the owner approves spellings.
-- Checks on the transcript: a hook in the first 3 s, filler words, repeated takes (keep the later one unless the earlier is clearly better), words per minute, long pauses.
+- Checks on the transcript: a hook in the first 3 s, filler words, repeated takes (chosen by the best-take method in `story-for-edit.md` 1), words per minute, long pauses.
+
+### 2.4a The packed transcript and the cache (V1)
+All clips go into one file, `transcript/takes-packed.md` in the HQ run folder (format in `story-for-edit.md` 1). Before transcribing, read each clip's size and modified time and compare with that clip's header in the packed file; transcribe only new or changed clips.
+```bash
+# Size in bytes and modified time (Mac); compare with the clip header in takes-packed.md
+stat -f "%z %m" "raw/clip01.mov"
+# Windows Git Bash and Linux
+stat -c "%s %Y" "raw/clip01.mov"
+```
+- Same size and time: reuse; note "cached" in `clip-log.md`. Different, or no header yet: run 2.4 for that clip and rewrite its block.
+- The word-timing JSON per clip (`c01_words.json`) is kept beside it in `transcript/`; the packed file is what Claude reads for story decisions.
+- A pickup recording or a re-sent original gets a new take id, never overwrites an old block.
 
 ### 2.5 Silences (natural cut points)
 ```bash
@@ -164,7 +176,7 @@ Set `noise` about 10 dB above that clip's measured noise floor (2.6), not a fixe
 ffmpeg -i raw/clip01.mov -af ebur128=peak=true -f null - 2>&1 | tail -15
 
 # Per-moment loudness log (every 100 ms), to find loud or quiet sections
-ffmpeg -i raw/clip01.mov -af ebur128=framelog=verbose -f null - 2> work/analysis/c01_ebur.txt
+ffmpeg -hide_banner -nostats -i raw/clip01.mov -map 0:a -af ebur128=framelog=info -f null - 2> work/analysis/c01_ebur.txt
 
 # Noise floor: measure RMS on a known pause (times from 2.5)
 ffmpeg -ss 10.2 -t 1.5 -i raw/clip01.mov -af astats -f null - 2>&1 | grep -E "RMS level dB|Peak level dB|Number of samples at peak|Flat factor"
@@ -207,6 +219,7 @@ Render one frame of the planned look (caption style, lower third, logo) over a r
 - **Generation loss.** Each lossy re-encode softens the picture. Either keep intermediates lossless or mezzanine, `-c:v libx264 -crf 0 -preset ultrafast` or `-c:v prores_ks -profile:v 3` (ProRes 422 HQ, in `.mov`), or skip intermediates and make **one final render from the edit list** from the sources (4.5). Lossless and ProRes files are large (ProRes 422 HQ at 1080p is roughly 1.5 to 2 GB per minute, at 4K about four times that [reported]): check free space first (2.0) and move them to the Bin (as one listed batch, after the owner's yes) after V5.
 - **Intermediates use `-preset medium`**; `slow` only on the final export.
 - **Long renders** run in the background with `-progress` (see the top of this file).
+- **Placeholders from shell variables:** the Mac shell is zsh, so always write `${VAR}` with braces inside filter strings (zsh reads `$VAR:c…` or `$VAR:h…` as a modifier and breaks the command).
 
 ### 4.1 Proxies (analysis and slow laptops only; finals read originals)
 ```bash
@@ -234,11 +247,13 @@ ffmpeg -i raw/clip01.mov -map 0:v:0 -map 0:a:0 -vf "zscale=t=linear:npl=100,form
 - Prevention: ask the owner to turn **HDR Video off** in iPhone Camera settings for business shoots [check current iOS wording].
 
 ### 4.4 The edit list (EDL JSON) Claude writes
-One file per version, `work/edit/edl_v03.json`. Fields per segment: `n` (order), `source` (file), `in` and `out` (seconds, snapped to frames), `purpose` (hook, problem, proof…), `transcript` (the line said), `broll` (optional: file, in, start on timeline, duration), `text` (on-screen text id), `notes`. Plus project fields: fps, size, platform, music cues. Claude generates the filter script from it; it never hand-types a long graph.
+One file per version, `work/edit/edl_v03.json`. Fields per segment: `n` (order), `source` (file), `in` and `out` (seconds, snapped to frames), `purpose` (hook, problem, proof…), `transcript` (the line said), `broll` (optional: file, in, start on timeline, duration), `text` (on-screen text id), `edge_gap_ms` and `edge_grade` (clean, check or avoid, with `reason` for avoid; `editing-craft.md` 6.2.1), `notes`. Plus project fields: fps, size, platform, music cues. Claude generates the filter script from it; it never hand-types a long graph.
 
 **Frame snapping:** `t_snapped = round(t × fps) / fps` (at 30 fps, multiples of 0.0333 s). Video and audio segments then match.
 
-**Pads from transcript times:** start 2 to 4 frames before the first syllable; end 4 to 8 frames after the last. Then check the cut on a frame pair (last frame of A, first of B) for a blink or a mouth mid-shape.
+**Word boundaries first:** every `in` and `out` is first placed on a word boundary from the word timings (never inside a word), graded by the silence gap (400 ms or more clean; 150 to 400 ms only after a waveform and frame-pair check; under 150 ms avoided; `editing-craft.md` 6.2.1), then frame-snapped. Each segment's edit-list entry carries the gap in ms and its grade.
+
+**Pads from transcript times:** start 2 to 4 frames before the first syllable; end 4 to 8 frames after the last (never less than about 40 to 80 ms, because transcript times drift; never into the neighbouring word). Then check the cut on a frame pair (last frame of A, first of B) for a blink or a mouth mid-shape.
 
 ### 4.5 Frame-accurate cutting
 - **Never use `-c copy` for editorial cuts.** It cuts on keyframes only (every 1 to 2 s on phones), so cuts start early, freeze or desync. Copy is only for rough splitting or rewrapping.
@@ -361,7 +376,7 @@ ffmpeg -i dialogue.wav -stream_loop -1 -i roomtone.wav -filter_complex "[1:a]atr
 - `amix` lowers every input by default: always `normalize=0` (or `weights`) and set levels yourself.
 - Attack 5 to 30 ms, release 300 to 800 ms; short release pumps.
 - More control (closer to hand-riding): a volume curve from the word timestamps, e.g. `volume='if(between(t,4.2,11.8),0.18,0.6)':eval=frame`, with `afade` ramps of 150 to 300 ms.
-- Check with `ebur128=framelog=verbose`: music sits about 15 to 20 LU below the voice while speaking.
+- Check with `ebur128=framelog=info`: music sits about 15 to 20 LU below the voice while speaking.
 
 ### 5.8 Two-pass loudness on the final mix
 ```bash
@@ -379,6 +394,21 @@ curves=master='0/0.02 0.25/0.22 0.5/0.5 0.75/0.78 1/0.98'
 split[a][b];[b]lut3d=file=work/assets/look.cube:interp=tetrahedral[l];[a][l]blend=all_mode=normal:all_opacity=0.4
 ```
 Measure with signalstats before and after. Creative LUTs at 20 to 50% for business content [to verify blend syntax]. `look.cube` is the business LUT from the kit folder (`07 Projects/A21 Video kit/look.cube`), copied into `work/assets/` for the render.
+
+### 5.10 After every render: measure, then the edit critic (V3, V4)
+Never report a render as done from the command alone. Before it, write the expected length, size and frame rate in the plan notes; after it, probe the file (7.3 commands) and compare. Then gather the inputs for the edit-critic pass (`qc-checks.md` 10):
+1. The render's own transcript (2.4 on the render's audio, local `whisper-cli`), to compare with the approved breakdown.
+2. The edit list with each edge's gap grade (4.4).
+3. Frames at every cut, ±1.5 s (`-ss` at cut time −1.5, `fps=2`, `-t 3`), and the first and last 2 s. Tile each cut's 6 frames into one 6×1 sheet (`tile=6x1`). From the second pass, only the cuts changed since the last pass or flagged by QC 3.14.
+4. Loudness numbers (`ebur128=peak=true` summary and `framelog=info`, with `-map 0:a`), because Claude cannot listen.
+5. The variety-audit sheets (`attention-emotion.md` 10.1).
+
+**Timeline strip, only where a decision is unclear** (an ambiguous pause, two similar takes, a cut the critic doubts): one image of a 3 s span with a filmstrip, the waveform and the words under it. Not for the whole video.
+```bash
+# 3 s from S at 4 frames per second = 12 frames, 160 px each = 1920 px wide; words for the span (from takes-packed.md) written to strip_words.txt first
+ffmpeg -ss S -t 3 -i work/edit/v03_cut.mp4 -filter_complex "[0:v]fps=4,scale=160:-2,tile=12x1[strip];[0:a]showwavespic=s=1920x160:colors=white[wave];[strip][wave]vstack=inputs=2,pad=iw:ih+60:0:0:black,drawtext=fontfile=fonts/<caption font>.ttf:textfile=work/analysis/strip_words.txt:x=10:y=h-48:fontsize=24:fontcolor=white[out]" -map "[out]" -frames:v 1 work/analysis/strip_S.png
+```
+Use the caption font that passed the glyph check (`motion-captions.md` 9.1): a Latin-only font shows Hindi words as empty boxes. For 9:16 the frames are taller (160×284); the strip stays 1920 wide, so the command works unchanged [checked 23 Dec 2026, FFmpeg 9.1, 16:9 and 9:16].
 
 ---
 
@@ -471,6 +501,9 @@ Send finals as a WhatsApp **document** or a Drive link, never as a normal WhatsA
 - Running a long render in the foreground (stopped at 10 minutes) instead of in the background with `-progress`.
 - Probing an iCloud or OneDrive placeholder that is not downloaded yet.
 - Chains of lossy intermediates (each re-encode softens the picture).
+- Re-transcribing clips that have not changed (check the cache in 2.4a).
+- A cut edge inside a word, or in a gap under 150 ms (4.4).
+- Saying "done" before probing the written file (5.10).
 
 ## Sources
 1. FFmpeg filters documentation: https://ffmpeg.org/ffmpeg-filters.html

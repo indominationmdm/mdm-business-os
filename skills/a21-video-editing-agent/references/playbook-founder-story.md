@@ -80,8 +80,9 @@ Rules:
 `editing-craft.md` 1, 3, 5 and 8; `attention-emotion.md` 1.
 
 - **Emotion first** (Murch). Keep the take where the voice breaks, even if framing drifts.
-- About 5 to 12 s per shot on average; 3 to 8 s holds on the face at emotional moments.
-- **Keep natural pauses** (1 to 3 s at emotional beats); hold on the face after the words end at a peak.
+- About 5 to 12 s per shot on average; 3 to 8 s shots on the face at emotional moments (the line plus its emotion hold of 1.5 to 3 s, `editing-craft.md` 8.1).
+- **Keep natural pauses** (1 to 3 s at emotional beats). **Emotion hold** (from Tony Zhou's teaching): after an emotional line, stay on the face about 1.5 to 3 s and cut when the eyes change, not when the words stop (`editing-craft.md` 8.1).
+- **One stillness bite at most** (section 7): at the single most serious moment, no jump cuts, no punch-ins, one steady shot.
 - **Invisible editing:** cover jump cuts at emotional peaks with B-roll or a cut to a different size; no visible jump cuts there.
 - Remove fillers ("matlab", "basically", "you know") but keep the human pauses and some breaths.
 - Slow push-in from 100 to 108% over 3 to 8 s for an emotional beat; no snap zooms.
@@ -104,6 +105,13 @@ Rules:
 - **Dialogue:** the most natural of the four types; keep breaths and pauses.
 - **Music arc:** soft or none on the hook, sparse under the struggle (60 to 80 BPM, piano or strings), **drop out at the lowest point or turning line**, build under the turnaround, full at the resolution, a clean ending under the invitation.
 - **Music swells after the emotional line, never before it.** Claude checks each music peak's time sits after its line.
+- **Earned stillness** (from Hayden Hillier-Smith's teaching: restraint makes the serious moment land). At the **single most serious moment** of the film (the loss, the near-shutdown, the parent's sacrifice), strip everything away:
+  1. Marked at V2 as the "stillness bite" in the breakdown, and the owner approves it. **At most once per film**; if no moment is that serious, there is none.
+  2. Music fades out about 1 to 2 s before the bite (`afade=t=out`), never cut off mid-phrase; room tone only under it; no SFX.
+  3. Picture: one steady shot of the face, no jump cuts, no punch-ins, no B-roll unless the line names a single real photo; the emotion hold applies at its end.
+  4. Captions switch to a plain, static style for that span (a separate ASS style, no fade, no highlight).
+  5. Music returns after it, softly, often on the turn that follows; that return is what makes the stillness feel earned.
+  6. **By video type:** the stillness belongs to the full founder film. Its teaser and fast cut-downs follow the trailer rule of no dead air (section 11) and never use the stillness span as a gap.
 - Under speech music sits 15 to 20 LU below the voice; emotional passages can rise to about 10 to 12 LU below.
 - **SFX:** almost none; only the real sounds of the business.
 - **Loudness:** −14 to −16 LUFS integrated, true peak at or below −1.5 dBTP, LRA up to about 10 LU.
@@ -147,6 +155,7 @@ Frame rate constant at the source's rate. Loudness and colour as above.
 - Cut-downs are **single moments**: the hardest day, the first customer, the turning point, the "why I do this" line. 30 to 90 s each, reaching 90 s to 3 min only if retention holds.
 - Each is re-edited for Reels: a new hook from inside the moment, burned captions in the Reels style (still restrained for a serious story), a 9:16 reframe that follows the face. Follow `playbook-reels-shorts.md`.
 - A strong founder interview often yields 5 to 10 short pieces; plan them at V0.
+- **A 20 to 40 s teaser** for the film (website, events, a launch Reel) is cut the trailer way: sound bed first, one repeatable punch line, picture on the beats, no dead air, the turning point hidden, and nothing promised that the film does not deliver. Method in `playbook-business-story.md` 11. For a founder film, the punch line is the owner's own most quotable line, and the teaser's mood matches the film's (a calm film never gets a hype teaser).
 - Keep the archive (transcript, selects, edit list) so cut-downs can be made months later without re-analysis.
 
 ## 12. What goes wrong with SME owner footage, and the fix
@@ -172,10 +181,10 @@ For a founder story the **V2 paper edit is the real edit**: owners are attached 
 2. The bite order with timecodes, in plain Hindi or Hinglish.
 3. **Every flagged join**, shown with the original words and timecodes of each part. No approval, no join.
 4. The **confirm-with-owner list:** every number, name, date, place and claim (auto-transcripts err most on these).
-5. Answers to gap questions, or the pickup recording plan.
+5. Answers to gap questions, or the pickup recording plan; the **best take per beat**, with reasons and slips (`story-for-edit.md` 1).
 6. Who appears and their consent, recorded in `05 Founder & Trust/proof.md`: family, staff, customers; patients and children only with written consent (a child's from a parent).
-7. The music arc (where it drops out) and the colour direction, shown on the style frame.
-8. The invitation and the next step; the cut-downs planned.
+7. The music arc (where it drops out), the **stillness bite** if any, and the colour direction, shown on the style frame.
+8. The invitation and the next step; the cut-downs and teaser planned; the hook pick among 2 to 3 variants.
 9. Any AI recreation, labelled.
 
 **Health businesses (clinics, physiotherapy, diagnostics, wellness).** The regulated-claims checker runs at V2 on the plan and **again at V5 on the final transcript and every on-screen text** (QC 1.11). For physiotherapy, the ASCI healthcare rules and the NCAHP Act 2021 apply: no claim outside the profession's scope. **No result or cure claims** ("100% theek", "dard hamesha ke liye khatam"), no guarantees, no before-and-after presented as a typical result. **No patient is shown** (face, voice, name, reports) **without written consent**, recorded in `05 Founder & Trust/proof.md`; patient footage never goes to any online tool (transcription, analysis, AI).

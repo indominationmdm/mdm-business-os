@@ -108,7 +108,18 @@ Share of face vs B-roll by type:
 | Founder story | Face-led (the person is the story) | Old photos, old places, family, early product |
 | Business story | 20 to 50% face | B-roll led (50 to 80%), interview voice over it |
 
-**Claude execution (the B-roll map):** from the transcript, tag every sentence as one of: `proof` (needs a visual), `stay-on-face` (emotion or credibility), `cover` (an edit point needs hiding). Then build a table: timecode, sentence, needed shot, available clip (from frame labels) or `MISSING`. This table goes into the V2 edit plan.
+**Claude execution (the B-roll map), routed by line role.** Method from the B-Roll Finder skill's idea of routing each beat instead of keyword-matching, in our words. From the transcript, tag every sentence with its role before choosing any shot:
+
+| Role | What the line does | Allowed pictures |
+|---|---|---|
+| `proof` | Makes a claim about this business: a product, the place, a process, a number, a result, a customer, a review, an award | **Only real footage and assets of this business:** the owner's footage, `06 Assets/assets-index.md`, `05 Founder & Trust/proof.md` (reviews and screenshots with permission), real documents (4.4). Never stock, never AI. No real asset means `MISSING`: a shoot-list line or a gap question, never a stand-in |
+| `illustration` | Explains an idea, a feeling or a general situation, not a fact about this business | Own footage first; then licensed stock or an AI shot (`ai-models-map.md`) with its licence row in `licences.csv`, labelled where the platform requires, never looking like this business's premises, staff, customers or results |
+| `stay-on-face` | Emotion or credibility that needs the face | No cutaway |
+| `cover` | Only an edit point to hide | Any allowed shot that matches the neighbouring line's role |
+
+Then build the table: timecode, sentence, role, needed shot, available clip (from frame labels) or `MISSING`, source and licence. It goes into the V2 breakdown's On screen column.
+- **On the exact word:** a cutaway starts on the first frame of the word it supports (from the word timings, frame-snapped), or up to 2 frames before; it ends at a clause end or on motion, never mid-word. A shot of the product lands on the product's name, not a sentence later.
+- **The business's taste file:** read `07 Projects/A21 Video kit/broll-taste.md` before every B-roll map. It holds this owner's likes and dislikes as short rules ("no stock handshakes", "always show hands at the counter", "no slow motion on food"), each with the date and where it came from (a V2 pick, a review note, a V6 lesson). Add a rule only from the owner's own words or an approved choice; no customer names. When a rule and a plan disagree, the rule wins unless the owner changes it.
 
 ---
 
@@ -149,6 +160,14 @@ Sources differ on order (some start with the wide). Hands-first is easier for ow
 - Exteriors in the first or last hour of sunlight; avoid noon.
 
 **Claude check:** clip duration via `ffprobe`; clips under 4 s are "cutaway only"; never use a clip across a zoom.
+
+### 4.4 Documents, old photos and archive as proof
+The way Vox, Johnny Harris and Dhruv Rathee's team make paper move [own and observed], fitted to an SME: often the strongest proof is on paper, and moving it slowly makes it watchable instead of an archive dump.
+- **What to ask the owner for** (V1 gap list): the first bill book or first invoice, the old shop or first stall photo, the first order slip, the loan or lease letter, certificates and registrations (GST, FSSAI, ISO, trade licence), awards, newspaper cuttings, old product packaging, early WhatsApp orders. Only what the story actually uses.
+- **How to capture:** a scan if the owner has one; else a phone photo flat, in daylight from a window, phone parallel to the paper, no flash, no glare, the whole page in frame, 2 or 3 shots. Old photos the same way, never re-photographed off a phone screen.
+- **Privacy first:** before any motion, blur every phone number, account or GST number not meant to be public, address, customer name, signature and patient detail on the still (`motion-captions.md` 6.1). The blur sits on the still, so it moves with the paper. QC 7.5 checks it at full size.
+- **Never fabricate.** Only real documents of this business. No AI-made, re-typed or "cleaned up" document is ever shown as evidence. AI may restore an old photo (scratches, fading) only with the owner's yes, and gets an on-screen label if the restoration changes content (a face, text, a background).
+- **Motion and highlight** (slow push-in, a highlight on the key line, a paper texture, one soft sound): `motion-captions.md` 6.1. Each document shot is a `proof` line in the B-roll map, and every number or date it shows goes on the confirm-with-owner list.
 
 ---
 
@@ -287,6 +306,7 @@ How the agent briefs an owner to shoot missing shots. Send **one batched brief**
 5. **Light card:** face the window; switch off yellow bulbs when daylight or tube lights are on; no window behind people; exteriors in morning or evening.
 6. **Art direction card:** what to clean or remove, what to wear, which products or props to place.
 7. **Sound:** keep the phone close or use the lav mic; record 30 to 60 s of room silence in each location.
+8. **Documents and old photos** the story needs, with how to photograph them (4.4).
 
 ### 9.2 Consent and privacy
 - Customers and staff agree to be filmed before the shot. Claude records it in `05 Founder & Trust/proof.md` as "Consent: video, <written/verbal>, <uses: organic/ads/website>, <date>, signed form kept at <owner's place, not in the HQ>". A voice note or written "ok" is enough for adults; **patients and children need written consent** (a child's from a parent).

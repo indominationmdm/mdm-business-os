@@ -283,6 +283,30 @@ Rules: use one when the pattern has settled (about every 15 to 40 s in Reels, at
 
 **Claude checks:** list every effect and SFX event from the plan; check each aligns with a transcript section change.
 
+### 10.1 The variety audit (before the V3 copy and on V4)
+
+From Mario Joos's teaching [reported, interviews]: drop-off comes from sameness (the same shot size, the same angle, the same energy) more than from a slow cut rate. The cure is variety with a reason, not effects.
+
+**Picture.** A contact sheet of the render at one frame every 2 s, with the time on each frame:
+```bash
+# 30 frames per sheet = 60 s of video per sheet; 9:16 renders tile 10x3 at 216 px wide if preferred
+ffmpeg -i cut.mp4 -vf "fps=0.5,scale=320:-2,drawtext=text='%{pts\:hms}':x=4:y=4:fontsize=16:fontcolor=white:box=1:boxcolor=black@0.6,tile=6x5" variety_%02d.png
+```
+(If drawtext cannot find a font, add `fontfile=fonts/<font>.ttf`.) Claude labels every frame: shot size (wide, medium, close, extreme close), angle or camera position, and kind (A-roll, B-roll, graphic, document). Flag a run of the same size and angle longer than about **20 s in YouTube long, 6 s in Reels and Shorts, 40 s in a founder story** (face-led by design) [calibrate against V6].
+
+**Sound.** Short-term loudness of the full mix every 100 ms:
+```bash
+ffmpeg -hide_banner -nostats -i cut.mp4 -map 0:a -af ebur128=framelog=info -f null - 2> variety_loudness.txt
+# then read the S: values; per 10 s window note the range (max minus min)
+```
+Flag a **flat stretch** only when it coincides with a picture flag above or a P/N stall (QC 1.12, 2.13): the short-term range stays under about 3 LU for more than about 60 s (YouTube long), 15 s (Reels and Shorts) or 90 s (founder and business stories) with no music change, pause, drop-out or new voice [calibrate]. A steady, well-mixed talking head alone is not a flag. This is a flag for the edit, not a level fault: dialogue stays steady (QC 3.4), so the fix is never to push the voice up and down; it is a music change, an SFX on a real event, a pause, a drop-out, a second voice, or a calm "to" passage after an energetic "toward" one.
+
+**Fixes, in order:** change shot size (punch-in or out at least 1.2x), insert a B-roll line that has a job (`filmmaking-broll.md` 3), a graphic or document shot, a music or tone change. Never a random zoom, whoosh or effect to "add energy". Write each flag and its fix in `review/qc-v<nn>.md` (QC 2.13).
+
+### 10.2 Reference reels for this business
+
+How the owner's chosen reference reels are analysed into the kit's `references/reference-notes.md` (hook, first 3 s, pacing, shot types, captions, sound, look, structure, CTA, why it works for this ICP) is in `platforms-now.md` 7.1. Analysis only: patterns inform this business's own edit, nothing is copied.
+
 ---
 
 ## 11. Clickbait and dark patterns to avoid

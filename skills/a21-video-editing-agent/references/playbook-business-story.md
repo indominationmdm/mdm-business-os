@@ -97,6 +97,7 @@ Rules:
 - **Music:** a score with a build; use Epidemic stems and cutdowns to shape it to the edit; back-time so the track's **real ending** lands on the last frame (no lazy fade-out). Instrumental under speech, 15 to 20 LU below the voice.
 - **SFX:** real Foley and ambience (the pour, the stitch, the machine, the shutter) make the work feel touchable; few designed SFX. Sync each sound on the frame of its event. Indian-sounding ambience, never foreign sirens.
 - A 1 to 3 s **sonic logo** with the end card if the brand has one (decided once in the brand kit).
+- **No stillness bite by default.** A brand film rides on its music; only when it carries one genuinely serious moment may it use the founder-story stillness method once (`playbook-founder-story.md` 7). Its teaser never does.
 - **Loudness:** −14 LUFS integrated, true peak at or below −1.5 dBTP; the social version −14 to −12.
 
 ## 8. Colour look
@@ -136,6 +137,13 @@ Shoot 4K horizontal with room for a vertical crop, or shoot both orientations, w
 ## 11. Cut-downs
 
 - 15 to 30 s ad versions (hook plus proof plus next step) for A18 and A2.
+- **The trailer-style teaser (20 to 40 s).** From Binny Padda's teaching on Hindi film trailers and the practice of Indian trailer editors [own, interviews], in our words:
+  1. **Sound bed first.** Choose the track from the film's emotion map and the kit's mood library, then lay the voice: one **punch line** (the most quotable 4 to 10 words, said by the owner or a consenting customer, repeatable by viewers) and two supporting lines, all from the film's transcript, ducked under the music (`sound.md` 5).
+  2. **Picture on the beats.** Fill picture from the film's own shots, cut on beats and bars; shot length set by the track's beats and bars (often 2 or 4 beats), not by a fixed number of seconds; **no dead air**: no silent gaps, no slow fades, no holds past a beat.
+  3. **Show the people and the promise, hide the turn.** The teaser shows who and why; the turning point, the big reveal or the result stays for the film. It is never a mini version of the film.
+  4. **Honesty check:** every shot and line in the teaser exists in the film with the same meaning; the teaser promises nothing the film or the business does not deliver (a misleading trailer is also an ASCI and consumer-law risk). Lines keep their meaning; no new joins.
+  5. **Rhythm match:** the teaser's mood and cut feel match the film's; compare the scene-detect cut rate and the track's tempo with the film's. A calm film gets a calm teaser.
+  6. Make 2 to 3 opening variants at low resolution for the owner's pick when the teaser is reviewed, not on the V2 screen (`story-for-edit.md` 1, creative alternatives).
 - One Reel per customer voice or per process (a craft film yields several "how it's made" Reels).
 - A 6 to 10 s process loop for the website header or Google Business profile, without text so it can be reused.
 - Stills from the best frames for A1 and A11.

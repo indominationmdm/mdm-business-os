@@ -11,6 +11,7 @@ Claude cannot watch or hear the video, so QC works from the edit list (EDL), the
 3. **Record.** `review/qc-v<nn>.md` per version: line, measured value, pass or fail, fix. No version goes out with an open fail, unless the owner knowingly accepted it (their words recorded in `video-status.md`).
 4. **Re-run** a group after any fix in it; re-run sound if the timeline changed.
 5. **Tell the owner** only what matters, in plain words, with the timecode.
+6. **Edit critic** (section 10): after each review-copy render, a separate review pass checks the render against the approved plan and this file, at most 3 fix passes.
 
 ---
 
@@ -29,6 +30,7 @@ Claude cannot watch or hear the video, so QC works from the edit list (EDL), the
 | 1.9 | Length | `ffprobe` duration vs the plan | In range; Reel ≤ 179 s (a safety margin under the 3-minute limit in `platforms-now.md`); Short ≤ 179 s | V3, V4, V5 |
 | 1.10 | No fakes, no false urgency | Urgency and scarcity words; stock or AI shots that could pass as real | Urgency confirmed true; no AI or stock shown as the business's real people, place or results | V3, V4, V5 |
 | 1.11 | Health and other regulated businesses | The regulated-claims checker run again on the **final** transcript and every on-screen text (not only the plan) | No result, cure or guarantee claims; for physiotherapy, ASCI healthcare rules and the NCAHP Act 2021 respected (no claim beyond the profession's scope); no patient shown without written consent in `proof.md` | V3, V4, **V5** |
+| 1.12 | No stalled stretch | P/N tag on the render's transcript (`editing-craft.md` 5.5) | No run without new information over about 20 to 30 s (YouTube long), 5 s (Reels, Shorts), 30 s (founder and business stories; planned emotion holds and the stillness bite excluded), unless kept on purpose with a reason in the plan [calibrate] | V3, V4 |
 
 ## 2. Picture
 
@@ -46,6 +48,7 @@ Claude cannot watch or hear the video, so QC works from the edit list (EDL), the
 | 2.10 | Reframing | Frames every 2 s and at each crop change, with the safe-box overlay | Face never cut off; eyes near the upper third; no main shot cropped from 1080p horizontal | V4, V5 |
 | 2.11 | Watermarks | One frame per second, all four corners | No app, stock-site or competitor watermark or logo | V4, V5 |
 | 2.12 | Burned timecode | Frames at start, middle, end | Present on review copies; **absent on finals**, which are rendered from the EDL, never from a review copy | V3, V4, V5 |
+| 2.13 | Variety audit | Contact sheet at one frame every 2 s plus short-term loudness per window (`attention-emotion.md` 10.1) | No run of the same shot size and angle longer than about 20 s (YouTube long), 6 s (Reels), 40 s (founder story) (planned emotion holds and the stillness bite excluded); no flat stretch in the mix (10.1: only together with a picture flag or a P/N stall) without a planned reason; each flag fixed with a size change, B-roll, graphic, music or tone change, never a random effect [calibrate] | V3, V4 |
 
 ## 3. Sound
 
@@ -54,7 +57,7 @@ Claude cannot watch or hear the video, so QC works from the edit list (EDL), the
 | 3.1 | Integrated loudness | `ebur128=peak=true` on the mix and the export | Reels/Shorts −14 to −12 LUFS; YouTube long and founder story −14 to −16; business story −14; ±1 LU of the chosen target | V4, V5 |
 | 3.2 | True peak | Same | Target ≤ −1.5 dBTP; **fail above −1.0** | V4, V5 |
 | 3.3 | Loudness range | Same | YouTube long 5 to 9 LU; founder story up to about 10 | V4, V5 |
-| 3.4 | Dialogue steady | `framelog=verbose` short-term values in speech | Within about ±2 LU; no music intro louder than the voice after it | V4, V5 |
+| 3.4 | Dialogue steady | `framelog=info` short-term values in speech | Within about ±2 LU; no music intro louder than the voice after it | V4, V5 |
 | 3.5 | Noise floor | `silencedetect` pauses, `astats` on them | Target −55 to −60 dBFS; fail above −50 | V4, V5 |
 | 3.6 | Clipping | `astats` samples at peak, flat factor; waveform | No runs at 0 dBFS, no flat tops | V4, V5 |
 | 3.7 | Over-cleaning, hum | `afftdn ... om=noise` during speech; spectrogram | Removed signal holds no speech; energy above 3 to 4 kHz present; no lines at 50/100/150 Hz | V4, V5 |
@@ -64,6 +67,7 @@ Claude cannot watch or hear the video, so QC works from the edit list (EDL), the
 | 3.11 | Music ending | Last 5 s: waveform, the track's ending | Real ending on the last frame; a 2 to 4 s fade only if none exists, never over a word | V4, V5 |
 | 3.12 | SFX | SFX times vs event frames and speech | On the event frame (one early is fine); below speech; not on every cut or word | V4 |
 | 3.13 | Format, mono | `ffprobe`; `pan=mono`; `aphasemeter` | AAC-LC 48 kHz stereo, 256 to 320k (YouTube long 384k); fold-down loses under 3 dB | V5 |
+| 3.14 | Cut edges on word boundaries | Every EDL edge vs the word timings and its gap grade (`editing-craft.md` 6.2.1); waveform at "check" edges | No edge inside a word; no edge in a gap under 150 ms without a written reason; every 150 to 400 ms edge has its waveform and frame-pair check noted; pads at least about 40 to 80 ms | V3, V4, V5 |
 
 ## 4. Colour
 
@@ -88,7 +92,7 @@ Claude cannot watch or hear the video, so QC works from the edit list (EDL), the
 | 5.2 | Devanagari shaping | Conjunct line `क्षत्रिय श्रद्धा कि र्क ज्ञान हिंदी` once per machine and font; render log; frames at caption changes | Matras attached, i-matra before its consonant, reph on top, conjuncts joined; **any "font not found" warning fails** | V4, V5 |
 | 5.3 | Reading speed | Characters per second per event | English and Roman Hinglish ≤ 17 cps; Devanagari ≤ 22 | V4 |
 | 5.4 | Timing | ASS event times vs word timestamps | Each event ≥ 0.3 s; no overlap; within 2 frames of speech | V4, V5 |
-| 5.5 | Line breaks | ASS text | On meaning; ≤ 42 characters, ≤ 2 lines; words per screen per playbook; one script | V4 |
+| 5.5 | Line breaks | ASS text and word timings | At real pauses first (no caption spans a pause over about 0.3 s), then on meaning; ≤ 42 characters, ≤ 2 lines; words per screen per playbook; one script | V4 |
 | 5.6 | Safe zones | Every `\pos`, margin and overlay x/y vs the box; overlay frames | 9:16 inside x 65 to 888, y 288 to 1248 (organic captions down to about y 1500, right 192 px clear); 16:9 inside 90% title-safe; YouTube end-screen areas clear in the last 20 s | V4, V5 |
 | 5.7 | Legibility | Frames at 360 and 270 px wide; brightest shots | Readable; contrast about 4.5:1; never over mouth or eyes | V4, V5 |
 | 5.8 | Brand | Fonts, sampled hex, logo ratio | At most two families; exact logo colour, not stretched; graphics after the grade | V4, V5 |
@@ -96,6 +100,8 @@ Claude cannot watch or hear the video, so QC works from the edit list (EDL), the
 | 5.10 | Names on screen | Lower thirds vs consent list | Every customer or staff name consented | V4, V5 |
 | 5.11 | Claude's mute read | On-screen text only, in order | Carries the message and the next step | V4 |
 | 5.12 | SRT | SRT vs burned captions and final timing | Next to each final; same words and times | V5 |
+| 5.13 | Script words, spoken differences | Caption words vs the approved script (A3, A10, A18 or the founder story) and the render transcript (`motion-captions.md` 9.1) | Names, brand terms and spellings from the script; timings from Whisper; every line said differently on camera is listed, captioned as said, and shown to the owner | V4, V5 |
+| 5.14 | Glyph coverage | Every character in the caption and graphics text vs the chosen fonts (`fc-query` or `fc-list`, `motion-captions.md` 9.1) | Every character covered (Devanagari letters, matras and virama, ₹, emoji if used); no fallback font in the render log | V4, V5 |
 
 ## 6. Technical
 
@@ -116,7 +122,7 @@ Claude cannot watch or hear the video, so QC works from the edit list (EDL), the
 | 7.2 | Use allowed | Each where_used vs its licence | Epidemic plan name recorded in `video-status.md`; Creator = own channels only, no ad variant, no boosting, no client businesses; ads and client work only on Pro (or a plan confirmed to cover them) [checked 23 Dec 2026, epidemicsound.com/our-plans]; Meta in-app audio only from the Meta Sound Collection, added by the owner inside the Instagram app, never burned in; Meta Sound Collection on Meta only; YouTube Audio Library on YouTube only; no Pixabay items with logos; no film or label songs | V5 |
 | 7.3 | Channels registered | Owner confirms | Every destination channel registered with the music library | V5 |
 | 7.4 | Consent | Each identifiable face, voice, name vs the consent lines in `05 Founder & Trust/proof.md` ("Consent: video, <written/verbal>, <uses: organic/ads/website>, <date>, signed form kept at <owner's place>") | Recorded, and its uses cover where this file goes (organic, ads, website); patients and children with written consent (a child's from a parent). A person without consent who moves in the shot: drop or crop the shot; tracked blur goes to the human editor (Resolve); such footage is never uploaded to any online tool | V3, V4, V5 |
-| 7.5 | Private data | Frames of screens, invoices, phones, chats | No customer names, numbers or personal data | V4, V5 |
+| 7.5 | Private data | Frames of screens, invoices, phones, chats, and every document or archive shot (`filmmaking-broll.md` 4.4) | No customer names, phone or account numbers, addresses, patient data or other personal data readable at full size; blur is on the still before any motion | V4, V5 |
 | 7.6 | AI label | AI shots, voice or face; C2PA or AI tags in AI-tool files (`exiftool`, `ffprobe`) | "Declare AI use: yes or no, because..." in the hand-off checklist; recreations labelled on screen | V5 |
 | 7.7 | Originality | Clip log | No other creator's or competitor's clips | V4, V5 |
 | 7.8 | No location or device metadata | `ffprobe -v error -show_entries format_tags -of json <file>` (or `exiftool -G -a <file>`) on the review copy, export, `_WA` cut and clip-pack files | No `location`, `com.apple.quicktime.location` (any `.ISO6709` or similar key), make or model tag; every command carried `-map_metadata -1 -map_chapters -1` (cookbook 6, 7.1, 7.4) | V3, V4, V5 |
@@ -126,6 +132,7 @@ Claude cannot watch or hear the video, so QC works from the edit list (EDL), the
 - **V3 copy:** all V3 lines pass (story, plus sync, HDR, basic colour, format, review-copy size and name, consent, no location metadata).
 - **V4 copy:** all V4 lines pass; the owner gets the review sheet and the phone checks.
 - **V5 finals:** all V5 lines pass on every file; phone checks answered; "Approved: final" recorded.
+- **Every review copy:** the edit-critic list (section 10) is closed, or its open items are told to the owner with the review copy.
 
 ## 9. The owner's phone checks (V4 review copy and a V5 sample)
 
@@ -139,6 +146,17 @@ The owner (or their editor) does these on their own phone and answers in one num
 | 9.4 | Earphone listen | Ordinary earphones | Same answers; no hiss or hum the speaker hid |
 | 9.5 | Colour | 50% and 100% brightness, indoors and daylight (ideally also a mid-range Android) | Faces natural; nothing too dark, orange, pink or grey. Never approved on a MacBook screen |
 | 9.6 | Words and numbers | Read every name, price and number on screen | All correct |
+
+## 10. The edit-critic pass (after each review-copy render, V3 and V4)
+
+The checker sub-agent checks claims, consent and policy. The edit critic is a **second, separate** check of the cut itself, so Claude does not mark its own work. Method from the open-source video-use skill, in our words.
+
+1. **Who:** a sub-agent with fresh context, or, where sub-agents are not available, a separate review pass that starts by re-reading only the inputs below, not Claude's own reasoning about the cut.
+2. **Inputs** (`ffmpeg-cookbook.md` 5.10): the approved `edit-plan-V<n>.md` (breakdown, picks, joins), the render's own transcript, the edit list with gap grades, frames at every cut ±1.5 s and the first and last 2 s, the loudness numbers, the variety-audit sheets, and this file's lines for the round (V3 or V4).
+3. **What it returns:** a list of issues, ranked by how much each hurts the goal, each with a **timecode**, what is wrong, which plan line or QC line it breaks, and the suggested fix. It also asks of every stretch: does every second earn its place? Saved as `review/critic-v<nn>.md`.
+4. **Fix loop:** Claude fixes, re-renders and re-runs the critic **at most 3 times**. After the third pass, the remaining items go to the owner in plain words with timecodes, with the review copy; nothing is hidden.
+5. **Timeline strip** (`ffmpeg-cookbook.md` 5.10) only for an item the critic marks unclear; never for the whole video.
+6. The critic judges against the approved plan, not its own taste; a change of story is a note for the owner, not a fix.
 
 ## Sources
 1. FFmpeg filters documentation (ebur128, loudnorm, blackdetect, freezedetect, signalstats, silencedetect) — https://ffmpeg.org/ffmpeg-filters.html
