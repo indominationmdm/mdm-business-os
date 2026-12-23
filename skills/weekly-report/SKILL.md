@@ -1,23 +1,23 @@
 ---
 name: weekly-report
-description: The owner's weekly business report for MDM Business OS - every Monday (or on request) reads what the agents and modules logged in the Business HQ folder (leads and sales from the Sales and CRM agent, the goal tracker, Meta ads, Shikaar calls, Google Business Profile, Instagram, LinkedIn and YouTube calendars, design jobs, to-dos) and writes one page - the week in one line, the numbers against last week and the plan, what worked, what got stuck and why, and the 3 jobs for this week with who does each. Money figures stay in a PRIVATE file; a team copy without money on request. Never invents a number; missing data is named with who can give it. The first report of a month adds last month's totals against the target. Use whenever someone says "report banao", "weekly report", "is hafte ka report", "hafte ka hisaab", "business report", "pichhle hafte kya hua", "monthly report", or when the Coach offers the Monday report.
+description: The owner's weekly business report for MDM Business OS - every Monday (or on request) reads what the agents and modules logged in the Business HQ folder (leads and sales from the Sales and CRM agent, the goal tracker, Meta ads, Shikaar calls, Google Business Profile, Instagram, LinkedIn and YouTube calendars, design jobs, to-dos) and writes one page - the week in one line, the numbers against last week and the plan, what worked, what got stuck and why, and the 3 jobs for this week with who does each. Money figures stay in a PRIVATE file; a team copy without money on request. Never invents a number; missing data is named with who can give it. The first report of a month adds last month's totals against the target. Use whenever someone says "report banao", "weekly report", "is hafte ka report", "hafte ka hisaab", "business report", "pichhle hafte kya hua", "monthly report", or when the CEO offers the Monday report.
 ---
 
 # Weekly Report
 
-Plugin version 0.19.2 (2026-12-23).
+Plugin version 0.20.0 (2026-12-23).
 
 One page every week that tells the owner, in five minutes, how the business did and what to do next. It does not run any agent's work; it reads what they have written and joins it up. The owner is usually a busy, non-technical Indian business owner in Hemant Vyas's MDM.
 
 ## How to talk to the owner
 
-- The owner's language in chat; if unsure, simple Hinglish in Roman script. The report file is in English, with the summary in chat in the owner's language.
+- The owner's language in chat; if unsure, simple Hinglish in Roman script. First name with "ji", or "Dominator ji" if no name was given. Add a "Faisle" line (open rows in `00 Start Here/decisions.md`, count and the oldest) to the report. The report file is in English, with the summary in chat in the owner's language.
 - The chat summary is at most 10 lines: the week in one line, 3 numbers that matter most, the one problem, the 3 jobs.
 - At most 3 questions in one message. A table of missing numbers for the owner to fill counts as one question.
 
 ## Steps
 
-1. **Find the HQ** as the Coach does (`00 Start Here/index.md`). The week is Monday to Sunday; by default the week just ended. Say the dates.
+1. **Find the HQ** as the CEO does (`00 Start Here/index.md`). The week is Monday to Sunday; by default the week just ended. Say the dates.
 2. **Collect** (for a large HQ, hand this to the `hq-reader` sub-agent with this list). Read what exists, skip what does not, and never fill a gap with a guess:
 
 | Area | Source | What to take |
@@ -53,8 +53,8 @@ One page every week that tells the owner, in five minutes, how the business did 
 
 ## Every Monday, without being asked
 
-- **The Coach** offers it: when the owner opens the HQ on a Monday, or later in the week if last week has no report, the greeting includes "Pichhle hafte ka report banaun?".
-- **Automatic run**: check live whether the owner's Claude app offers scheduled tasks that run on this computer and can open this HQ folder. If it does, offer once to set "every Monday 9 AM: weekly report banao" for this folder, set only on the owner's yes, and write it in `00 Start Here/connections.md`. Cloud scheduled tasks cannot read a folder on this computer, so they are not used for the report. If no local scheduling is available, the Coach's Monday offer is the routine.
+- **The CEO** offers it: when the owner opens the HQ on a Monday, or later in the week if last week has no report, the greeting includes "Pichhle hafte ka report banaun?".
+- **Automatic run**: check live whether the owner's Claude app offers scheduled tasks that run on this computer and can open this HQ folder. If it does, offer once to set "every Monday 9 AM: weekly report banao" for this folder, set only on the owner's yes, and write it in `00 Start Here/connections.md`. Cloud scheduled tasks cannot read a folder on this computer, so they are not used for the report. If no local scheduling is available, the CEO's Monday offer is the routine.
 - **Email to self** (optional): with Gmail connected and the owner's yes, Claude makes a Gmail **draft** to the owner's own address with the chat summary (no money unless the owner asks). Claude never sends it.
 
 ## Rules
@@ -70,4 +70,4 @@ One page every week that tells the owner, in five minutes, how the business did 
 
 - 1.2 (2026-12-23): Google Ads spend and costs read from A19's `google-ads-numbers-PRIVATE.md`, since A19's `weekly/` files hold counts only.
 - 1.1 (2026-12-23): Google Ads (A19) and SEO and AEO (A20) rows; growth notes from `growth-log.md`.
-- 1.0 (2026-12-22): first version, at Hemant's request (scheduled reporting). Reads the agents' logs and the goal tracker into one page with the week in one line, numbers against last week and plan, causes by the funnel alarms, and 3 jobs; PRIVATE file with a team copy on request; Monday offer by the Coach, local scheduling only where the app offers it; Gmail draft to self on a yes.
+- 1.0 (2026-12-22): first version, at Hemant's request (scheduled reporting). Reads the agents' logs and the goal tracker into one page with the week in one line, numbers against last week and plan, causes by the funnel alarms, and 3 jobs; PRIVATE file with a team copy on request; Monday offer by the CEO, local scheduling only where the app offers it; Gmail draft to self on a yes.

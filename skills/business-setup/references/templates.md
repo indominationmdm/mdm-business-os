@@ -9,6 +9,10 @@ Create exactly this structure. Names must match for every business, because othe
     index.md
     ai-rules.md
     missing-info.md
+    team.md          (company chart; formats in the `ceo` skill's references/company.md)
+    decisions.md     ("Aapka Faisla", empty table)
+    handover.md      (handover notes, newest on top)
+    lessons.md       (repeated mistakes as rules, empty table)
   01 Business/
     business.md
     competitors.md
@@ -109,6 +113,8 @@ This folder is the single source of truth for <Business Name>. Owner: <owner's n
 Before any task, read `00 Start Here/index.md` and `00 Start Here/ai-rules.md`, then only the files the task needs.
 Talk to the owner in <their language>, simply, a few questions at a time.
 ```
+
+Below these lines add the "MDM Business OS" section exactly as the `ceo` skill's `references/hq-instructions.md` gives it; that file is the source for this section. Create `team.md`, `decisions.md`, `handover.md` and `lessons.md` in the formats of the `ceo` skill's `references/company.md`, with `Malik: Dominator ji` until the owner's name is known.
 
 ## 00 Start Here/index.md
 

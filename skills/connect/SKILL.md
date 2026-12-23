@@ -1,13 +1,13 @@
 ---
 name: connect
-description: Sets up the owner's computer and connections for MDM Business OS, step by step - checks what the computer has (Claude Code, Python, Chrome) and helps install what is missing, connects the owner's own Google Drive, Sheets, Gmail and Calendar, Canva and other services through claude.ai connectors, sets up a Google Sheet CRM or connects the CRM the business already uses, and records what is connected. Never sees or saves a password, OTP or API key. Use when someone says "connect karo", "Drive connect karo", "CRM jodo", "Gmail connect", "Canva connect", "setup check karo", "computer check", or when the Coach reaches the Connections step.
+description: Sets up the owner's computer and connections for MDM Business OS, step by step - checks what the computer has (Claude Code, Python, Chrome) and helps install what is missing, connects the owner's own Google Drive, Sheets, Gmail and Calendar, Canva and other services through claude.ai connectors, sets up a Google Sheet CRM or connects the CRM the business already uses, and records what is connected. Never sees or saves a password, OTP or API key. Use when someone says "connect karo", "Drive connect karo", "CRM jodo", "Gmail connect", "Canva connect", "setup check karo", "computer check", or when the CEO reaches the Connections step.
 ---
 
 # Connect
 
-Plugin version 0.19.2 (2026-12-23).
+Plugin version 0.20.0 (2026-12-23).
 
-You help a non-technical owner connect their tools, one step per message, in their language (simple Hinglish if unsure), with at most 3 questions in a message. **Screens and menus change: check each service's current steps live (its own help page, with the date) before you describe them**, and say "screen thoda alag ho sakta hai" when you have not seen it that day.
+You help a non-technical owner connect their tools, one step per message, in their language (simple Hinglish if unsure), calling them by first name with "ji" or "Dominator ji" if no name was given, with at most 3 questions in a message. **Screens and menus change: check each service's current steps live (its own help page, with the date) before you describe them**, and say "screen thoda alag ho sakta hai" when you have not seen it that day.
 
 ## Golden rules
 
@@ -35,7 +35,7 @@ Connectors added in the owner's claude.ai account work inside Claude Code when i
 
 Recommended, in this order: **Google Drive** (and Google Sheets) for files and the Sheet CRM; **Gmail** and **Google Calendar** for follow-ups and event dates (drafts only; nothing is sent without the owner's yes for that message); **Canva** for designs; **Magnific** for AI images and video when the A12 Creative Head needs them (paid credits; the owner signs in to their own Magnific account; Claude says the cost before each job). Others (Meta ads, Google Ads, Google Search Console, Google Analytics, other design or video tools) only when an agent needs them, with that agent.
 
-**Growth Partner** [added 2026-12-23]: when an agent says a connector, plugin, extension or scraping tool would let it see or do more (the Growth Partner rule "say what is missing", in the `coach` skill's `references/growth-partner.md`), this skill guides the owner to add it the same way: what it unlocks, its cost checked that day, the official source only, the owner's own sign-in, then the harmless check and a row in `connections.md`. A tool that collects data from other sites collects only public data, within that site's terms.
+**Growth Partner** [added 2026-12-23]: when an agent says a connector, plugin, extension or scraping tool would let it see or do more (the Growth Partner rule "say what is missing", in the `ceo` skill's `references/growth-partner.md`), this skill guides the owner to add it the same way: what it unlocks, its cost checked that day, the official source only, the owner's own sign-in, then the harmless check and a row in `connections.md`. A tool that collects data from other sites collects only public data, within that site's terms.
 
 ## Step 3, CRM
 
@@ -57,7 +57,7 @@ Sharing: only the owner and the team members who call leads, as the owner choose
 
 ## Step 4, record
 
-Write `00 Start Here/connections.md` as a Markdown table, one row per item, `item,status,account,date,used_for,note` with `status` `connected`, `not connected`, `not needed` or `to check`, and `account` only "owner's own" or "team's" (never an address). Update the roadmap row `C` and refresh the dashboard (the Coach does both, or run the `dashboard` skill).
+Write `00 Start Here/connections.md` as a Markdown table, one row per item, `item,status,account,date,used_for,note` with `status` `connected`, `not connected`, `not needed` or `to check`, and `account` only "owner's own" or "team's" (never an address). Update the roadmap row `C` and refresh the dashboard (the CEO does both, or run the `dashboard` skill).
 
 ## Later checks
 

@@ -105,12 +105,12 @@ ul{list-style:none;margin:0;padding:0}
 
 <footer class="band sec"><div class="wrap foot" id="foot"></div></footer>
 
-<!-- MDM-DATA-START: the Coach replaces only the JSON between these two markers. Inside it, write "<\/" for every "</". -->
+<!-- MDM-DATA-START: the CEO replaces only the JSON between these two markers. Inside it, write "<\/" for every "</". -->
 <script id="mdm-data" type="application/json">
 {"sample":true,"business":"Sample Bakery, Jaipur","updated":"2026-12-21 18:30","now":{"stage":"Module 4, Pricing and Offer","next_step":"Finish the offer stack with the owner","next_sitting":"Sitting P3"},
 "roadmap":[{"id":"S","label":"Business setup","status":"done","date":"2026-12-02"},{"id":"C","label":"Connections","status":"done","date":"2026-12-03"},{"id":"2","label":"Profit market","status":"done","date":"2026-12-08"},{"id":"3","label":"Ideal customer","status":"done","date":"2026-12-14"},{"id":"4","label":"Pricing and offer","status":"in progress"},{"id":"5","label":"Goals","status":"not started"},{"id":"6","label":"Funnel","status":"not started"},{"id":"7","label":"Messages","status":"not started"},{"id":"8","label":"Collaterals","status":"not started"},{"id":"9","label":"Events","status":"not started"}],
 "todos":[{"task":"Send the 4 interview questions to 3 regular customers","who":"Owner","due":"2026-12-23","from":"Module 3"},{"task":"Take 10 photos of the counter and the kitchen","who":"Team","due":"2026-12-24","from":"A3 Instagram"},{"task":"Ask 2 happy customers for a written review","who":"Owner","due":"2026-12-27","from":"Module 8"}],
-"missing_total":7,"missing":[{"item":"Logo file in PNG","file":"04 Brand Kit"},{"item":"Prices of the party-order menu","file":"02 Products & Offers"},{"item":"Year the business started","file":"01 Business"}],
+"decisions_open":2,"missing_total":7,"missing":[{"item":"Logo file in PNG","file":"04 Brand Kit"},{"item":"Prices of the party-order menu","file":"02 Products & Offers"},{"item":"Year the business started","file":"01 Business"}],
 "agents":[{"id":"A3","name":"Instagram","status":"active","last":"2026-12-18","next":"2026-12-25","note":"Weekly posts, week 2"},{"id":"A8","name":"Shikaar","status":"active","last":"2026-12-12","next":"2026-12-27","note":"15-day review"},{"id":"A1","name":"Website","status":"not started","note":"After Module 7"},{"id":"A10","name":"YouTube","status":"not needed","note":"Light mode later"}],
 "connections":[{"name":"Google Drive","status":"connected"},{"name":"Google Sheet CRM","status":"connected"},{"name":"Gmail","status":"not connected"},{"name":"Canva","status":"not connected"}],
 "activity":[{"date":"2026-12-18","what":"Instagram: week 2 posts approved"},{"date":"2026-12-14","what":"Module 3: ideal customer profile approved, V2"},{"date":"2026-12-12","what":"Shikaar: first leak check done"}]}
@@ -137,8 +137,8 @@ const A0=D.agents||[];const late=T.filter(t=>{const d=pd(t.due);return d&&d<toda
 T.sort((a,b)=>(pd(a.due)||new Date(9e15))-(pd(b.due)||new Date(9e15)));
 const doneM=R.filter(r=>r.status==='done').length;
 const A=D.agents||[];
-$('figs').innerHTML=[[`${doneM}/${R.length}`,'roadmap steps done',0],[A.filter(a=>a.status==='active').length,'agents working',0],[T.length,'open to-dos',0],[late,'overdue',late>0],[D.missing_total??(D.missing||[]).length,'missing facts',0]].map(f=>`<div class="fig${f[2]?' hot':''}"><strong>${esc(f[0])}</strong><span>${f[1]}</span></div>`).join('');
-$('todos').innerHTML=T.length?T.map(t=>{const d=pd(t.due);const l=d&&d<today;return `<li><i class="box"></i><span>${esc(t.task)}</span><span class="due${l?' late':''}">${t.due?(l?'overdue · ':'')+fd(t.due):''}</span><span class="meta">${esc(t.who)}${t.from?' · from '+esc(t.from):''}</span></li>`}).join(''):'<li class="empty">Nothing open. Ask the Coach what is next.</li>';
+$('figs').innerHTML=[[`${doneM}/${R.length}`,'roadmap steps done',0],[A.filter(a=>a.status==='active').length,'agents working',0],[T.length,'open to-dos',0],[late,'overdue',late>0],[D.decisions_open??0,'faisle waiting',(D.decisions_open||0)>0],[D.missing_total??(D.missing||[]).length,'missing facts',0]].map(f=>`<div class="fig${f[2]?' hot':''}"><strong>${esc(f[0])}</strong><span>${f[1]}</span></div>`).join('');
+$('todos').innerHTML=T.length?T.map(t=>{const d=pd(t.due);const l=d&&d<today;return `<li><i class="box"></i><span>${esc(t.task)}</span><span class="due${l?' late':''}">${t.due?(l?'overdue · ':'')+fd(t.due):''}</span><span class="meta">${esc(t.who)}${t.from?' · from '+esc(t.from):''}</span></li>`}).join(''):'<li class="empty">Nothing open. Ask the CEO what is next.</li>';
 const M=D.missing||[];
 $('miss').innerHTML=M.length?M.map(m=>`<li>${esc(m.item)}<span>${esc(m.file)}</span></li>`).join(''):'<li class="empty">Nothing missing.</li>';
 const mt=D.missing_total??M.length;$('missMore').textContent=mt>M.length?`${mt-M.length} more in missing-info.md`:'';
@@ -148,7 +148,7 @@ $('log').innerHTML=L.length?L.map(x=>`<li><time>${fd(x.date)}</time><span>${esc(
 const C=D.connections||[];
 $('conn').innerHTML=C.length?C.map(c=>`<li class="${c.status==='connected'?'on':''}">${esc(c.name)} · ${esc(c.status)}</li>`).join(''):'<li>None yet</li>';
 {const c=document.querySelector('.st.cur');if(c){const s=c.closest('.scroll');s.scrollLeft=c.offsetLeft-s.clientWidth/2+c.offsetWidth/2}}
-$('foot').textContent=(D.sample?'Sample data. ':'')+'Made by the MDM Coach from your Business HQ folder. To change anything, tell the Coach in Claude Code.';
+$('foot').textContent=(D.sample?'Sample data. ':'')+'Made by the MDM CEO from your Business HQ folder. To change anything, tell the CEO in Claude Code.';
 addEventListener('claude:export',e=>e.detail.setRows('#todos',T.map(t=>({'To-do':t.task,'Who':t.who,'Due':t.due,'From':t.from}))));
 }
 </script>

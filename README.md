@@ -4,11 +4,11 @@ A Claude Code plugin by IN DOMINATION / Vyas Business Consulting for participant
 
 It turns Claude Code (inside VS Code) into a business team that works on the owner's own **Business HQ** folder on their computer:
 
-- **Coach** (main agent): knows where the business is on the MDM roadmap, keeps the to-do list, says what to do today, and runs the right skill.
+- **One company**: the owner is the Malik (called by first name, or "Dominator ji"). The **CEO** (main agent, formerly the Coach) knows where the business is on the MDM roadmap, keeps the to-do list, gives the daily briefing, keeps an "Aapka Faisla" list of decisions waiting for the owner, and sends each job to one of five **Department Heads**: Strategy, Marketing & Content, Ads & Growth, Sales & Revenue, Operations. Each Head runs its own module skills and agents in the right order; helper sub-agents do the background work. A short handover note after every sitting lets the next chat start where the last one stopped, without re-reading old work.
 - **MDM module skills**: Business Setup, Profit Market Discovery, Ideal Customer Profiling, Pricing and Offer, Goal Setting, Marketing Funnel Architect (SERVE and Shikaar), Marketing Messages, Marketing Collaterals, One-to-Many Selling.
 - **Channel agents**: Website, Meta Ads, Instagram, Offer and Pricing, Events, LinkedIn, 100 Crore Sales Pitch, Shikaar, Market and ICP, YouTube, Google Business Profile (GMB), a Creative Head for all design work, Sales & CRM (every lead answered fast and followed up, in your own Google Sheet CRM), and WhatsApp (Business app or API through Interakt or another provider: verification, templates, lead filter, webinar reminders), and Tech Setup (domain, Hostinger hosting or VPS, business email, DNS and SSL, all in your own name), and Payments & D2C (Razorpay payment pages, invoices, confirmations, Shopify store, shipping and COD), and Posting (one weekly list of approved posts; after your yes, Claude schedules them in Meta Business Suite, LinkedIn and Google Business Profile), and Ad Creative (image ads, carousels and video ad scripts built from your customer's real world and emotions, judged blind before any money is spent), and Google Ads (Search, Performance Max and local ads, keywords, conversion tracking and the weekly review), and SEO and AEO (ranking on Google, and being named when people ask ChatGPT, Gemini or Google's AI answers), and Video Editing (your raw footage turned into a finished Reel, Short, YouTube video, founder story or business story: the edit planned with you first, then cut, cleaned, coloured and captioned on your own computer).
 - **Growth Partner**: every module and agent works toward your end goal, writes down a shared understanding of each job before starting, checks what changed online (platform updates, new tools, new Claude features) before advising, builds small tools (calculators, trackers, pages) when they help, and tells you which connector or tool would let it do more.
-- **Specialist sub-agents** working in the background: researcher, checker, designer, analyst, HQ reader.
+- **Specialist sub-agents** working in the background: researcher, checker, designer, analyst, ad judge and HQ reader, each on the right-sized model (the HQ reader on the fast, low-cost one) to save tokens.
 - **Connect**: a step-by-step wizard for the computer check, Google Drive, Sheets, Gmail, Calendar, Canva and a Google Sheet CRM (or the CRM the business already uses).
 - **Weekly report**: every Monday, one page on how the week went (leads, sales, ads, calls, posts, reviews) against last week and your plan, with the 3 jobs for this week. Money figures stay in a PRIVATE file.
 - **Dashboard**: the roadmap, to-dos, missing information, agents and connections on one page: a private Claude artifact link that updates after every sitting, plus a local copy in the HQ folder.
@@ -26,7 +26,7 @@ In the Claude Code chat, run these two lines one by one:
 /plugin install mdm-business-os@in-domination
 ```
 
-Then restart VS Code, open your Business HQ folder (or any folder, for a new business), and type **shuru karo**. When the HQ is set up, the Coach keeps a short `CLAUDE.md` file in it, so the Coach greets you each time you open that folder.
+Then restart VS Code, open your Business HQ folder (or any folder, for a new business), and type **shuru karo**. When the HQ is set up, the CEO keeps a short `CLAUDE.md` file in it, so the CEO greets you each time you open that folder.
 
 Updates: in `/plugin`, open Marketplaces, choose `in-domination` and turn on auto-update. Or run `/plugin marketplace update in-domination` when the team announces a new version.
 
@@ -40,8 +40,8 @@ If you installed the MDM skills earlier from zip files, ask Claude to move the o
 
 ## What this plugin runs, sends and fetches
 
-- **No hooks, no scripts, no MCP server, no API keys.** The plugin is skills (instructions for Claude), five sub-agents and reference files.
-- **Files in your HQ folder**: Claude reads and writes Markdown, CSV and HTML files in your own Business HQ folder on your computer, including a short `CLAUDE.md` that brings the Coach in when the folder is opened.
+- **No hooks, no scripts, no MCP server, no API keys.** The plugin is skills (instructions for Claude), six sub-agents and reference files.
+- **Files in your HQ folder**: Claude reads and writes Markdown, CSV and HTML files in your own Business HQ folder on your computer, including a short `CLAUDE.md` that brings the CEO in when the folder is opened.
 - **Calculations**: Claude works numbers with its own tools (for example a short calculation it writes and runs on your computer, or a spreadsheet formula) and shows the working. Nothing is sent anywhere for this.
 - **Google Chrome in headless mode** (optional, local) to check page layouts and save PDFs or images of files the skills create.
 - **Web search and web pages**: Claude's own web search and fetch tools, used to research your business, competitors and current platform rules. Only public information is searched; your private files are never sent to search.
