@@ -11,7 +11,7 @@ Read at S1, and whenever the sheet needs a change. The sheet is the owner's, in 
 | A | `lead_id` | Made by a formula (section 3): `L-0001`, `L-0002` … The only way a lead is named outside the CRM |
 | B | `date` | Date of the enquiry |
 | C | `time` | Time of the enquiry (helps measure the 5-minute reply) |
-| D | `source` | From the `Sources` list only (Meta form, WhatsApp, call, website, Instagram, GMB, walk-in, IndiaMART, JustDial, event, referral, other) |
+| D | `source` | From the `Sources` list only (Meta form, Google Ads, WhatsApp, call, website, Instagram, GMB, walk-in, IndiaMART, JustDial, event, referral, other). `Google Ads` covers Google lead forms, calls and WhatsApp chats from Google ads (the pre-filled WhatsApp text carries the tag A19 sets, for example "(G)") |
 | E | `name` | |
 | F | `company` | B2B only; blank for consumers |
 | G | `phone` | Indian numbers as 10 digits (Claude drops +91, spaces and a leading 0 at import); other countries with their country code, no + |
@@ -98,6 +98,7 @@ The rule: **reply fast at the source; record in one place the same day.** Speed 
 |---|---|---|
 | Website and QR on print | The thank-you page or auto-reply says when they will hear back | A Google Form (name, phone, city, need, a one-line notice of why the data is collected, a consent tick for offers, unticked). The owner builds it in Google Forms and links it to the CRM file (Responses, Link to Sheets). At D, Claude copies new responses into `Leads` with the owner's yes |
 | Meta lead forms | Lead notifications in the Meta Business Suite app on the replier's phone, or A14's ad-lead flow | A daily download from Meta's leads centre, or a connector tool the owner chooses (named with its monthly cost). The downloaded file stays in Downloads, never in the HQ folder; after the import the owner deletes it |
+| Google Ads lead forms (A19) | Google's Sheets or CRM integration, set by the owner before launch, with a test lead. Google sends no alert by default, so the replier gets the integration's or CRM app's alert where it offers one (check live), or checks the sheet through the day | The integration writes new leads with source `Google Ads`; a downloaded lead file is handled as for Meta |
 | WhatsApp | The business's WhatsApp number (A14) | The person replying adds the row (20 seconds) or tells Claude at D |
 | Calls and walk-ins | The person who takes it | Added the same day, or told to Claude |
 | Instagram DMs, GMB chat, LinkedIn | As WhatsApp | Added the same day |

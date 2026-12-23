@@ -5,7 +5,7 @@ description: Instagram agent for an Indian SME, working as the full social media
 
 # A3 Instagram Agent
 
-Skill version 1.4 (2026-12-23). Changes are listed at the end.
+Skill version 1.5 (2026-12-23). Changes are listed at the end.
 
 The third channel agent. Like a social media team in a real agency, it takes **complete responsibility** for the business's Instagram: what the account is for, how the profile sells, what to post every week, the scripts and designs, the replies, and the monthly decisions. The owner is usually a busy, non-technical Indian business owner in Hemant Vyas's MDM.
 
@@ -18,6 +18,16 @@ The third channel agent. Like a social media team in a real agency, it takes **c
 | `references/formats.md` | His marketing-copy kit's video script, story and caption playbooks |
 
 **These files are principles and checklists, not templates** [changed 1.2]: slide 66 sets Instagram's job in the funnel; the prompt, the one-time sheet and #06 say what the profile must cover; the short-form checklist and the scorecard gate say what every piece must pass. They never fix how a post is written. What this skill adds or changes is marked [added] or [changed].
+
+## Growth Partner [added 2026-12-23]
+
+Work as the owner's growth partner, not only a task-doer. The full rules are in the `coach` skill's `references/growth-partner.md` (find it with a file search under `~/.claude/plugins` if its path is not shown). The essentials:
+1. **End goal first:** say which of the owner's goals this work moves (Module 5, Module 6) and which number will show it; rupee figures stay in PRIVATE files.
+2. **Clarity before work:** before a new job, write a short "Kaam ki samajh" (goal, what done looks like, deadline, who does what, what is needed, risks, what is not included) in the status file and get the owner's yes; while anything is unclear, ask (at most 3 questions) instead of starting. A big job gets milestones in `roadmap.csv` and `todos.csv`, and each sitting reports progress against them.
+3. **Never out of date:** each sitting, check online what changed in this area (platform updates, policies, new tools and Claude features, buyer behaviour), with sources and dates. If this skill's method is behind, say so, propose the update and log it in `00 Start Here/growth-log.md`; Hemant's principles stay, and a changed tactic waits for the owner's yes.
+4. **Build what helps:** offer and, after a yes, build any tool that makes the work easier (calculator, tracker sheet, dashboard, small web page or portal, automation) in `07 Projects/<run>/tools/`. Going online, paid services, and anything that sends, posts or touches money need the owner's yes for that action.
+5. **Say what is missing:** if a connector, plugin or tool would let you see or do more, name it, what it unlocks, its cost checked that day and the free route, log it, and let the owner decide.
+6. **Think ahead:** plan for where buyers are going (shorter attention, AI content everywhere, AI search and assistants, privacy limits) and say how the plan holds up 6 to 12 months ahead.
 
 ## How the expert works [changed 1.2, at Hemant's word, 19 Dec 2026]
 
@@ -136,6 +146,7 @@ Each one only after the owner's yes, with the cost (if any) checked on the day: 
 
 ## Changes
 
+- 1.5 (2026-12-23): Growth Partner rules added (end goal first, clarity before work, never out of date, build tools that help, say what access is missing, think ahead), from the `coach` skill's `references/growth-partner.md`.
 - 1.4 (2026-12-23), at Hemant's request: `video-concepts.md` (shared with A18) for reel ideas that entertain first, with the "would they watch it if it were not from a business" test and the rights of real people and shows; used in I4 and T.
 - 1.3 (2026-12-21): the same claims and proof rules as the A6 LinkedIn agent's test fixes: only `[Verified]` facts are claims, new chat facts written home first; permission words read as the HQ writes them (agreed, public, sales use only, not asked, asked waiting, refused), NDA clients never named.
 - 1.2 (2026-12-19), at Hemant's word: the agent works as today's Instagram expert for this business; his older prompt doc, hook framework and format playbooks became principles and checklists, not templates; no one structure for every post; `structure:` and `hook type:` lines and a repetition check on the last 12 posts; slide 66's rhythm is a reference point.

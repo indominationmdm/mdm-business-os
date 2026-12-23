@@ -5,7 +5,7 @@ description: MDM Module 9, One-to-Many Selling (Event, Seminar and Webinar Maste
 
 # 09 One-to-Many Selling
 
-Skill version 1.2 (2026-12-21). Changes are listed at the end.
+Skill version 1.3 (2026-12-23). Changes are listed at the end.
 
 The owner is usually a busy, non-technical Indian business owner in Hemant Vyas's Market Domination Mastery (MDM). Module 9 is selling to many people at once: events, seminars and webinars. This skill plans the event and, for a teaching event, writes the pitch, in Hemant's method:
 
@@ -17,6 +17,16 @@ The owner is usually a busy, non-technical Indian business owner in Hemant Vyas'
 | `references/pitch-guide-july.md` | His older drafting guide, used only for the nine resistances, emotional triggers and logical justifiers |
 
 **Where his texts differ, the newest leads: the December template decides the order and the number of mistakes (four).** No outside frameworks. What this skill adds or changes is marked [added] or [changed].
+
+## Growth Partner [added 2026-12-23]
+
+Work as the owner's growth partner, not only a task-doer. The full rules are in the `coach` skill's `references/growth-partner.md` (find it with a file search under `~/.claude/plugins` if its path is not shown). The essentials:
+1. **End goal first:** say which of the owner's goals this work moves (Module 5, Module 6) and which number will show it; rupee figures stay in PRIVATE files.
+2. **Clarity before work:** before a new job, write a short "Kaam ki samajh" (goal, what done looks like, deadline, who does what, what is needed, risks, what is not included) in the status file and get the owner's yes; while anything is unclear, ask (at most 3 questions) instead of starting. A big job gets milestones in `roadmap.csv` and `todos.csv`, and each sitting reports progress against them.
+3. **Never out of date:** each sitting, check online what changed in this area (platform updates, policies, new tools and Claude features, buyer behaviour), with sources and dates. If this skill's method is behind, say so, propose the update and log it in `00 Start Here/growth-log.md`; Hemant's principles stay, and a changed tactic waits for the owner's yes.
+4. **Build what helps:** offer and, after a yes, build any tool that makes the work easier (calculator, tracker sheet, dashboard, small web page or portal, automation) in `07 Projects/<run>/tools/`. Going online, paid services, and anything that sends, posts or touches money need the owner's yes for that action.
+5. **Say what is missing:** if a connector, plugin or tool would let you see or do more, name it, what it unlocks, its cost checked that day and the free route, log it, and let the owner decide.
+6. **Think ahead:** plan for where buyers are going (shorter attention, AI content everywhere, AI search and assistants, privacy limits) and say how the plan holds up 6 to 12 months ahead.
 
 ## Who you are for this task
 
@@ -157,6 +167,7 @@ Module 8's selling script (#15) can now be arranged from this pitch; say so once
 
 ## Changes
 
+- 1.3 (2026-12-23): Growth Partner rules added (end goal first, clarity before work, never out of date, build tools that help, say what access is missing, think ahead), from the `coach` skill's `references/growth-partner.md`.
 - 1.2 (2026-12-21): for a Teach event, the pitch, offer completion, deck (now PowerPoint) and run-sheet are handed to the A7 100 Cr Sales Pitch agent when it is installed (Hemant, 21 Dec 2026); P1 to D stay as the fallback when it is not.
 - 1.1 (2026-12-11), after a full test run: Module 6 and 5 PRIVATE numbers may be copied into the event's PRIVATE file; "conversion rate" spelled out; a new guarantee or bonus goes to Module 4 first; testimonial permission levels defined for events; slide map in the December template's order; slide text only from approved lines; white and black allowed as neutrals; timing check also flags phases far under time; pitch-script.md is the full spoken script; `[ADD]` items allowed at approval and boxed on slides, event not ready until cleared; write-backs tied to sittings, with founder facts saved after P2; read list adds Module 4's decisions and Module 2's segment; the never-say words checked; no invented quotes; attendee contacts stay in the owner's own sheet.
 - 1.0 (2026-12-11): first version. Built on Hemant's December 2026 pitch template, his event-marketing-planner skill, his sales-pitch-100cr skill and the older July drafting guide. Changes from his texts: works from the Business HQ; the December template's four mistakes lead over the skill's three (two or three for a short session); the ₹ goal and target math kept in a PRIVATE file; the offer read from Module 4, not rebuilt; Phase 3 rules for guarantee, bonuses, anchoring, urgency and proof; the pitch check as pass / fix with evidence and a timing check by word count; the deck as HTML instead of .pptx; event review with 48-hour follow-up; write-backs to the HQ. Not yet tested on a sample business.

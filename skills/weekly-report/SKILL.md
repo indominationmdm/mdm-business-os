@@ -5,7 +5,7 @@ description: The owner's weekly business report for MDM Business OS - every Mond
 
 # Weekly Report
 
-Plugin version 0.16.0 (2026-12-23).
+Plugin version 0.17.0 (2026-12-23).
 
 One page every week that tells the owner, in five minutes, how the business did and what to do next. It does not run any agent's work; it reads what they have written and joins it up. The owner is usually a busy, non-technical Indian business owner in Hemant Vyas's MDM.
 
@@ -31,6 +31,8 @@ One page every week that tells the owner, in five minutes, how the business did 
 | Instagram, LinkedIn, YouTube | each agent's `content-calendar.csv` | Planned this week vs published; the monthly insights only in a month's first report |
 | WhatsApp | A14 `monthly-log.csv` (a month's first report), broadcasts sent from `broadcast-plan.csv` | Quality, opt-outs, broadcasts |
 | Payments | A16 `monthly-log.csv` (a month's first report); this week's payments from the Razorpay dashboard export or the owner | Payments, refunds, failed payments; money in the PRIVATE file |
+| Google Ads | A19 `weekly/` newest file and `ads-log.csv` (counts and changes); spend and cost per conversion from A19's `google-ads-numbers-PRIVATE.md` (this report is PRIVATE, so it may hold them); the owner's Google Ads export if shared | Spend, clicks, conversions, cost per conversion, what changed |
+| SEO and AEO | A20 `monthly/` newest file (a month's first report) | Search Console clicks and impressions, pages that moved, the AI-answers check |
 | Design | A12 `jobs-log.csv` | Delivered, waiting for approval, waiting for the owner |
 | Events | A5 `event-status.md`, `all-events.md` | Next event, registrations if logged |
 | To-dos | `00 Start Here/todos.csv`, `roadmap.csv` | Done this week, overdue, the roadmap step in progress |
@@ -43,6 +45,7 @@ One page every week that tells the owner, in five minutes, how the business did 
    - **What worked** (at most 3) and **what got stuck** (at most 3), each with the cause from the logs, not a guess. The rule for the cause: the step with the biggest drop (Hemant's funnel alarms: enquiries fine but visits low = reply speed; visits fine but orders low = price clarity or proof).
    - **This week's 3 jobs**: each with who does it (owner, team role, or an agent with its phrase, for example "sales review karo"), and a date.
    - **Not logged**: what was missing and who logs it.
+   - **Growth notes** [added 2026-12-23]: at most 3 open `proposed` rows from `00 Start Here/growth-log.md` (a platform update, a new tool, access worth adding), each with one line on what it would change toward the goal.
 6. **Month's first report**: add "Last month" with totals against the Module 5 target and the agents' monthly reviews in one line each.
 7. **Chat summary** (step "How to talk"), then ask: "Yeh 3 kaam to-do mein daal doon?" On a yes, add them to `todos.csv` (no names, no money).
 8. **Team copy** only when the owner asks: `<YYYY>-W<ww>-team.md` with the same page minus every money figure, margin and target.
@@ -65,4 +68,6 @@ One page every week that tells the owner, in five minutes, how the business did 
 
 ## Changes
 
+- 1.2 (2026-12-23): Google Ads spend and costs read from A19's `google-ads-numbers-PRIVATE.md`, since A19's `weekly/` files hold counts only.
+- 1.1 (2026-12-23): Google Ads (A19) and SEO and AEO (A20) rows; growth notes from `growth-log.md`.
 - 1.0 (2026-12-22): first version, at Hemant's request (scheduled reporting). Reads the agents' logs and the goal tracker into one page with the week in one line, numbers against last week and plan, causes by the funnel alarms, and 3 jobs; PRIVATE file with a team copy on request; Monday offer by the Coach, local scheduling only where the app offers it; Gmail draft to self on a yes.

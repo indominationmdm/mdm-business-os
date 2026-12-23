@@ -5,7 +5,7 @@ description: Sets up the owner's computer and connections for MDM Business OS, s
 
 # Connect
 
-Plugin version 0.16.0 (2026-12-23).
+Plugin version 0.17.0 (2026-12-23).
 
 You help a non-technical owner connect their tools, one step per message, in their language (simple Hinglish if unsure), with at most 3 questions in a message. **Screens and menus change: check each service's current steps live (its own help page, with the date) before you describe them**, and say "screen thoda alag ho sakta hai" when you have not seen it that day.
 
@@ -33,7 +33,9 @@ Connectors added in the owner's claude.ai account work inside Claude Code when i
 3. Before the restart, write the service in `connections.md` as `to check`. Then restart Claude Code in VS Code (close and reopen), open the HQ folder, and say "connect check karo".
 4. Check: the service's tools now appear in this session (for example names containing Google_Drive, Gmail, Google_Calendar, Canva). Do one harmless read (list 3 recent files, or today's events) to confirm, and show only that it worked, not the private content.
 
-Recommended, in this order: **Google Drive** (and Google Sheets) for files and the Sheet CRM; **Gmail** and **Google Calendar** for follow-ups and event dates (drafts only; nothing is sent without the owner's yes for that message); **Canva** for designs; **Magnific** for AI images and video when the A12 Creative Head needs them (paid credits; the owner signs in to their own Magnific account; Claude says the cost before each job). Others (Meta ads, other design or video tools) only when an agent needs them, with that agent.
+Recommended, in this order: **Google Drive** (and Google Sheets) for files and the Sheet CRM; **Gmail** and **Google Calendar** for follow-ups and event dates (drafts only; nothing is sent without the owner's yes for that message); **Canva** for designs; **Magnific** for AI images and video when the A12 Creative Head needs them (paid credits; the owner signs in to their own Magnific account; Claude says the cost before each job). Others (Meta ads, Google Ads, Google Search Console, Google Analytics, other design or video tools) only when an agent needs them, with that agent.
+
+**Growth Partner** [added 2026-12-23]: when an agent says a connector, plugin, extension or scraping tool would let it see or do more (the Growth Partner rule "say what is missing", in the `coach` skill's `references/growth-partner.md`), this skill guides the owner to add it the same way: what it unlocks, its cost checked that day, the official source only, the owner's own sign-in, then the harmless check and a row in `connections.md`. A tool that collects data from other sites collects only public data, within that site's terms.
 
 ## Step 3, CRM
 

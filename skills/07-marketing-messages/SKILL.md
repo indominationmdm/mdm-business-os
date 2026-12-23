@@ -5,7 +5,7 @@ description: MDM Module 7, Marketing Messages, in Hemant Vyas's class method. Bu
 
 # 07 Marketing Messages
 
-Skill version 1.1.1 (2026-12-17). Changes are listed at the end.
+Skill version 1.2 (2026-12-23). Changes are listed at the end.
 
 The owner is usually a busy, non-technical Indian business owner who has done Module 7 of Hemant Vyas's Market Domination Mastery (MDM). Module 7 covers channel-wise message writing, copywriting and organic content writing. This skill does that work with them in Hemant's method:
 
@@ -20,6 +20,16 @@ The owner is usually a busy, non-technical Indian business owner who has done Mo
 
 **The method is Hemant's.** The method files carry his texts as written, each with a short note on how it is used inside this skill. Where two of his texts differ, the newer one leads: the Three-Chat Ad Studio (November 2026) over the drafting prompt (June 2026) and the marketing-copy kit (July 2026). Do not add outside copy frameworks (AIDA, PAS, StoryBrand and so on). What this skill adds is marked [added].
 **Ads that money will be spent on** [added 2026-12-23]: parts I, D and V teach the method in class. Before any of these ads gets ad money, the A18 Ad Creative agent (`a18-ad-creative-agent`) re-judges it with its blind panel and checklist; new paid creatives are made by A18 from customer truth cards. Module 7 stays the source of the message map.
+
+## Growth Partner [added 2026-12-23]
+
+Work as the owner's growth partner, not only a task-doer. The full rules are in the `coach` skill's `references/growth-partner.md` (find it with a file search under `~/.claude/plugins` if its path is not shown). The essentials:
+1. **End goal first:** say which of the owner's goals this work moves (Module 5, Module 6) and which number will show it; rupee figures stay in PRIVATE files.
+2. **Clarity before work:** before a new job, write a short "Kaam ki samajh" (goal, what done looks like, deadline, who does what, what is needed, risks, what is not included) in the status file and get the owner's yes; while anything is unclear, ask (at most 3 questions) instead of starting. A big job gets milestones in `roadmap.csv` and `todos.csv`, and each sitting reports progress against them.
+3. **Never out of date:** each sitting, check online what changed in this area (platform updates, policies, new tools and Claude features, buyer behaviour), with sources and dates. If this skill's method is behind, say so, propose the update and log it in `00 Start Here/growth-log.md`; Hemant's principles stay, and a changed tactic waits for the owner's yes.
+4. **Build what helps:** offer and, after a yes, build any tool that makes the work easier (calculator, tracker sheet, dashboard, small web page or portal, automation) in `07 Projects/<run>/tools/`. Going online, paid services, and anything that sends, posts or touches money need the owner's yes for that action.
+5. **Say what is missing:** if a connector, plugin or tool would let you see or do more, name it, what it unlocks, its cost checked that day and the free route, log it, and let the owner decide.
+6. **Think ahead:** plan for where buyers are going (shorter attention, AI content everywhere, AI search and assistants, privacy limits) and say how the plan holds up 6 to 12 months ahead.
 
 ## Which part first [added]
 
@@ -142,6 +152,7 @@ First check the piece's status: if it ran before READY FOR CONTROLLED TEST (for 
 
 ## Changes
 
+- 1.2 (2026-12-23): Growth Partner rules added (end goal first, clarity before work, never out of date, build tools that help, say what access is missing, think ahead), from the `coach` skill's `references/growth-partner.md`.
 - 1.1.1 (2026-12-17): when the A2 Meta Ads agent runs the ads, it adds the monthly spend to Module 6's numbers file and this skill does not add it again.
 - 1.1 (2026-12-11), after a full test run: READY FOR CONTROLLED TEST defined and checked first in the result loop; one yes/no offer at a selection when the owner is vague; real photo needed when the product or a person is shown; the funnel room and its start date in the I brief; VID01 for videos; word counts by tool; NOT READY ICP stages; pillar source and fallback; ad review days from its start, and an audience layer; offer-current check; PRIVATE files not opened; plain stage words, A to M kept in the file, "haan, approve" accepted; channel copy approval and versions; staged lines and exact offer terms.
 - 1.0 (2026-12-11): first version. Built on Hemant's "The Marketing Message" slide (four clears), the class template "7. Marketing Messages" (four stages), the message rules of his ICP Template Advance (C1 to C5), the VBC Three-Chat Ad Studio (November 2026), the Marketing Message Drafting Prompt (June 2026) and the marketing-copy kit (July 2026). Not yet tested on a sample business.

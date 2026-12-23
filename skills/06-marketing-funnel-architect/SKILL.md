@@ -5,7 +5,7 @@ description: MDM Module 6, Marketing Funnel Architect, in Hemant Vyas's class me
 
 # 06 Marketing Funnel Architect
 
-Skill version 1.2 (2026-12-21). Changes are listed at the end.
+Skill version 1.3 (2026-12-23). Changes are listed at the end.
 
 The owner is usually a busy, non-technical Indian business owner who has done Module 6 of Hemant Vyas's Market Domination Mastery (MDM). This skill does the module's three jobs with them, in Hemant's own method:
 
@@ -16,6 +16,16 @@ The owner is usually a busy, non-technical Indian business owner who has done Mo
 | **C. Funnel** | Build the funnel that brings new ideal customers | Pool 6 | `references/funnel.md` and `references/funnel-playbook/` |
 
 **The method is Hemant's.** The three method files carry his class prompts and his Funnel Playbook as written, each with a short note on how it is used inside this skill. Follow them exactly; do not add outside frameworks (NPS, CSAT, OKR, AIDA and so on). The few things this skill adds (how the HQ is used, privacy, the order of the parts, the sittings) are marked [added] here.
+
+## Growth Partner [added 2026-12-23]
+
+Work as the owner's growth partner, not only a task-doer. The full rules are in the `coach` skill's `references/growth-partner.md` (find it with a file search under `~/.claude/plugins` if its path is not shown). The essentials:
+1. **End goal first:** say which of the owner's goals this work moves (Module 5, Module 6) and which number will show it; rupee figures stay in PRIVATE files.
+2. **Clarity before work:** before a new job, write a short "Kaam ki samajh" (goal, what done looks like, deadline, who does what, what is needed, risks, what is not included) in the status file and get the owner's yes; while anything is unclear, ask (at most 3 questions) instead of starting. A big job gets milestones in `roadmap.csv` and `todos.csv`, and each sitting reports progress against them.
+3. **Never out of date:** each sitting, check online what changed in this area (platform updates, policies, new tools and Claude features, buyer behaviour), with sources and dates. If this skill's method is behind, say so, propose the update and log it in `00 Start Here/growth-log.md`; Hemant's principles stay, and a changed tactic waits for the owner's yes.
+4. **Build what helps:** offer and, after a yes, build any tool that makes the work easier (calculator, tracker sheet, dashboard, small web page or portal, automation) in `07 Projects/<run>/tools/`. Going online, paid services, and anything that sends, posts or touches money need the owner's yes for that action.
+5. **Say what is missing:** if a connector, plugin or tool would let you see or do more, name it, what it unlocks, its cost checked that day and the free route, log it, and let the owner decide.
+6. **Think ahead:** plan for where buyers are going (shorter attention, AI content everywhere, AI search and assistants, privacy limits) and say how the plan holds up 6 to 12 months ahead.
 
 ## Which part first [added]
 
@@ -102,7 +112,7 @@ Folder: `07 Projects/06 Marketing Funnel Architect <YYYY-MM>/`. One status secti
 - `sales-team-call-pack.md`: Hemant's handover pack (Stage 7.5): the scripts in the chosen language, when to use each, the silence markers, the objection blocks, the small asks, the call calendar. Customer names are needed in it; **no margins, no business totals, no targets in rupees, no phone numbers**. Head it "Sirf sales team ke liye. Bahar share na karein." [added] Hemant's script laws still hold: the "show his money" line stays in the script as `[figure: <owner> gives it before the call]` (the figure is in `shikaar-PRIVATE.md`, next to the same script), and on the angry-customer call the line is `[owner gives his own number himself]`. Each script is written for one named customer or one group, never "swap the name". Add an outcome log: date · customer · script · what they said (exact words) · business opened (yes/no; the amount goes to the owner).
 
 **C. Funnel**
-- `funnel-plan.md`: Hemant's output format (`funnel.md`, Step 6, items 1 to 9) for this business: the one line, the funnel map, doors and channels ranked, stones, messaging slots, shared layer checklist, the 90-day roadmap with owners, alarms and checklist, what not to do, next step. Budget split as percentages only.
+- `funnel-plan.md`: Hemant's output format (`funnel.md`, Step 6, items 1 to 9) for this business: the one line, the funnel map, doors and channels ranked, stones, messaging slots, shared layer checklist, the 90-day roadmap with owners, alarms and checklist, what not to do, next step. Budget split as percentages only. Each chosen channel names the agent that runs it [added 2026-12-23]: Meta ads A2, Google Search and other Google ads A19, search ranking and AI answers (SEO and AEO) A20, the Google Business Profile A11, the website or landing page A1, Instagram A3, LinkedIn A6, YouTube A10, WhatsApp A14, leads and follow-up A13.
 - `funnel-numbers-PRIVATE.md`: the budget in rupees per room and channel, the owner's expected ratios written before launch, and each review's actual ratios.
 
 **Customer names** [added]: they may appear only in the call pack, the source column of `customer-words.md` and the SERVE ledger. Everywhere else outside PRIVATE files, write the rule and the role, and point to `shikaar-PRIVATE.md` for which customer is which.
@@ -166,6 +176,7 @@ A general "haan theek hai" approves only what was shown. Then do that part's wri
 
 ## Changes
 
+- 1.3 (2026-12-23): Growth Partner rules added (end goal first, clarity before work, never out of date, build tools that help, say what access is missing, think ahead), from the `coach` skill's `references/growth-partner.md`.
 - 1.2 (2026-12-21): repeat Shikaar cycles hand over to the A8 Shikaar agent when installed; three items from Hemant's Dec 2026 Shikaar class deck added (second-vendor ask, the scoring pattern after the audit, the segment-data homework).
 - 1.1 (2026-12-11), after a full test run: one table counts as one intake question; one script per message; B1 and B2 may take two sittings each; call-pack placeholders for the customer's own figure and the owner's number; where customer names may appear; CSV file names for every sheet; "calling at scale" defined; Shikaar gap rules (15-day share of the 12-month ceiling, people-count check for Grounds 2-4, fewer than ten sleeping names, provisional VIP club, new money only, both silence markers); funnel pair when Part A is unsettled, and the budget against the chapter's minimum spend.
 - 1.0 (2026-12-11): first version. Built on Hemant's SERVE class (SERVE System Master Prompt, SERVE Strategy Template, the SERVE system builder text), the Shikaar Execution Engine master prompt and sheet, and the Funnel Playbook Edition 2 with the funnel-advisor text. The Google Slides playbook (October) was superseded by Edition 2 (November).

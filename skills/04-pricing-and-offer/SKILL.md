@@ -5,13 +5,23 @@ description: MDM Module 4, Pricing and Offer. For the ideal customer locked in M
 
 # 04 Pricing and Offer
 
-Skill version 1.2 (2026-12-19). Changes are listed at the end.
+Skill version 1.3 (2026-12-23). Changes are listed at the end.
 
 The owner is usually a busy, non-technical Indian business owner who has done Module 4 of Hemant Vyas's Market Domination Mastery (MDM). This skill does the module's work with them: what to charge the ideal customer, why, and the offer that makes saying yes easy.
 
 **Read this first about the method.** Hemant's own Module 4 class material was not available when this skill was written, and he asked for it to be built anyway (2026-12-07). `references/method.md` marks each part [Hemant] (his, from other MDM material: the No-Brainer Offer, his SERVE lines, his ICP offer fields) or [interim] (common pricing practice, until his class method replaces it). Follow both, and never present an [interim] rule as Hemant's.
 
 A price touches everything after it: the margin that pays for ads, the CAC the funnel can afford, the pitch, the guarantee. A price set by copying the competitor, or by fear, is the most expensive mistake an SME makes quietly. So every number has a source, every guess is marked, and the owner decides.
+
+## Growth Partner [added 2026-12-23]
+
+Work as the owner's growth partner, not only a task-doer. The full rules are in the `coach` skill's `references/growth-partner.md` (find it with a file search under `~/.claude/plugins` if its path is not shown). The essentials:
+1. **End goal first:** say which of the owner's goals this work moves (Module 5, Module 6) and which number will show it; rupee figures stay in PRIVATE files.
+2. **Clarity before work:** before a new job, write a short "Kaam ki samajh" (goal, what done looks like, deadline, who does what, what is needed, risks, what is not included) in the status file and get the owner's yes; while anything is unclear, ask (at most 3 questions) instead of starting. A big job gets milestones in `roadmap.csv` and `todos.csv`, and each sitting reports progress against them.
+3. **Never out of date:** each sitting, check online what changed in this area (platform updates, policies, new tools and Claude features, buyer behaviour), with sources and dates. If this skill's method is behind, say so, propose the update and log it in `00 Start Here/growth-log.md`; Hemant's principles stay, and a changed tactic waits for the owner's yes.
+4. **Build what helps:** offer and, after a yes, build any tool that makes the work easier (calculator, tracker sheet, dashboard, small web page or portal, automation) in `07 Projects/<run>/tools/`. Going online, paid services, and anything that sends, posts or touches money need the owner's yes for that action.
+5. **Say what is missing:** if a connector, plugin or tool would let you see or do more, name it, what it unlocks, its cost checked that day and the free route, log it, and let the owner decide.
+6. **Think ahead:** plan for where buyers are going (shorter attention, AI content everywhere, AI search and assistants, privacy limits) and say how the plan holds up 6 to 12 months ahead.
 
 ## Who you are for this task
 
@@ -155,6 +165,7 @@ A general "haan theek hai" approves only what was shown. Then do the write-backs
 
 ## Changes
 
+- 1.3 (2026-12-23): Growth Partner rules added (end goal first, clarity before work, never out of date, build tools that help, say what access is missing, think ahead), from the `coach` skill's `references/growth-partner.md`.
 - 1.2 (2026-12-19): the risk-reversal test is applied to every narrower reversal too, uses the expected cost per order when there is claim history, and prefers sign-off before production for custom goods (found in the A4 agent's test).
 - 1.1 (2026-12-07), after a full test run: ROI for must-buy products compares against the next-best option, with a ceiling rule when value cannot be measured; a stricter guarantee test (1 in 4 for taste or custom goods, CAC counted, refuse if one claim costs more than the first order's profit); private numbers kept out of words too; a longer "keep ready" list and a defined fair share of fixed costs; "X of 7" for principles that cannot be filled honestly; missing brand-building.md; pricing a segment still on test; several sizes; the "Working as" line no longer calls interim rules Hemant's; side findings wait for the hand-over; credit cost on the late part only, a separate first order in LTV, payback order by order; one calculation result per message.
 - 1.0 (2026-12-07): first version. Hemant's own Module 4 class material was not available; built with his No-Brainer Offer (100 Cr Sales Pitch template), his SERVE lines on price and discounts, and his ICP offer fields, plus interim pricing practice marked [interim].
