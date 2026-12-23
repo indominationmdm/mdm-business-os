@@ -75,7 +75,7 @@ Each missing item = a missing feature. Tell the owner in plain words and fall ba
 | whisper | No local transcript | Separate whisper.cpp install (`whisper-cli`); an online service only after the owner's yes (1.6) |
 
 ### 1.6 Transcription route and Whisper model
-- **Default: local `whisper-cli`** (whisper.cpp, which comes with `ffmpeg-full`) with `large-v3-turbo`. Check it is there: `whisper-cli --help | head -3` (or the full path in the ffmpeg-full `bin/`) [to verify the binary name on the installed version].
+- **Default: local `whisper-cli`** (whisper.cpp, which comes with `ffmpeg-full`) with `large-v3-turbo`. Check it is there: `whisper-cli --help | head -3` (or the full path in the ffmpeg-full `bin/`) [checked 23 Dec 2026 on Hemant's Mac: Homebrew `ffmpeg-full` 9.1 installs `whisper-cli` in `/opt/homebrew/bin`; the model goes in `~/Models/whisper/`].
 - **Final captions:** if the turbo transcript's accuracy is low (many glossary fixes, Hindi words wrong), re-run the caption passage with `large-v3` (about 3 GB, slower).
 - **Online (Sarvam or any other):** only after the owner's yes, and **never for footage showing patients or children**. The chosen engine is written in the kit's `settings.md`.
 - Model `ggml-large-v3-turbo.bin` (about 1.6 GB, owner's yes before download) from the whisper.cpp Hugging Face repo, stored once at `~/Models/whisper/`. `large-v3-turbo` is the usual speed and quality balance [established, whisper.cpp README].
@@ -147,7 +147,7 @@ whisper-cli -m ~/Models/whisper/ggml-large-v3-turbo.bin -f work/analysis/c01_16k
 ffmpeg -i work/analysis/c01_16k.wav -af "whisper=model=$HOME/Models/whisper/ggml-large-v3-turbo.bin:language=hi:queue=15:destination=work/analysis/c01.srt:format=srt" -f null -
 ```
 - **Route (1.6):** `whisper-cli` with `large-v3-turbo` is the default; `large-v3` for final captions if accuracy is low; Sarvam or any online service only after the owner's yes and never for footage showing patients or children.
-- `whisper-cli` gives token times for word-by-word captions and tight cuts; one word per segment is `-ml 1 -sow -osrt` [to verify flags on the installed version].
+- `whisper-cli` gives token times for word-by-word captions and tight cuts; one word per segment is `-ml 1 -sow -osrt` [checked 23 Dec 2026]. For Hindi, `-sow` is required: `-ml 1` alone splits Devanagari into single characters. Names and places can be misspelt (for example a city name), so every transcript is corrected against the kit's `glossary.md` before captions.
 - Filter options: `model` (required), `language` (auto by default), `queue` (default 3 s; 10 to 20 is more accurate on files), `destination`, `format` (text, srt, json), `max_len`, `use_gpu`, `vad_model`, `vad_threshold` [established, FFmpeg filter docs]. The filter gives **segment** timing only, not reliable word timing.
 - `language=hi` writes Devanagari. For Roman Hinglish captions, Claude transliterates (an online `translit` service only with the owner's yes, as above). Names and brand terms come from the kit's `glossary.md` and `spelling.md` (`07 Projects/A21 Video kit/`); the owner approves spellings.
 - Checks on the transcript: a hook in the first 3 s, filler words, repeated takes (keep the later one unless the earlier is clearly better), words per minute, long pauses.
