@@ -215,7 +215,7 @@ ffmpeg -i frame.png -vf "drawbox=x=65:y=288:w=823:h=960:color=red@0.8:t=4" frame
 1. Change scale by at least 1.2x between neighbouring cuts (100% to 120% or more), or the cut reads as a mistake.
 2. Quality limit: from a 1080p source at most about 1.25x; from 4K into 1080 up to 2x. Check source resolution with `ffprobe` first. A 9:16 crop from 16:9 4K already uses most of the headroom.
 3. After the zoom, eyes near the upper-third line; never crop the chin at the mouth.
-4. Hard punch-in on the cut is cleanest; slow push-in 100 to 108% over 3 to 8 s for a founder-story emotional beat; snap zoom rarely.
+4. Hard punch-in on the cut is cleanest; slow push-in 100 to 108% over 3 to 8 s for a founder-story emotional beat; snap zoom rarely. The impact punch with its zoom SFX and the slow push across a long talking stretch (5 to 10%, unnoticed) are in `editing-craft.md` 6.3.1, with the jitter-free command.
 5. Frequency: Reels a visual change every 2 to 4 s; YouTube long every 5 to 15 s; founder story only where emotion turns. [reported]
 
 **Speed ramps.** On B-roll and action only, never over speech. Clean slow motion needs a high-frame-rate source: 0.5x from 60 fps is clean, from 30 fps it stutters (FFmpeg `minterpolate` is slow and leaves artefacts). In FFmpeg, split into short segments with stepped `setpts` speeds; for smooth curved ramps, mark them in the edit sheet for the human editor in DaVinci Resolve. [established]

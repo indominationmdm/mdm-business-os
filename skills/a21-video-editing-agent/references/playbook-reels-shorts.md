@@ -46,6 +46,7 @@ Rules:
 3. Payoff in the final 20%, then end fast. No "thanks for watching", no long sign-off.
 4. **Loop ending** where natural: the last line or frame leads back into the first (Shorts especially) [reported].
 5. A reason to send: the one-line answer to "why would someone send this?" with one STEPPS lever; none means flag it at V2 (`attention-emotion.md` 8). Problem language comes from the ICP and message map.
+6. **Story Reels** (the owner's or a customer's true story): open on the want or the trouble, never the win already announced; start straight at the conflict; show the proof right after the problem and hold it as long as it adds tension (`filmmaking-broll.md` 3); after the payoff, one line of the viewer's turn in the owner's own words, then the next step (`story-for-edit.md` 2.7). Offer and tip Reels keep the proof-first shape.
 
 **Story pattern options** (offered at V2 where they fit, never fixed rules; from Alex's video-editing course, in our words):
 - **Problem and fix pairs:** each beat shows a problem, then its fix, as `contrast` pictures (`filmmaking-broll.md` 3).
@@ -62,7 +63,7 @@ Full method and the first-3-seconds check: `attention-emotion.md` section 4.
 2. Picture, on-screen text (3 to 7 words, top-middle of the safe box, first 1 to 3 s) and the spoken line make **one promise** in the first 1 to 2 s.
 3. Speech or a meaningful sound within about 0.3 s.
 4. Face plus movement in frame 1 when the owner is the brand; frame 1 must read as a still (it is often the preview).
-5. Hook types: visual result, verbal claim, text promise, proof-first, identity call-out, pattern interrupt (only if it connects). It must be true to the body.
+5. Hook types: visual result, verbal claim, text promise, proof-first, identity call-out, pattern interrupt (only if it connects), and for story Reels the outlier fact and the photo-stack opener (`attention-emotion.md` 4, types 7 and 8). It must be true to the body.
 6. V2 gives **2 to 3 opening variants** (a different first line, a proof-first frame, a different text hook), shown as frames or 3 to 5 s low-resolution renders, with Claude's recommendation; the owner picks and the choice is recorded (`story-for-edit.md` 1, creative alternatives). If the owner cannot choose and the account has 1,000+ followers, deliver two and suggest one as a Trial Reel (`platforms-now.md` 1; variant rules in section 11).
 
 ## 5. Pace and cut rhythm
@@ -92,8 +93,8 @@ Detail: `editing-craft.md` sections 2, 5 and 6; `attention-emotion.md` 1 and 10.
 `sound.md` sections 1, 5, 6, 7 and 9.
 
 - **Dialogue:** upfront and compressed, every word clear on a phone speaker.
-- **Music:** one track, often beat-led; instrumental under speech. 110 to 130 BPM for energy, 85 to 105 for explainers, matched to the speaker. Music about 15 to 20 LU below the voice. Montages cut on beats; talking heads follow speech.
-- **SFX:** accents on text, transitions and reveals, up to one every 2 to 4 s in fast styles, soft, in the brand's sound. Never on every cut or caption word. A 0.3 to 1 s drop-out before the key line is one of the strongest tools.
+- **Music:** one track by default, often beat-led; a story Reel of about 60 s or more may change cue at each real story turn (`sound.md` 7.0, rule 3), and may start with no music when the footage's own sound is intense. Instrumental under speech. 110 to 130 BPM for energy, 85 to 105 for explainers, matched to the speaker. Music about 15 to 20 LU below the voice. Montages cut on beats; talking heads follow speech.
+- **SFX:** accents on text, transitions and reveals, up to one every 2 to 4 s in fast styles, soft, in the brand's sound. Never on every cut or caption word. A 0.3 to 1 s drop-out before the key line is one of the strongest tools; in a story Reel it may be a black-and-silence beat after the hard moment, once (`sound.md` 7.1).
 - **Loudness:** −14 to −12 LUFS integrated, true peak at or below −1.5 dBTP, two-pass loudnorm on the final mix (`ffmpeg-cookbook.md` 5.8).
 - **Licence:** Epidemic Sound; the plan name is in `video-status.md`. Creator = own channels only, no ad variant, no boosting, no client businesses; ads and client work need Pro (`sound.md` 9.5). Trending audio only in-app, added by the owner; Meta Sound Collection stays on Meta; no film or label songs. A Short over 1 minute with a Content ID claim is blocked.
 

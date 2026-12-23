@@ -116,7 +116,7 @@ Frame counts assume 25 or 30 fps; frames = seconds x fps. Durations are craft no
 | Axial cut | Closer or farther on the same axis | Sudden emphasis, reveal | At least one clear shot size |
 | J-cut | Next shot's sound starts before its picture | New speaker, new section, into B-roll | Dialogue lead about 6 to 12 frames at 30 fps (0.2 to 0.4 s) [reported, single vendor source]; scene changes with ambience or music 0.5 to 2 s |
 | L-cut | Outgoing sound continues over the next picture | B-roll or reaction while the speaker continues | A few frames up to 1 to 3 s over B-roll; the most common split edit |
-| Match cut | Shapes, motion, colour, sound or idea matched | Then/now, problem to solution, hand to product | Align the matched element within about 5 to 10% of frame width; one or two per film |
+| Match cut | Shapes, motion, colour, sound or idea matched | Then/now, problem to solution, hand to product | Align the matched element within about 5 to 10% of frame width; one or two per film (a photo stack, 4.1, counts as one) |
 | Smash cut | Abrupt change of mood or loudness | Contrast, comedy, shock; Reels hooks | Pair with a sudden audio change |
 | Cutaway | To B-roll, reaction or detail, then back | Hide jump cuts, illustrate, cover bad framing | Often 1.5 to 4 s in talking-head work; place over the audio edit |
 | Insert | Close detail within the scene | Show what the speaker refers to | Hold to read any text: about 1 s plus 0.3 s per word [to verify] |
@@ -127,6 +127,30 @@ Frame counts assume 25 or 30 fps; frames = seconds x fps. Durations are craft no
 | Whip pan | Fast pan with blur used as the cut | Energetic transitions | Cut on the blurriest frame; about 6 to 12 frames of blur; template whips look cheap |
 | Hidden cut | Cut masked by an object, darkness or a push | Fake one-takes, smooth B-roll flow | Cut where the mask fills the frame most |
 | Sound bridge | Audio links two scenes | Chapters, music-led films | Music or ambience 0.5 to 2 s before the picture change |
+
+**A real camera move beats a digital one.** When the footage has a real zoom-out, pan or reveal that does the job, use it instead of a cut or a digital zoom; and where a plain photo or a plain cut says it, keep it plain (from Saif's teaching).
+
+### 4.1 The photo-stack match cut (an opener option)
+
+From Saif's teaching, in our words: the owner's own photos from childhood to now, each held a few frames, with the face in the same place and at the same size in every photo, so the years flick past like one face ageing. It works as a hook under the first line or as the "who I was" beat.
+1. **Real photos only,** the owner's own, in true order; never AI-made or AI-aged faces. Anyone else clearly in a photo needs consent, or is cropped out. Tag the beat `proof` if a line states a fact the photos back (an age, the years), else `feeling` (`filmmaking-broll.md` 3); it is real material either way and goes on the Find list.
+2. **Timing:** about 7 frames per photo (0.28 s at 25 fps), 5 to 12 photos, so the burst lasts about 2 to 3 s. Match the photos' brightness first (`color.md`) so the burst does not flicker; strong light-to-dark jumps stay at 3 or fewer in any second (the photosensitivity guideline, WCAG 2.3.1), so give a very different photo more frames.
+3. **Alignment:** Claude reads each photo's face centre (FX, FY, in the photo's pixels) and face width from a frame check, picks a scale S per photo so the faces come out the same width, and places every face centre on one screen point inside the safe box (here 540, 760).
+4. **Sound:** one soft shutter or tick per photo, from the kit's SFX library, low under the voice. This one burst is a single designed moment, so it is not the "SFX on every cut" mistake (`sound.md` 6); once per film.
+5. The text hook still reads by 2 s on mute (`attention-emotion.md` 4).
+
+Command (tested on synthetic photos, FFmpeg 9.1: 21 frames out, 7 per photo, faces on the same point; extend the pattern for more photos):
+```bash
+# per photo: scale by S, pad so the crop never leaves the picture, crop so the face centre lands on 540,760; exactly 7 frames
+C(){ echo "scale=round(iw*$1/2)*2:-2,pad=iw+2160:ih+3840:1080:1920:color=black,crop=1080:1920:round($2*$1)+1080-540:round($3*$1)+1920-760,setsar=1,fps=25,trim=end_frame=7,setpts=PTS-STARTPTS"; }
+ffmpeg -loop 1 -framerate 25 -t 0.4 -i p1.jpg -loop 1 -framerate 25 -t 0.4 -i p2.jpg -loop 1 -framerate 25 -t 0.4 -i p3.jpg -i work/assets/sfx/tick.wav -filter_complex "\
+[0:v]$(C S1 FX1 FY1)[c0];[1:v]$(C S2 FX2 FY2)[c1];[2:v]$(C S3 FX3 FY3)[c2];[c0][c1][c2]concat=n=3:v=1:a=0,format=yuv420p[v];\
+[3:a]asplit=3[t0][t1][t2];[t1]adelay=280:all=1[d1];[t2]adelay=560:all=1[d2];\
+[t0][d1][d2]amix=inputs=3:duration=longest:normalize=0,apad=whole_dur=0.84,volume=-12dB[a]" -map "[v]" -map "[a]" -c:v libx264 -crf 17 -preset medium -c:a aac -ar 48000 -ac 2 work/edit/photostack.mp4
+```
+- Replace S1, FX1, FY1 and so on with the measured numbers. The `-t 0.4` on each looped photo keeps the inputs finite; without it the command never ends.
+- The tick delays are the photo starts in ms (frames × 40 at 25 fps); `apad=whole_dur` = photos × 0.28 s. At 30 fps use `fps=30` and 7 frames = 0.233 s.
+- Check: `ffprobe -count_frames` shows photos × 7 frames; frames at each photo start show the face on the same point.
 
 ---
 
@@ -223,6 +247,26 @@ From the open-source video-use skill's craft notes, in our words. **No cut edge 
 - Tight framing for emphasis, emotion and punchlines; back to wide for a new section.
 - Keep eyes at the same height across framings (crop around the face position measured per segment).
 - Land on the stressed word. Check sharpness at delivery size.
+
+### 6.3.1 Impact punch and the slow push (moving zooms)
+
+From Saif's teaching, in our words; both keep the punch-in numbers above.
+- **Impact punch:** at the one moment of impact in a story (the fall, the hit, the reveal), a fast zoom to **at least 1.2x** over about 4 to 8 frames (from 1080p at most about 1.25x), with one zoom or whoosh SFX whose loudest point sits on the end of the move (`sound.md` 6). Once or twice per film, only on a real event in the footage; never a "random zoom to add energy" (`attention-emotion.md` 10.1), never inside the stillness bite. Not in a founder-story film, which keeps no snap zooms (`playbook-founder-story.md` 5): there a hard punch-in on the cut does this job (`motion-captions.md` 6 keeps snap zooms rare).
+- **Slow push on long talking stretches:** when one A-roll shot must run about 10 to 20 s or more (YouTube long, founder story, a long Reel answer), a continuous push of about 5 to 10% over the whole stretch, slow enough that nobody notices it, so the frame never sits dead. Not on Reels with cuts every few seconds. The founder story's 100 to 108% push over 3 to 8 s on an emotional beat (`playbook-founder-story.md` 5) is the short form of the same move.
+- **The cut after a push:** a slow push ends between 1.05x and 1.1x, so never cut from it back to the same angle at 1.0x (that is the 0.9x to 1.15x framing jump of 6.6). Cut to B-roll, another angle, or a framing at least 1.2x apart.
+- **No jitter:** FFmpeg's `zoompan` places the frame in whole pixels, so a very slow push wobbles, even on a 4x upscale (desk test at 8% over 20 s: the image stepped backward on 144 of 450 frames). Use `perspective` with per-frame evaluation, which moves by fractions of a pixel (desk test: steady forward motion on every frame, never more than 0.15 px per frame, no backward step). The document push in `motion-captions.md` 6.1 moves about 0.5 px a frame, fast enough that `zoompan` stays acceptable there (desk test: one small backward step in 150 frames); if it ever looks uneven, the same `perspective` move works on a looped still.
+
+Commands (tested on synthetic 1080×1920 25 fps clips, FFmpeg 9.1; render each push on its own trimmed segment, because `in` counts that segment's frames from 1):
+```bash
+# slow push: +8% over D seconds toward the face point FX,FY (pixels of the 1080x1920 frame); FPS = the project rate
+FX=540; FY=700; FPS=25; D=20
+Z="(1+0.08*clip((in-1)/(${FPS}*${D}),0,1))"
+ffmpeg -i work/edit/seg_12.mp4 -vf "perspective=x0='${FX}-${FX}/${Z}':y0='${FY}-${FY}/${Z}':x1='${FX}+(W-${FX})/${Z}':y1='${FY}-${FY}/${Z}':x2='${FX}-${FX}/${Z}':y2='${FY}+(H-${FY})/${Z}':x3='${FX}+(W-${FX})/${Z}':y3='${FY}+(H-${FY})/${Z}':interpolation=cubic:eval=frame" -c:v libx264 -crf 17 -preset medium -c:a copy work/edit/seg_12_push.mp4
+# impact punch: same command with a fast curve, 1.22x reached over N frames, then held
+N=6; Z="(1+0.22*clip((in-1)/${N},0,1))"
+```
+- The face point stays still on screen while the frame grows around it, and the frame never leaves the picture.
+- Check: frames at the start and end of the push (`-ss`), the face point in the same place, and sharpness at delivery size; QC 2.4 reads the end scale from the EDL.
 
 ### 6.4 Room tone
 - Every gap is filled with the location's own background sound, never digital silence, or the cut becomes audible.

@@ -107,7 +107,7 @@ The owner never reads this table on the V2 screen; it is Claude's plan and the e
 ### Creative alternatives (V2)
 
 Indian trailer editors build two or three openings and choose; the same habit avoids revision rounds here.
-1. **Always for the hook:** 2 to 3 opening variants (a different first line, a proof-first frame, a different on-screen text), each with its frames. Optionally a 3 to 5 s low-resolution render of each from the source (`-crf 30`, 540×960) so the owner sees, not reads.
+1. **Always for the hook:** 2 to 3 opening variants (a different first line, a proof-first frame, a different on-screen text; for a true story also the outlier-fact line or the photo-stack opener, `attention-emotion.md` 4), each with its frames. These are variants inside the one hook pick, never extra decisions. Optionally a 3 to 5 s low-resolution render of each from the source (`-crf 30`, 540×960) so the owner sees, not reads.
 2. **Elsewhere only where a real choice exists:** for example two B-roll treatments of the proof section, or a chronological versus start-at-the-crisis order for a founder story. At most two such sections.
 3. The **one-screen limit holds:** the hook pick plus at most two other picks, so the owner never faces more than 3 decisions; every pick carries Claude's recommendation. Other sections go ahead on the recommendation, written in the plan. The stillness bite (`playbook-founder-story.md` 7) is approved inside the radio edit, not as a separate decision. At a business's first video, the motion personality pick (`motion-captions.md` 8) takes one of the two non-hook slots; it never adds a fourth decision. At a first video with AI jobs, the three slots are the hook, the motion pick and the AI jobs (`ai-models-map.md` 3; the AI style line rides inside the AI-jobs decision or is asked at the end of V1); creative alternatives wait for the next video or go ahead on the recommendation. Teaser opening variants are shown with the teaser's own review copy (V4 or V5), not on the V2 screen.
 4. The owner's choice, in their words, goes in `video-status.md` and the plan's Notes column; an unchosen variant is kept only as text, never rendered at full quality.
@@ -208,6 +208,20 @@ Not every business has a rags-to-riches arc. Honest options: [established]
 
 Reagan et al. (2016) found six core emotional arcs across about 1,700 books; "man in a hole" (fall then rise) is among the most common and most downloaded. [research]
 
+### 2.7 A, conflict, B, then C: the viewer's turn
+
+From Saif's teaching (Editing School, a 2026 class), in our words. Many story videos stop at B: the story is told, views come, and nobody becomes a follower. The last beat hands the story to the viewer. [reported, one editor's practice; check at V6]
+1. **Point A:** where the protagonist (the owner, or the customer in a customer-hero film) wanted something and did not have it yet. **Never open by announcing the win** in a story video: open on the want and the trouble. A glimpse of the result may still open a loop (a proof-first hook asks "how?"), but the told story starts at A. Offer and case-study Reels (Problem, Solution, Result) keep their proof-first hooks.
+2. **The conflict** is the middle and the most important part: what stood in the way. A to B with no conflict is a list (3.2).
+3. **Point B:** the goal reached, shown with real proof.
+4. **Point C, the viewer's turn:** one short closing beat where the speaker says what the viewer can take from this, framed widely enough that the viewer sees their own want in it: the lesson lifted from this owner's case to the viewer's own postponed goal. This is what turns viewers into followers, not just views. Only then the soft next step.
+
+Rules for C, kept honest:
+- It comes only from what the owner really learned and **said on camera**. If it is missing, a pickup line (1) may be drafted only from the owner's own words elsewhere in the footage or the V0 talk; the owner approves and records it. Claude never invents a moral, and none appears as on-screen text without the owner's yes.
+- No hustle clichés, no guilt, no promise that the viewer will get the owner's result (`attention-emotion.md` 7). For a regulated business, C is checked like any claim (SKILL V0 step 4).
+- It fits the type: in a **founder story** it is the change and mission beat (`playbook-founder-story.md` 3.1, beat 8); in a **business story** it is the controlling idea turned toward the viewer; in a **story Reel** it is a one-line takeaway after the payoff, before the end (`playbook-reels-shorts.md` 3). Explainers and offer Reels need no C.
+- Short: about 5 to 10% of the running time. If the footage has no such line, C is a gap question at V2, never invented.
+
 ---
 
 ## 3. Bite-level tests
@@ -236,11 +250,12 @@ Between bite N and bite N+1, is the implied link "but" or "therefore"? If it is 
 - **Subtext:** let a pause or a look carry meaning; do not add narration explaining the feeling.
 - **Show, don't tell:** "the shop was tiny" calls for a photo of the tiny shop, planned in the paper edit. The reverse pass, removing words the picture already says, is 3.5.
 - **Voice:** keep the owner's own phrases; they are the brand's voice.
+- **The relief beat (contrast sandwich)** (from Saif's teaching, in our words): inside a long serious stretch, one real light or funny line the owner actually said, with the music cut for it (a smash cut, `editing-craft.md` 4), then straight back to the serious thread. The contrast makes both moods land harder. Once or twice per film, only from real footage, never inside or right before the stillness bite, never a joke at a customer's or patient's cost, and only where `brand-kit.md`'s voice allows humour (`attention-emotion.md` 6).
 
 ### 3.4 The opening carries the DNA
 
 Bernard: the opening sets the story question for the whole film, and the ending must resolve it. [established]
-1. Do not open with "Mera naam X hai, maine 2005 mein shuru kiya" ("My name is X, I started in 2005"). Open in tension or on the most striking true line, then go back.
+1. Do not open with "Mera naam X hai, maine 2005 mein shuru kiya" ("My name is X, I started in 2005"), nor with the win already announced (2.7). Open in tension or on the most striking true line, then go back. **Start straight at the conflict:** in a Reel or a single scene, cut the calm lead-up before things go wrong (the drive to the venue, the normal morning) and begin where the trouble starts; the lead-up returns only if a later beat needs it. In a founder film the cold open is that moment, and the origin then follows in order, kept short (4).
 2. Write down the question the first 10% raises. Check the last 10% answers it.
 3. Bookends (echo an opening image or line at the end, such as first shop vs current shop) work, but only with real footage.
 
@@ -384,6 +399,7 @@ Claude: match bites to the ICP's emotional drivers from Business HQ; flag melodr
 6. **Consent:** no customer names, phone numbers or faces without consent; family members too.
 7. **Proportion:** do not cut a story to look harder or more heroic than it was.
 8. **Missing material is asked for, never invented.** If a claim needs proof the footage does not have, mark it and ask.
+9. **No borrowed footage passed off as the owner's.** Do not join other people's clips so they look like the owner's own continuous action (one "jump" made from three people's jumps) when the shot works as `proof`. As a `feeling` or `cover` picture it is allowed only when it is true to what happened and each footage owner has agreed in writing, with a `licences.csv` row; never tagged `proof` (`filmmaking-broll.md` 3).
 
 ---
 
@@ -408,7 +424,7 @@ Rough cut (V3)
 Type gates
 13. Reel: one idea, hook from inside the story, one loop, payoff in last 20%, quick end, a reason to send.
 14. YouTube: cold open of 30 s or less proving the promise, 3 to 7 chapters, re-hook every 60 to 120 s, one CTA, short outro.
-15. Founder: specific origin, real cost, picturable turn, proof shown, likable moment early, music after the line.
+15. Founder: specific origin, real cost, picturable turn, proof shown, likable moment early, music after the line; opens on the want or the trouble, not the win; ends with the viewer's turn (C, 2.7) if the owner said one.
 16. Business: customer as hero (unless craft or why film), consented real customers, proof in final third.
 
 ---

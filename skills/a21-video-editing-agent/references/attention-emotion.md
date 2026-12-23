@@ -97,6 +97,10 @@ Creator targets (about 70 to 80% "viewed" on Shorts; 60 to 70% at 30 s on long; 
 4. **Pattern interrupt:** something unexpected for the niche, only if it connects to the point.
 5. **Proof-first:** show the outcome (customer reaction, finished product, the number), then go back.
 6. **Identity call-out:** name the viewer ("if you run a shop in a tier-2 city"). Strong for business owners, because relevance is their filter.
+7. **Outlier fact** (from Saif's teaching, in our words): the one true fact that makes this person's story unusual, often their age joined to a striking event or a late or early start. Age works because it is personal and everyone feels time passing [reported, one editor's experience; calibrate at V6]. An option, never a default: only when the fact is true and confirmed (QC 1.3), the owner is comfortable saying it on screen (age, illness and money are personal; ask), and it is not stretched to sound more dramatic than it was.
+8. **Photo-stack opener:** the owner's own real photos from then to now, faces lined up, a few frames each, cut as one burst under the first line (method and command in `editing-craft.md` 4.1). An option for founder and story Reels with real photos.
+
+On mute, the text hook must state the promise by about 2 s (QC 5.15); a photo-stack or outlier-fact opener still carries its 3 to 7 word text line inside the safe box.
 
 The strongest openings combine visual, verbal and text, all saying the same promise in the first 1 to 2 s.
 
@@ -210,7 +214,7 @@ ffmpeg -ss 1 -i cut.mp4 -vf scale=270:-1 -frames:v 1 small_1s.png
 5. A 0.5 to 1 s music drop before a key line is a strong interrupt.
 6. Duck music under speech (values in the sound reference).
 
-**Claude checks:** label each section's intended emotion and arousal (low or high, positive or negative) and build an emotion curve; it needs variation and a peak near the climax. Check music tempo (track metadata or onset analysis) and loudness against intended arousal. Check a face is visible and readable at the key emotional lines.
+**Claude checks:** label each section's intended emotion and arousal (low or high, positive or negative) and build an emotion curve; it needs variation and a peak near the climax (the crest-and-trough check in `sound.md` 7.0 reads the same map). Check music tempo (track metadata or onset analysis) and loudness against intended arousal. Check a face is visible and readable at the key emotional lines.
 
 **Mistake:** melodrama. Music or slow motion heavier than the line earns. Indian audiences love warmth and mock overdone sentiment.
 
@@ -222,7 +226,7 @@ ffmpeg -ss 1 -i cut.mp4 -vf scale=270:-1 -frames:v 1 small_1s.png
 
 | Principle | Honest use in the edit | Never |
 |---|---|---|
-| Social proof | real customers on camera; real reviews as screenshots with permission; real crowds | fake numbers, staged testimonials, AI "customers" |
+| Social proof | real customers on camera; real reviews as screenshots with permission; real crowds | fake numbers, staged testimonials, AI "customers", added applause or crowd sound where there was none (`sound.md` 6.1) |
 | Authority | show credentials visually: years, certificates, workshop, process; lower-third with role and years | "I am the best expert" with no proof |
 | Liking | the owner human: a smile, a small slip left in, local language | over-polish that makes a small business feel corporate |
 | Unity | "we": same city, community, struggle; strong in regional markets | borrowed identities |

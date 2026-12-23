@@ -450,6 +450,20 @@ Long local jobs (a full-length final, a set of cut-downs, exports for several pl
 ### 5.12 Beat and onset times for music sync
 Method and fallback: `sound.md` 7.4. With the owner's yes for the install (name, source, size and licence stated, `workflow-tools.md` 6.6), Claude writes a short helper at run time in `work/analysis/` that loads the track with librosa, finds the tempo, beats and onsets, and writes `work/analysis/beats.json` (times in seconds). Call with keyword arguments: `librosa.beat.beat_track(y=y, sr=sr, units='time')` and `librosa.onset.onset_detect(y=y, sr=sr, units='time')`. The tempo comes back as a one-element array even for mono audio, so write `float(np.atleast_1d(tempo)[0])` and the times as plain lists (`.tolist()`), or the JSON write fails [checked against the librosa source, 23 Dec 2026]. The times are snapped to the frame grid in the EDL. Without librosa, the FFmpeg-only RMS method in `sound.md` 7.4 is the route. Always confirm the downbeat on a waveform image.
 
+### 5.13 Story moves from the v1.5 class notes (where the commands live)
+All tested on synthetic media with FFmpeg 9.1 (23 Dec 2026):
+- Slow push on a long talking stretch and the impact punch, jitter-free with `perspective`: `editing-craft.md` 6.3.1.
+- The photo-stack match cut with one tick per photo: `editing-craft.md` 4.1.
+- Music riding by keyframes: `sound.md` 5.2. SFX distance (pitch, highs, level) and stereo panning with a mono-safe check: `sound.md` 6.1.
+- The black-and-silence beat (the stillness variant, `sound.md` 7.1), inside the one-graph render of 4.5: segment A ends on the hard moment, then black picture and true silence for 1.5 s, then segment B.
+```text
+[0:v]trim=0:3,setpts=PTS-STARTPTS,tpad=stop_mode=add:stop_duration=1.5:color=black[va];
+[0:a]atrim=0:3,asetpts=PTS-STARTPTS,afade=t=out:st=2.99:d=0.01,apad=pad_dur=1.5[aa];
+[0:v]trim=3:6,setpts=PTS-STARTPTS[vb];[0:a]atrim=3:6,asetpts=PTS-STARTPTS,afade=t=in:d=0.01[ab];
+[va][aa][vb][ab]concat=n=2:v=1:a=1[v][a]
+```
+Check: `blackdetect=d=0.1:pix_th=0.10` and `silencedetect=n=-60dB:d=0.5` report the same span (desk test: black 3.00 to 4.52 s, silence 3.00 to 4.52 s); QC 2.9 and 3.9 accept only this planned span.
+
 ---
 
 ## 6. Review copies with burned timecode
@@ -544,6 +558,7 @@ Send finals as a WhatsApp **document** or a Drive link, never as a normal WhatsA
 - Re-transcribing clips that have not changed (check the cache in 2.4a).
 - A cut edge inside a word, or in a gap under 150 ms (4.4).
 - Saying "done" before probing the written file (5.10).
+- `zoompan` for a slow push on video (it wobbles in whole pixels); use `perspective` (5.13). A looped photo with `-loop 1` and no `-t` never ends.
 
 ## Sources
 1. FFmpeg filters documentation: https://ffmpeg.org/ffmpeg-filters.html

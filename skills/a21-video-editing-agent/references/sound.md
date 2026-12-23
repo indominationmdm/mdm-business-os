@@ -134,6 +134,7 @@ Wireless lav mic clipped 15–20 cm below the chin; fans, AC and TV off for the 
 - YouTube turns loud uploads down and does not turn quiet ones up; about −14 is observed, not published [reported, Nov 2026].
 - Meta publishes no target; −14 is the safe working value [reported, Nov 2026].
 - Dialogue short-term loudness steady (±2 LU); a music-only intro never louder than the voice after it.
+- A "−5 standard" heard in an editing class (unclear in its transcript) is **not** a target here: −5 LUFS would be far too loud and would be turned down and distorted. Keep the table above.
 
 ### 4.2 Measuring (commands to test on first use)
 
@@ -186,6 +187,15 @@ Sidechain version (same graph as `ffmpeg-cookbook.md` 5.7; input 0 is the voice,
 
 Transcript-driven version (closer to hand-riding, no pumping on breaths): build speech on/off spans from word timestamps and drive `volume='if(between(t,a,b),0.18,0.6)':eval=frame`, with `afade` on the music around each change.
 
+**Riding the music through the whole film (keyframes)** (from Saif's teaching, in our words): ducking is only part of the job. Ride the music's level all through, like keyframes on a timeline: down under each line, up in gaps and after an emotional line (the swell after the line, 7.0), up where a part of the track goes thin, down before a drop-out. Claude writes the keyframes as a list of (time, dB) points from the word timings and the emotion map, and turns them into one curve with straight ramps between points:
+```bash
+# keyframes: -20 dB to 4 s, ramp to -8 dB by 5 s, hold to 9 s, ramp back to -20 dB by 10 s (tested, FFmpeg 9.1: measured -20, -14 mid-ramp, -8 dB)
+K="if(lt(t,4),-20,if(lt(t,5),-20+12*(t-4),if(lt(t,9),-8,if(lt(t,10),-8-12*(t-9),-20))))"
+ffmpeg -i work/audio/music_cut.wav -af "asetnsamples=n=480,volume='pow(10,(${K})/20)':eval=frame" work/audio/music_ride.wav
+```
+- `asetnsamples=n=480` makes the level update every 10 ms, so ramps are smooth with no zipper sound.
+- Ramps of 150 to 300 ms around speech, longer (1 to 2 s) for emotional swells. The 15 to 20 LU under-voice range (5.1) still holds while anyone speaks; QC 3.10 checks it.
+
 ### 5.3 Room tone
 
 - A silent gap after a jump cut or a removed "umm" sounds like the audio broke [established].
@@ -215,6 +225,28 @@ Transcript-driven version (closer to hand-riding, no pumping on breaths): build 
 
 **Brand sound:** decide once per business (soft and organic, or punchy and tech) and store it in the brand kit. A 1–3 s sonic logo on the end card can help recall [established marketing practice].
 
+### 6.1 SFX realism, movement and honesty
+
+From Saif's teaching, in our words, checked against the rules above.
+1. **A missing real sound may be added** when the event really happened and the phone did not catch it (a parachute opening far away, a shutter coming down behind glass). It is sound design, not a fake, as long as the event is real.
+2. **Distance:** a far sound is quieter and duller, with fewer highs. Lower its level, cut its highs, and, as a creative choice, drop its pitch a little so it reads as bigger and farther; add a light ambience bed of the place under it.
+3. **A raw burst before silence:** where the music ends into a stillness or a black beat, let the raw sound of the moment (wind, the crowd, the machine) come up full for about 1 to 2 s first, then cut to the silence. The contrast makes the silence land (method and limits in 7.1, earned stillness).
+4. **Cheers and crowd sounds only when they fit the truth:** a library cheer may stand in for a real cheer the mic missed (the owner really shouted, people really clapped). Never a crowd, applause or "customers" reacting where there were none, and never laughter on a line that got none: that is fake social proof (`attention-emotion.md` 7). Low and short, under any speech.
+5. **Panning with movement:** when the subject moves across the screen (right to left), its SFX may move with it in the stereo field, the way a real sound reaches one ear first. Only SFX move; dialogue stays in the centre and music stays as mixed. Keep the move inside about 80/20 (never hard left or right) and use gains that always add up to 1, so a phone playing in mono hears the same level all through (QC 3.13).
+6. **Density stays as above:** these are for real events in the story, not accents on every cut.
+
+Commands (tested on synthetic audio, FFmpeg 9.1):
+```bash
+# distance: pitch down about 2 semitones with the length kept (rubberband), highs cut, 8 dB quieter (tested: 440 to 391 Hz, length unchanged)
+ffmpeg -i work/assets/sfx/open.wav -af "rubberband=pitch=0.89,lowpass=f=3500,volume=-8dB" work/audio/open_far.wav
+# pan a mono SFX from right (0.6) to left (-0.6) over 2 s; L and R gains add up to 1, so the mono fold-down level never changes
+POS="(0.6-1.2*clip(t/2,0,1))"
+ffmpeg -i work/assets/sfx/whoosh.wav -filter_complex "[0:a]aformat=channel_layouts=mono,asetnsamples=n=240,asplit=2[l][r];[l]volume='(1-${POS})/2':eval=frame[L];[r]volume='(1+${POS})/2':eval=frame[R];[L][R]join=inputs=2:channel_layout=stereo[a]" -map "[a]" -c:a pcm_s24le work/audio/whoosh_pan.wav
+```
+- Without `rubberband` in the build, `asetrate=48000*0.89,aresample=48000` lowers the pitch too but makes the sound about 12% longer; re-place it on its event frame.
+- `t` counts from the SFX file's start; for a move that starts later in the file, write `clip((t-T0)/D,0,1)`. Then place the panned SFX on the timeline with `adelay` as usual.
+- Mono check on the panned file: `pan=mono|c0=0.5*c0+0.5*c1` and `ebur128` give the same loudness as the same SFX centred (desk test: −31.9 LUFS both), and `aphasemeter` stays positive (gains only, no phase change).
+
 ---
 
 ## 7. Music: choice, beats, endings
@@ -222,9 +254,10 @@ Transcript-driven version (closer to hand-riding, no pumping on breaths): build 
 ### 7.0 The emotion map comes before any track
 
 From Hayden Hillier-Smith's teaching: decide the feelings first, then find music for them; never start from a track you like.
-1. **Write the map** from the line-by-line breakdown (`story-for-edit.md` 1): one feeling per section ("doubt", "grit", "relief", "pride"), with its energy (low, rising, high) and where music is off. This is the feeling column of the sound map (section 1, rule 6).
+1. **Write the map** from the line-by-line breakdown (`story-for-edit.md` 1): one feeling per section ("doubt", "grit", "relief", "pride"), with its energy (low, rising, high) and where music is off. This is the feeling column of the sound map (section 1, rule 6). **Crest and trough** (from Saif's teaching): across sections the energy should rise and fall, not run flat. A common true-story shape: high (the hook, the proof) → low (the backstory) → near silence (a pause or the earned stillness, if any) → high (the push for the goal) → calm (the goal reached) → high again (the viewer's turn, `story-for-edit.md` 2.7, and the close). A shape to check against, never a template: the real story decides where the peaks fall, and the emotion curve check in `attention-emotion.md` 6 and the flat-stretch check (QC 2.13) read the same map.
 2. **Shortlist per feeling:** 2 to 3 tracks for each feeling, first from the business's own mood library (9.9), then from Epidemic Sound by mood and tempo within the plan on record. Trending audio is reference only, never a candidate.
-3. **One track, or a change at a real turn:** a short video usually keeps one track whose own build matches the map; a long video changes track at chapter or story turns, never mid-thought.
+3. **One cue per feeling, changed at a real turn:** a short video usually keeps one track whose own build matches the map; a long video, and a story Reel of about 60 s or more with real turns, may use one cue per feeling (Saif's 2:20 story Reel used four), changing at chapter or story turns, never mid-thought. **Break a track where the story turns** instead of stretching one file over a change it does not fit: end it on a bar or phrase (7.3), into a hard cut, a drop-out or the next cue. Every cue is licensed and has its own `licences.csv` row.
+   - **No music at the start when the footage is already intense:** if the opening's own sound carries it (a real fall, a crowd, a machine), let the raw sound play and bring music in at the first calmer turn. The hook still has meaningful sound within about 0.3 s (the first-3-seconds check, `attention-emotion.md` 4).
 4. **Montages and music-led sections:** lock the track first, find its bars and phrases (7.4), and cut the picture to **4- and 8-bar phrases**: shot changes on bar starts, section changes on phrase starts, the reveal on the downbeat after a build. Talking-head sections still follow speech (7.2).
 5. **Check:** each music peak sits after its emotional line; the feeling of each section in the map matches the track's mode and tempo (7.1 table). The map, the shortlist and the choice go in the V2 plan.
 
@@ -241,7 +274,7 @@ From Hayden Hillier-Smith's teaching: decide the feelings first, then find music
 - Sparse piano or strings for struggle; plucks and light percussion for progress; full drums for the win. Indian instruments can root a brand; avoid tourism-ad cliché.
 - Under speech (especially fast Hindi or regional speech) use simple beds with little melody in 1–4 kHz: pads, low piano, rhythm.
 - **Energy curve follows the story.** Founder story: soft or no music on the hook → sparse under the struggle → drop out at the lowest point or turning line → build under the turnaround → full at the resolution → clean ending under the CTA.
-- **Earned stillness, chosen by video type** (from Hayden Hillier-Smith's teaching): in a founder story the single most serious moment may drop music, effects and jump cuts completely, once per film, so the return of the music feels earned (method in `playbook-founder-story.md` 7). A trailer-style teaser is the opposite case: no dead air at all (`playbook-business-story.md` 11). Reels keep only the short 0.3 to 1 s drop-out (section 6).
+- **Earned stillness, chosen by video type** (from Hayden Hillier-Smith's teaching): in a founder story the single most serious moment may drop music, effects and jump cuts completely, once per film, so the return of the music feels earned (method in `playbook-founder-story.md` 7). **Black and silence** (from Saif's teaching) is one way to play the stillness: right after a hard, sudden moment (an accident, a death, a shutdown), cut the picture to black and the sound to full silence for about 1 to 2 s, often after a short raw-sound burst (6.1), then come back on the face or the next turn. It is the film's one stillness, not an extra one, and is approved the same way. True digital silence is allowed only under this black span; everywhere else gaps keep room tone (5.3, QC 3.9). A trailer-style teaser is the opposite case: no dead air at all (`playbook-business-story.md` 11). Reels keep only the short 0.3 to 1 s drop-out (section 6); a story Reel may make that one drop-out a 0.5 to 1 s black-and-silence beat after its hard moment, once.
 - Long YouTube: change track at chapter changes; one loop for 12 minutes tires the ear [reported].
 
 ### 7.2 Cutting picture on bars and phrases
@@ -306,7 +339,7 @@ Most important legal part of A21. Decide the licence route in V2, **before** cho
 - *Creative Commons*: CC0 = anything; CC BY = credit required; CC BY-NC = no commercial use, and a business video is commercial.
 - *Content ID claim* is not a *copyright strike*. A claim takes revenue, blocks or mutes; a strike is a takedown (three end a channel). Licensed music can still be claimed; disputes take up to 30 days.
 
-**Myths, all false for business use:** "15 seconds is fine", "credit makes it legal", "I bought the song", "it's in Instagram's library so my business can use it". India has narrow fair dealing (Copyright Act s.52), not US-style fair use; brand promotion is not covered [established].
+**Myths, all false for business use:** "15 seconds is fine", "credit makes it legal", "I bought the song", "it's in Instagram's library so my business can use it", "short bits of music from YouTube don't get flagged on Instagram" (one editor's experience at most; detection is not permission, and a notice can come later). India has narrow fair dealing (Copyright Act s.52), not US-style fair use; brand promotion is not covered [established].
 
 ### 9.2 Indian cases [reported, 2026]
 
@@ -316,6 +349,12 @@ Most important legal part of A21. Decide the licence route in V2, **before** cho
 - Labels (T-Series, Saregama, Sony, Zee, Tips) send notices to brands and agencies.
 
 **Rule:** never use Bollywood, film or label songs, or Instagram's personal music library, in business promotion. Tell the owner in one simple line why: an Indian court has already stopped a brand from doing this (an interim order in Dec 2026, case still open), and one notice can cost more than years of licensed music. If the owner insists on a film song, the legal route is a commercial licence (for example Hoopr, India) [reported, 2025; to verify].
+
+**Also do not:**
+- strip the vocals or dialogue out of a film song or film scene with an AI stem tool to use the music underneath: the music is still the label's copyright;
+- cut film or TV clips into the video as B-roll (`filmmaking-broll.md` 3).
+
+To borrow the shared feeling of a famous film, recreate it with the owner's footage and a licensed cue of a similar mood.
 
 ### 9.3 Meta Sound Collection: only on Meta
 

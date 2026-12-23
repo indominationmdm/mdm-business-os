@@ -40,7 +40,7 @@ The HQ file `founder-story.md` holds a facts timeline: before the business, the 
 | 5. The cost (Take) | Often missing | What was risked or lost |
 | 6. The turning point | Turning point | A decision or event the viewer can picture |
 | 7. The proof | Today | Real results shown: documents, photos, footage |
-| 8. Change, mission and invitation | What drives them | Who they became; what they do now and for whom; a soft next step |
+| 8. Change, mission and invitation | What drives them | Who they became; what they do now and for whom; the viewer's turn (what the viewer can take from it, in the owner's own words, `story-for-edit.md` 2.7); a soft next step |
 
 Owners skip the **cost** and the **change** (Story Circle "Take" and "Change"), which make the story credible. Empty beats become gap questions at V2 or a pickup recording.
 
@@ -70,10 +70,11 @@ Rules:
 
 `story-for-edit.md` 3.4; `attention-emotion.md` 3.
 
-1. Never open with name and founding year. Open in tension or on the most striking true line (the lowest point teased, then told in order).
+1. Never open with name and founding year, nor with the win already announced. Open in tension or on the most striking true line (the lowest point teased, then told in order), starting straight at the conflict (`story-for-edit.md` 3.4).
 2. Soft or no music on the hook; no logo sting.
 3. Bookends (first shop, today's shop) only with real footage.
 4. On YouTube the first 30 s also show why the story matters to the viewer.
+5. Options where true and the owner agrees: the outlier-fact line (an age or an unusual start) and the photo-stack opener of the owner's real photos (`attention-emotion.md` 4, hook types 7 and 8).
 
 ## 5. Pace and cut rhythm
 
@@ -108,8 +109,8 @@ Rules:
 - **Music swells after the emotional line, never before it.** Claude checks each music peak's time sits after its line.
 - **Earned stillness** (from Hayden Hillier-Smith's teaching: restraint makes the serious moment land). At the **single most serious moment** of the film (the loss, the near-shutdown, the parent's sacrifice), strip everything away:
   1. Marked at V2 as the "stillness bite" in the breakdown, and the owner approves it. **At most once per film**; if no moment is that serious, there is none.
-  2. Music fades out about 1 to 2 s before the bite (`afade=t=out`), never cut off mid-phrase; room tone only under it; no SFX.
-  3. Picture: one steady shot of the face, no jump cuts, no punch-ins, no B-roll unless the line names a single real photo; the emotion hold applies at its end.
+  2. Music fades out about 1 to 2 s before the bite (`afade=t=out`), never cut off mid-phrase; room tone only under it (full silence only in the black variant of step 3); no SFX.
+  3. Picture: one steady shot of the face, no jump cuts, no punch-ins, no B-roll unless the line names a single real photo; the emotion hold applies at its end. **Or black and silence** (from Saif's teaching): when the moment is sudden (an accident, a death, a shutdown), cut to black with full silence for about 1 to 2 s right after it, then back to the face; the raw sound of the moment may rise for a beat just before the cut (`sound.md` 6.1 and 7.1). Still the one stillness of the film, and the only place true digital silence is allowed.
   4. Captions switch to a plain, static style for that span (a separate ASS style, no fade, no highlight).
   5. Music returns after it, softly, often on the turn that follows; that return is what makes the stillness feel earned.
   6. **By video type:** the stillness belongs to the full founder film. Its teaser and fast cut-downs follow the trailer rule of no dead air (section 11) and never use the stillness span as a gap.

@@ -54,7 +54,7 @@ Scale by percentage for 1 to 3 minutes (`story-for-edit.md` 2.1):
 
 Rules:
 1. Proof in the final third, shown visually (real customers, results, the busy counter, the finished work).
-2. End on a human moment or the controlling idea, then a brief logo and the next step.
+2. End on a human moment or the controlling idea, then a brief logo and the next step. The controlling idea may be turned toward the viewer (the viewer's turn, `story-for-edit.md` 2.7) when someone in the footage really says it.
 3. In a customer-hero film the owner talks no more than about 40% of the running time.
 4. Customer lines are their own: guiding questions are fine; writing lines for customers is not.
 5. A visual bookend (the shutter opening at the start and closing at the end) needs real footage.
