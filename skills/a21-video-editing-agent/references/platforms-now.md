@@ -146,7 +146,7 @@ Output: a one-page, dated "what's working now" brief with sources and a confiden
 
 **Step 2. Niche scan.**
 1. List 10 to 20 accounts: 5 local competitors (the owner names them; confirm with Google Maps or Justdial), 5 national leaders, 5 creators the ICP follows.
-2. Pull public data from the last 60 to 90 days with Apify, **only after the owner says yes to the estimated cost** on their own Apify account. Free-tier list prices, checked 23 Dec 2026 [reported; prices change]:
+2. Pull public data from the last 60 to 90 days with Apify on the owner's own account. A run that fits inside the account's free monthly credit, with a spend cap set on the run, goes ahead unasked and its cost is reported (Hemant's rule, 2026-12-25); **a run beyond the free credit only after the owner says yes to the estimated cost**. Free-tier list prices, checked 23 Dec 2026 [reported; prices change]:
 
 | Need | Actor | Price |
 |---|---|---|
@@ -155,6 +155,8 @@ Output: a one-page, dated "what's working now" brief with sources and a confiden
 | Reels by keyword, no login | `data-slayer/instagram-search-reels` | $0.0025 per result |
 | Hashtag posts | `apify/instagram-hashtag-scraper` | $0.0026 per result (lower rating; check quality) |
 | Reel transcripts and first-3-second hook | `tubetext/instagram-reels-transcript` | $0.01 per reel |
+| Reels by keyword with a minimum-plays and age filter, creator follower counts (the Trend Watch niche scan) | `deepmine/instagram-reels-search` | about $0.00065 per reel (checked 24 Dec 2026) |
+| Scene-by-scene description of a reel (picture, text, sound) plus transcript | `steadyfetch/instagram-reel-transcript-scraper` with `describeVideo` | about $0.015 per transcript + $0.03 per description; free plan about 5 described reels a day (checked 24 Dec 2026) |
 | YouTube Shorts of channels | `streamers/youtube-shorts-scraper` | $0.004 per Short |
 | YouTube videos, search, channels | `streamers/youtube-scraper` | $0.004 per video |
 | YouTube channel video lists | `grow_media/youtube-channel-video-scraper` | $0.0005 per result |
@@ -189,9 +191,11 @@ Output: a one-page, dated "what's working now" brief with sources and a confiden
 2. Meta v. Bright Data (US, Jan 2024) found logged-off scraping of public data did not breach Meta's terms; it is fact-specific, not a global licence [reported; appeal status to verify].
 3. Analysis only: never re-upload competitor videos, covers or audio (also triggers originality penalties and Content Protection).
 4. Collect no private individuals' personal data beyond what the analysis needs; India's DPDP Act 2023 applies to personal data [established law; application to public social data to verify].
-5. Small runs. **No paid run without the owner's yes on the estimated cost.**
+5. Small runs, each with a spend cap. **No run beyond the free monthly credit without the owner's yes on the estimated cost.**
 
 ### 7.1 The business's reference library (files in the Studio, notes in the kit; built once, refreshed with each Trend Pulse)
+
+This library is for this business's ICP. Reels useful across businesses also get a note in the common Reel Style Library (`~/Movies/MDM Video Studio/00 Common/Reel Style Library/<family>/`, `style-library/README.md`), and dated niche scans go to `00 Common/Trend Watch/scans/`.
 
 A per-business set of 5 to 10 reference reels the owner likes or the niche scan shows working, analysed so every plan starts from what fits this ICP. The files and links sit in the Studio's `01 Reference Library/` (its subfolders by what the owner liked, and `links.md`, `workflow-tools.md` 4); the analysis is kept in the HQ kit's `07 Projects/A21 Video kit/references/reference-notes.md`. The owner may drop a file or add a link row at any time; the drop-in check at the start of each sitting finds it and offers the analysis (`workflow-tools.md` 4.3). **Analysis only, after the owner's yes:** no footage, music, text, covers or exact structure of another creator is reused, and no reference is used as a template.
 
