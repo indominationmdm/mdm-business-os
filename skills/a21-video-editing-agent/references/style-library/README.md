@@ -17,11 +17,13 @@ Built 2026-12-25 with Hemant Vyas from six public sources, five YouTube editors'
 | `niche-presets.md` | Where to start by niche and goal, and the talking-head ladder. A starting point only |
 | `decision-process.md` | The seven steps from raw video to final, with the scored style decision and the three-layer self-check |
 | `reel-note-template.md` | One note per reference reel |
+| `owner-styles.md` | Style codes A to M from Hemant's study of 19 reels he likes: the shared DNA, the premium agency layer, what each code needs from the footage, build notes. The owner can order "Style A mein edit karo" |
 
 **2. The growing part (on the owner's computer, shared by all their businesses):** `~/Movies/MDM Video Studio/00 Common/` (Windows `%USERPROFILE%\Videos\MDM Video Studio\00 Common\`), next to the per-business Studios:
 - `Reel Style Library/<NN Family>/`: reference reel notes, one per reel (from `reel-note-template.md`), filed by family. `00 Hybrid - New/` holds mixes and new styles A21 or the owner write up.
 - `Trend Watch/scans/`: A21's dated niche scans (`YYYY-MM-DD <niche>.md`). Older than 60 days = stale; run a new one before relying on it.
 - `Trend Watch/owner-picks/`: reels the owner likes (links or notes). A21 files each into the right family folder with a reel note at the next drop-in check.
+- `Trend Watch/owner-favourite-creators.md`: creators the owner rates highest, scanned first in a niche scan.
 - `Trend Watch/trend-log.md`: short-lived formats (Stomp to Reveal, World Stop, Color Walk…) with the date first seen and the date last checked alive.
 
 A21 creates these empty folders at its first video on a computer, with the owner's yes, never moving the owner's files. A business's own references for its ICP stay where they were (`platforms-now.md` 7.1); the common library is across businesses.

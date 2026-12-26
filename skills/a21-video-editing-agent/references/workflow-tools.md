@@ -325,6 +325,8 @@ Prices checked 23 Dec 2026 unless marked. INR approx at about ₹92 per US$, **e
 | 7 | **Submagic** (optional) | Starter ₹799/mo, Pro ₹1,999/mo | Fast trendy animated captions, API minutes | A21 can do the same free with ASS or Remotion |
 | 8 | **Frame.io Pro** (optional) | $15/member/month (about ₹1,380) | Frame-accurate comments on a version stack | Only with several reviewers or agency clients |
 
+Which tool is best for which job, the four routes (local, connector, browser tool with the owner's sign-in, owner's phone app) and the Resource Hunt for researched inserts: `resources-and-tools.md`.
+
 ### 6.3 Already connected (use per job, owner's yes and a cost quote first)
 | Connector | Use in A21 |
 |---|---|
