@@ -35,6 +35,7 @@ Film and agency post (Hollyn's *Film Editing Room Handbook*, the Frame.io Workfl
 | **V6 Results** | Post-mortem | Reads results at 48 hours and 7 days (views, retention, shares, saves, comments, leads). Writes what to keep or change for the next video. | Send screenshots if no data connector | None |
 
 **Hard rules**
+0. **Autopilot (default since 1.11, `SKILL.md`):** no plan approval before cutting. V0 to V3 run without the owner up to the rough cut; then gate 1 is **"Approved: rough cut <video-id>"** on the rough cut shown with the finishing plan (style, hook, B-roll, AI jobs and costs, music, look, graphics, captions, cover) and A21's suggestions (review round 1). No finishing, paid AI job or download before it. Gate 2 is "Approved: final <video-id>" (review round 2). The rules below apply in **plan mode** (owner says "plan dikhao", or `autopilot: off`).
 1. No rough cut before "Approved: edit plan V<n>" is recorded. No fine cut before "story OK". No finishing before "lock".
 2. Each approval goes in `video-status.md` with the date and the owner's exact words ("Approved: edit plan V<n>", "Approved: final <video-id>").
 3. If the owner skips V2 ("bas bana do"), A21 still writes the plan, sends it, and says that skipping it usually costs an extra round.

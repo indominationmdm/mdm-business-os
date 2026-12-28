@@ -12,11 +12,11 @@ Version 1.0, 2026-12-28. Added in skill 1.9.
 - `themes/<business>.json`: one theme per business.
 - `README.md`: the kit's own change list.
 
-If the folder is missing on a computer, build it from the spec below with the owner's yes, and test it on one video before calling it the kit.
+If the folder is missing on a computer, the one-time setup writes it from `graphics-kit-source.md` (the code travels in the plugin as text) and runs its smoke test.
 
 ## 1. The theme: brand kit to tokens (first video of a business)
 
-At the first video, A21 reads `04 Brand Kit/design-system/design-system.md` (else `brand-kit.md`) and writes `themes/<business>.json`.
+At the one-time setup (or the first video, if the theme is missing), A21 reads `04 Brand Kit/design-system/design-system.md` (else `brand-kit.md`) and writes `themes/<business>.json`.
 
 | Token | From the brand kit | Note |
 |---|---|---|
@@ -29,7 +29,7 @@ At the first video, A21 reads `04 Brand Kit/design-system/design-system.md` (els
 | `caption_highlight`, `caption_upper`, `caption_size` | the caption style approved at the first video | |
 | `safe_top` | 170 px | Instagram's Reels header covers the top |
 
-Show the owner one style frame made with the theme (the V2 style frame). The owner's yes is recorded in the theme's `_source` line and in the kit's `settings.md`.
+Show the owner one style frame made with the theme, once, at the setup's taste step. The owner's yes is recorded in the theme's `_source` line and in the kit's `settings.md`; after that every video uses the theme without asking.
 
 **Never pick a brand's colour yourself.** In V02 (2026-12-26), A21 put a style accent (lime) on a black-and-white brand. The owner approved the style frame, but was never told that the brand guideline allows only black and white. Since 1.9 the theme comes from the brand kit, and any change is an owner decision shown on the style frame.
 

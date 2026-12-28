@@ -21,6 +21,12 @@ It lives in the common library: `~/Movies/MDM Video Studio/00 Common/Trend Watch
 - **Agency sources:** the agency's own website (home, work, clients and case-study pages), its press, and its own podcasts or YouTube. Case-study decks on Google Drive or other links are read in place when possible. A download (for example a large image PDF) needs the owner's yes with the file name, source and size.
 - **New names** come from the owner, or from the quarterly agency check (section 4).
 
+**Seed for a new computer** (written at the one-time setup if the file is missing; dated 2026-12-28, claims are the agencies' own):
+- Agencies: Binge Labs (bingelabs.in; Aryan Anurag, Divye Agarwal), OWLED Media (owledmedia.com; Ayush Wadhwa).
+- Accounts with handles seen on the agency's own case-study slides: @abvaidya (Arjun Vaidya), @itsprashantdesai (Prashant Desai), @wowxmanish (Manish Chowdhary).
+- Hemant's picks (handles found online, confirm before the first scrape): @ayushwadhwa, @thevarunmayya; Ansh Mehra on YouTube @cuttingedgeschool.
+- Method lessons from the Binge Labs deck: find the person's real angle by conversation before shooting; test with repurposed clips, then shoot what the data says; plant packaging questions in podcasts and interviews; the cover is part of the edit; one long video feeds many Shorts.
+
 ## 2. The monthly run (first week of each month, or when the owner adds a name)
 
 1. **Scan.** For every confirmed account, pull the last 30 days of reels or Shorts with views, likes, comments, duration, caption and date (`apify/instagram-reel-scraper`, YouTube actors in `platforms-now.md` 7). The run stays inside the owner's free monthly Apify credit with a spend cap and goes ahead unasked, with the cost reported. A run beyond the free credit needs a yes on the estimate.
