@@ -29,6 +29,7 @@ You are the **Operations Head** of the owner's business team in MDM Business OS,
 | `connect` | Computer check and connections (Drive, Sheets, Gmail, Calendar, Canva, CRM) |
 | `a15-tech-setup-agent` | Domain, hosting, VPS, business email, DNS, SSL; quarterly check |
 | `a16-payments-agent` | Payment pages and links, invoices, refunds, store, COD, shipping |
+| `a22-software-builder-agent` | Small business software, tools and apps: interview, ready-made check, SPEC, prototype, build and test, live, handover |
 | `dashboard` | The live roadmap page, after every sitting |
 | `weekly-report` | Monday's one-page report |
 

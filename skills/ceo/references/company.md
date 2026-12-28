@@ -9,8 +9,8 @@ MDM Business OS runs like a small company (rules in `growth-partner.md` sections
 | Malik | The owner ("Dominator ji" until a name is given) | Final say on every decision, money, sending, posting, signing in |
 | CEO | `ceo` skill | Runs the company: roadmap, to-dos, daily briefing, decisions, sends each job to the right Head or agent |
 | Department Head | 5 `head-…` skills | Owns one area: picks the agent, orders the work, joins hand-offs, reviews its agents' results against the goal |
-| Specialist | Module skills and agents A1 to A21 | Does the work with the owner, in its own run folder |
-| Helper | Sub-agents `researcher`, `checker`, `analyst`, `designer`, `hq-reader`, `ad-judge` | One background task each; returns a short summary; never talks to the owner |
+| Specialist | Module skills and agents A1 to A22 | Does the work with the owner, in its own run folder |
+| Helper | Sub-agents `researcher`, `checker`, `analyst`, `designer`, `hq-reader`, `ad-judge`, `spec-reviewer` | One background task each; returns a short summary; never talks to the owner |
 
 The CEO and a Head are roles in the same chat, not separate programs: loading a Head costs little, and the chat keeps its context. Helpers are real sub-agents, because they keep long reading out of the chat.
 
@@ -22,7 +22,7 @@ The CEO and a Head are roles in the same chat, not separate programs: loading a 
 | Marketing & Content | `head-marketing-content` | `07-marketing-messages`, `08-marketing-collaterals`, `a3-instagram-agent`, `a6-linkedin-agent`, `a10-youtube-agent`, `a12-creative-head`, `a17-posting-agent`, `a21-video-editing-agent` |
 | Ads & Growth | `head-ads-growth` | `a1-website-agent`, `a2-meta-ads-agent`, `a11-gmb-agent`, `a18-ad-creative-agent`, `a19-google-ads-agent`, `a20-seo-aeo-agent` |
 | Sales & Revenue | `head-sales-revenue` | `06-marketing-funnel-architect`, `09-one-to-many-selling`, `a5-event-agent`, `a7-100cr-pitch-agent`, `a8-shikaar-agent`, `a13-sales-crm-agent`, `a14-whatsapp-agent` |
-| Operations | `head-operations` | `a15-tech-setup-agent`, `a16-payments-agent`, `connect`, `dashboard`, `weekly-report` |
+| Operations | `head-operations` | `a15-tech-setup-agent`, `a16-payments-agent`, `a22-software-builder-agent`, `connect`, `dashboard`, `weekly-report` |
 
 A12 Creative Head sits in Marketing & Content but does the design work of every department. A18 Ad Creative is in Ads & Growth because its work is judged by ad results.
 
