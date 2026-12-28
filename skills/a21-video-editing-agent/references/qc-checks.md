@@ -155,6 +155,15 @@ The owner (or their editor) does these on their own phone and answers in one num
 | 9.5 | Colour | 50% and 100% brightness, indoors and daylight (ideally also a mid-range Android) | Faces natural; nothing too dark, orange, pink or grey. Never approved on a MacBook screen |
 | 9.6 | Words and numbers | Read every name, price and number on screen | All correct |
 
+## 9a. Checks added in 1.9 (from V01 and V02)
+
+- **Sync after every re-render (V4, V5).** Lip sync is checked at the start, middle and end of every new render, not only the first one. After a cut inside the timeline (a removed pause), also check 2 s after the cut. Picture and sound are cut together in one command.
+- **Brand theme (V4).** Colours and fonts on screen match the business theme (`graphics-kit.md` 1). Any colour not in the theme is either approved by the owner or removed.
+- **Graphics kit rules (V4).** Nothing above 170 px; no card empty for more than 0.5 s; no caption repeating a heading on screen; zoomed frames of small graphic details (rings, labels) checked, not only the frame sheet.
+- **Industry rules line (V4, V5).** Everything on the business's row in `industry-playbooks.md` is on screen where required (for example the RERA number, the mutual fund warning) and nothing it forbids appears.
+- **Cover (V5).** 3 to 5 cover options made and one picked (`versions-and-formats.md` 6). A Reel without a cover pick is not delivered.
+- **Versions (V5).** Each version passes the technical and caption checks in its own ratio.
+
 ## 10. The edit-critic pass (after each review-copy render, V3 and V4)
 
 The checker sub-agent checks claims, consent and policy. The edit critic is a **second, separate** check of the cut itself, so Claude does not mark its own work. Method from the open-source video-use skill, in our words.

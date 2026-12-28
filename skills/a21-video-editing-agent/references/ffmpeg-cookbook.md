@@ -215,6 +215,9 @@ Render one frame of the planned look (caption style, lower third, logo) over a r
 ## 4. V3: prepare sources, then cut
 
 ### 4.0 Rules for every command in sections 4 to 7
+
+- **zsh trap (macOS default shell):** inside a double-quoted filter, `$A:e`, `$A:r`, `$A:h` and `$A:t` are zsh modifiers, so `trim=start_frame=$A:end_frame=$B` breaks (`$A:e` becomes "extension of A"). Always write `${A}` in filter strings.
+- **Cut inside a finished timeline** (removing a pause after graphics and mix are done): cut picture and sound in one command with `trim`/`atrim` + `concat`, add 12 ms audio fades at the joint, and place the cut where the music is silent or on a hit so it does not jump.
 - **Streams mapped explicitly** when a source has more than one audio track (iPhone, 2.1): `-map 0:v:0 -map 0:a:<index from ffprobe>`, and `[0:a:<index>]` inside filter graphs. Without it FFmpeg picks one track by its own rules, which may be the wrong mic.
 - **Generation loss.** Each lossy re-encode softens the picture. Either keep intermediates lossless or mezzanine, `-c:v libx264 -crf 0 -preset ultrafast` or `-c:v prores_ks -profile:v 3` (ProRes 422 HQ, in `.mov`), or skip intermediates and make **one final render from the edit list** from the sources (4.5). Lossless and ProRes files are large (ProRes 422 HQ at 1080p is roughly 1.5 to 2 GB per minute, at 4K about four times that [reported]): check free space first (2.0) and move them to the Bin (as one listed batch, after the owner's yes) after V5.
 - **Intermediates use `-preset medium`**; `slow` only on the final export.

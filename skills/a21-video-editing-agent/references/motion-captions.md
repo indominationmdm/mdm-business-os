@@ -117,6 +117,12 @@ Notes:
 - Caption the speech as spoken. Do not turn Hinglish speech into formal Hindi.
 - Netflix writes English words in Devanagari (वेरी सॉरी); that is formal subtitling, not social style.
 
+**Regional languages (skill 1.9).** When the ICP speaks Gujarati, Marathi, Punjabi, Bengali, Tamil, Telugu, Kannada or Malayalam, caption in that language and its own script, unless the ICP types it in Roman.
+- **Transcription:** Whisper large-v3 handles these less well than Hindi. Check a sample, and for weak results suggest Sarvam or AI4Bharat models (online, owner's yes, never for patients or children). Always proofread with the owner or a native speaker before the final.
+- **Fonts:** a licensed font with the script's glyphs, glyph-checked like Devanagari (section 9.1). For example, the Noto Sans families (OFL): Gujarati, Gurmukhi, Bengali, Tamil, Telugu, Kannada, Malayalam. Mukta covers Devanagari and Latin only. The font goes into the business theme (`graphics-kit.md`).
+- **Word groups:** these scripts render wider; drop to 1 or 2 words per group and check line breaks against the safe zone.
+- **Mixed audiences:** burn one language in; give the other as an SRT on YouTube. Never two burned languages.
+
 ---
 
 ## 4. Devanagari rendering: ASS + libass + HarfBuzz

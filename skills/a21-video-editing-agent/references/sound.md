@@ -381,6 +381,14 @@ To borrow the shared feeling of a famous film, recreate it with the owner's foot
 - Use Epidemic's stems, cutdowns and BPM data; register each business's YouTube and Instagram channels with Epidemic.
 - Keep the download licence/certificate for each track.
 
+**The Epidemic Sound connector (direct, since Dec 2026; skill 1.9).** When the connector is on, it replaces the Higgsfield route for Epidemic music:
+- `SearchRecordings`: search by term, mood, BPM, duration, vocal type (use `NO_VOCALS` under speech). Its preview link lets the owner hear a shortlist before anything is downloaded.
+- `EditRecording` (with `PollEditRecordingJob` and `DownloadRecordingEdit`): makes a version of a track at an exact length, up to 5 minutes. It can keep a chosen region at a chosen time (`requiredRegionsAtOffsets`), for example the drop landing on the reveal, and can make a loopable version. Use it instead of hand-cutting loops when one track carries a section.
+- `DownloadRecording`: the full mix or one stem (bass, drums, instruments, melody). Stems let the music thin out under dense speech.
+- `SearchSoundEffects` and `DownloadSoundEffect` for SFX.
+- Downloads follow the usual rule: the tracks named in the approved V2 sound plan may be downloaded; anything else needs a yes. Keep the `ES_` file name. Each item gets a `music-licences.csv` row with its Epidemic id and the plan name.
+- The plan terms above still decide what is allowed (Creator: own channels, no ads).
+
 ### 9.6 Free sources and their limits
 
 | Source | Limit |

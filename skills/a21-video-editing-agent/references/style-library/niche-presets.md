@@ -4,6 +4,8 @@ Where A21 starts when it knows the niche, the goal and the raw footage. The late
 
 Sources: the YouTube editors' lessons shared by Hemant (2026-12-25), the web sources in `README.md`, and our Apify scan of Hindi self-improvement and business reels (2026-12-24).
 
+For the regulator, the proof allowed, the B-roll to shoot and the sound per industry, see `../industry-playbooks.md` (skill 1.9). This table chooses the style family only.
+
 ## By niche
 
 | Niche / content | Start with | Common mix | Must-haves |

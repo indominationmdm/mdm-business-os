@@ -79,7 +79,9 @@ The B-roll map shows each researched insert with its tag, source and licence bas
 | Changing a shot's background, weather, light (L style) | Magnific `video_modify`, `video_relight` | Higgsfield; InVideo or Runway (browser, paid plan for commercial use) | Only when AI change is the point or the shot is `feeling` |
 | Upscale, old photo repair | Magnific upscale | Real-ESRGAN local (`workflow-tools.md` 6.6) | |
 | Voice clean-up | FFmpeg chain, then Magnific `audio_clean_speech` | Adobe Podcast Enhance (browser) [to verify terms] | Local first |
-| Music and SFX | Epidemic Sound (owner's plan) | Magnific or Higgsfield SFX; Meta in-app audio by the owner | Licence recorded |
+| Music and SFX | Epidemic Sound connector (search, exact-length edit, stems; `sound.md` 9.5) | Epidemic via Higgsfield; Magnific or Higgsfield SFX; Meta in-app audio by the owner | Licence recorded |
+| Motion graphics and captions | HyperFrames with the shared Graphics Kit and the business theme (`graphics-kit.md`) | FFmpeg + ASS for plain captions; Remotion by its licence | Kit tested; theme from the brand kit |
+| Ad versions and other ratios | FFmpeg reframing plus a HyperFrames project per ratio (`versions-and-formats.md`) | Magnific `design_auto_resize` for stills | Never a squeezed copy |
 | Stock footage and images | Magnific `stock_search`, Pexels | Pixabay, Mixkit | Licence per item |
 | Long video to short clips | A21's transcript method (`story-for-edit.md`) | HeyGen AI clipping or Opus Clip as a second opinion | The story choice stays A21's |
 | Research inserts | Web search and page reading; Chrome screenshots | Apify (public social data) | Section 1 |
