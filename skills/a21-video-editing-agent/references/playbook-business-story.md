@@ -30,13 +30,13 @@ The one-stop sheet for a film about the business itself: its people, its custome
 
 | Structure | Shape | Best for |
 |---|---|---|
-| Customer-hero | The customer's problem in their words, meets the business, a 2 to 4 step plan, the change, the invitation | Services, clinics within the rules (see the health note in section 13), B2B, education |
+| Customer-hero | The customer's problem in their words, meets the business, a 2 to 4 step plan, the change, the invitation | Services, clinics within the rules (`industry-playbooks.md` 2.1), B2B, education |
 | Craft film | Sensory process (hands, materials, sounds), the people, why they care, the result in a customer's hands | Makers, food, textiles, factories |
 | Values or why film | A belief, where it came from, how it shows daily, the invitation | Value-led brands |
 | Mosaic | 4 to 8 short voices (owner, staff, customers) building one theme, ending on the owner's line | Community, family businesses, teams |
 | Day in the life | Open, work, close | Shops, restaurants, workshops |
 
-Write the **controlling idea** first: one sentence stating what the film means. The owner approves it at V2, before cutting.
+Write the **controlling idea** first: one sentence stating what the film means. A21 writes it from the footage and the HQ before cutting, and states it at the top of Approval 1.
 
 ### 3.2 Timings for a 2-minute film
 
@@ -98,7 +98,7 @@ Rules:
 - **SFX:** real Foley and ambience (the pour, the stitch, the machine, the shutter) make the work feel touchable; few designed SFX. Sync each sound on the frame of its event. Indian-sounding ambience, never foreign sirens.
 - A 1 to 3 s **sonic logo** with the end card if the brand has one (decided once in the brand kit).
 - **No stillness bite by default.** A brand film rides on its music; only when it carries one genuinely serious moment may it use the founder-story stillness method once (`playbook-founder-story.md` 7). Its teaser never does.
-- **Loudness:** −14 LUFS integrated, true peak at or below −1.5 dBTP; the social version −14 to −12.
+- **Loudness:** −14 LUFS integrated, true peak at or below −1.5 dBTP, the social version too (targets: `sound.md` 4.1).
 
 ## 8. Colour look
 
@@ -124,6 +124,8 @@ Rules:
 
 `ffmpeg-cookbook.md` 7.1.
 
+**Default = master + cover.** The other rows are made only if `settings.md` (`versions`) or a request turns them on; ads = the ratios A18 asks for.
+
 | Deliverable | Spec | Suffix |
 |---|---|---|
 | Master (website, YouTube, events) | 1 to 3 min, 1920×1080 or 4K, YouTube long settings, SRT | `_YT169` |
@@ -136,6 +138,8 @@ Shoot 4K horizontal with room for a vertical crop, or shoot both orientations, w
 
 ## 11. Cut-downs
 
+Each cut-down below is made only if `settings.md` or a request turns it on (default = master + cover); otherwise the best one may be one of the suggestions at Approval 1.
+
 - 15 to 30 s ad versions (hook plus proof plus next step) for A18 and A2.
 - **The trailer-style teaser (20 to 40 s).** From Binny Padda's teaching on Hindi film trailers and the practice of Indian trailer editors [own, interviews], in our words:
   1. **Sound bed first.** Choose the track from the film's emotion map and the kit's mood library, then lay the voice: one **punch line** (the most quotable 4 to 10 words, said by the owner or a consenting customer, repeatable by viewers) and two supporting lines, all from the film's transcript, ducked under the music (`sound.md` 5).
@@ -143,7 +147,7 @@ Shoot 4K horizontal with room for a vertical crop, or shoot both orientations, w
   3. **Show the people and the promise, hide the turn.** The teaser shows who and why; the turning point, the big reveal or the result stays for the film. It is never a mini version of the film.
   4. **Honesty check:** every shot and line in the teaser exists in the film with the same meaning; the teaser promises nothing the film or the business does not deliver (a misleading trailer is also an ASCI and consumer-law risk). Lines keep their meaning; no new joins.
   5. **Rhythm match:** the teaser's mood and cut feel match the film's; compare the scene-detect cut rate and the track's tempo with the film's. A calm film gets a calm teaser.
-  6. Make 2 to 3 opening variants at low resolution for the owner's pick when the teaser is reviewed, not on the V2 screen (`story-for-edit.md` 1, creative alternatives).
+  6. A21 weighs 2 to 3 openings and picks one, with one line of why, shown when the teaser is reviewed (`story-for-edit.md` 1, creative alternatives). Opening variants only in plan mode or when `settings.md` turns them on.
 - One Reel per customer voice or per process (a craft film yields several "how it's made" Reels).
 - A 6 to 10 s process loop for the website header or Google Business profile, without text so it can be reused.
 - Stills from the best frames for A1 and A11.
@@ -161,11 +165,11 @@ Shoot 4K horizontal with room for a vertical crop, or shoot both orientations, w
 | Different phones for different people | Normalise, then match to the hero shot |
 | Pixabay or stock clips with visible logos | Swap them; Pixabay content showing recognisable logos is not for commercial use |
 | Owner asks for stock skylines and laptops to look "corporate" | Real footage first; ten real seconds of the shop builds more trust than stock polish |
-| Loud shop music under interviews | `separate_stems` or AI cleanup with the owner's yes; next time turn the music off for the take |
+| Loud shop music under interviews | `separate_stems` or AI cleanup within the settings.md AI budget, listed in the finishing plan; next time turn the music off for the take |
 
-## 13. What the owner approves at V2
+## 13. Plan mode only: the V2 screen
 
-**What the owner sees.** The owner gets **one screen**, not the plan file: the hook frames, the style frame, the joins-and-numbers list (every flagged join with its original words, every number, price, name and claim to confirm), and **at most 3 yes/no decisions**, each with A21's recommendation. The full plan below stays in `edit-plan-V<n>.md` for A21 and anyone who wants the detail; the owner's reply to the one screen is the approval.
+On autopilot the same items appear in Approval 1 (SKILL.md). The plan-mode screen (only on "plan dikhao" or `autopilot: off`) is described in `stages.md` V2; for a business story it covers:
 
 1. The structure and the **controlling idea** (one sentence).
 2. The voices: who speaks, with a **consent line for every identifiable customer and staff member**.
@@ -174,9 +178,9 @@ Shoot 4K horizontal with room for a vertical crop, or shoot both orientations, w
 5. The B-roll map, including the proof section.
 6. The music direction, the real sounds to use, and the licence route (ads planned or not).
 7. The style frame: lower third, end card with the next step, look; the caption choice for the social version.
-8. The versions and cut-downs (master, social, ad variant, loops, product-page videos for an online shop).
+8. The versions and cut-downs (default = master + cover; social, ad variant, loops or product-page videos only if settings or a request turn them on).
 
-**Health businesses (clinics, physiotherapy, diagnostics, wellness).** The regulated-claims checker runs at V2 on the plan and **again at V5 on the final transcript and every on-screen text** (QC 1.11). For physiotherapy, the ASCI healthcare rules and the NCAHP Act 2021 apply: no claim outside the profession's scope. **No result or cure claims** ("100% theek", "dard hamesha ke liye khatam"), no guarantees, no before-and-after presented as a typical result. **No patient is shown** (face, voice, name, reports) **without written consent**, recorded in `05 Founder & Trust/proof.md`; patient footage never goes to any online tool (transcription, analysis, AI).
+**Health businesses (clinics, physiotherapy, diagnostics, wellness):** the rules and the regulated-claims checker are in `industry-playbooks.md` 2.1 (the single home).
 
 ## 14. Results at V6 (48 hours and 7 days)
 

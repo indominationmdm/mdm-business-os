@@ -17,18 +17,13 @@ Platforms publish **no** benchmarks. Every percentage target below is a starting
 **Why:** any change (a cut, motion, a loud sound, a new face, a word on screen) triggers an automatic "what was that?" response that pulls mental resources to the screen. Annie Lang's Limited Capacity Model (LC4MP) says viewers have a fixed pool of those resources. Changes keep attention up, but when content is already hard (numbers, new ideas) and the pace is also fast, viewers overload and remember less. Cuts within the same scene help memory; cuts to unrelated material cost more and can hurt memory of what was just said. [research: Lang 2000; Lang et al. 1993]
 
 **Rules:**
-1. A change every few seconds keeps attention, but the change can be small: a punch-in (at least 1.2x; at most about 1.25x from a 1080p source, up to 2x from 4K), a related B-roll insert, an on-screen word, a sound cue.
+1. A change every few seconds keeps attention, but the change can be small: a punch-in (limits in `editing-craft.md` 3.2), a related B-roll insert, an on-screen word, a sound cue.
 2. When the speaker gives the key idea, a number or an instruction: hold the shot, fewer graphics, one caption line.
 3. Prefer related cuts (same subject, new angle or size) over random stock. Every B-roll shot shows what is being said.
 4. One new stimulus per beat. Do not stack a new shot, a loud whoosh, big text and a zoom at once.
 5. Strongly negative, arousing content grabs attention early, then pushes viewers away if it stays intense.
 
-| Type | Visual change rhythm [reported, creator practice 2025 to 2026] |
-|---|---|
-| Reel/Short | about every 1.5 to 3 s in the first 10 s, then the content's own rhythm |
-| YouTube long | visual change every ~5 to 15 s on talking heads; a new idea or reveal every 30 to 90 s matters more |
-| Founder story | fewer cuts; 3 to 8 s holds on a face at emotional moments; over-cutting kills sincerity |
-| Business story | rhythm can follow the music; craft and product shots 2 to 4 s so the eye can read them |
+Pace targets by video type live in `editing-craft.md` 5.3 (the single home). With them: in founder stories over-cutting kills sincerity; in business stories craft and product shots hold long enough for the eye to read them.
 
 **Claude checks:** list cut times with scene detection; compute average shot length per 10-second window; compare with the transcript. Flag (a) stretches with no visual change longer than the type's target, (b) dense-information sentences sitting under fast cutting.
 
@@ -97,7 +92,7 @@ Creator targets (about 70 to 80% "viewed" on Shorts; 60 to 70% at 30 s on long; 
 4. **Pattern interrupt:** something unexpected for the niche, only if it connects to the point.
 5. **Proof-first:** show the outcome (customer reaction, finished product, the number), then go back.
 6. **Identity call-out:** name the viewer ("if you run a shop in a tier-2 city"). Strong for business owners, because relevance is their filter.
-7. **Outlier fact** (from Saif's teaching, in our words): the one true fact that makes this person's story unusual, often their age joined to a striking event or a late or early start. Age works because it is personal and everyone feels time passing [reported, one editor's experience; calibrate at V6]. An option, never a default: only when the fact is true and confirmed (QC 1.3), the owner is comfortable saying it on screen (age, illness and money are personal; ask), and it is not stretched to sound more dramatic than it was.
+7. **Outlier fact** (from Saif's teaching, in our words): the one true fact that makes this person's story unusual, often their age joined to a striking event or a late or early start. Age works because it is personal and everyone feels time passing [reported, one editor's experience; calibrate at V6]. An option, never a default: only when the fact is true and confirmed (QC 1.3), the owner is comfortable saying it on screen (age, illness and money are personal; the line goes on the Approval 1 confirm list), and it is not stretched to sound more dramatic than it was.
 8. **Photo-stack opener:** the owner's own real photos from then to now, faces lined up, a few frames each, cut as one burst under the first line (method and command in `editing-craft.md` 4.1). An option for founder and story Reels with real photos.
 
 On mute, the text hook must state the promise by about 2 s (QC 5.15); a photo-stack or outlier-fact opener still carries its 3 to 7 word text line inside the safe box.
@@ -125,12 +120,12 @@ The strongest openings combine visual, verbal and text, all saying the same prom
 
 After publishing: compare skip rate or viewed-vs-swiped with the channel's median.
 
-**Stop / Stay / Act** (from Alex's video-editing course, in our words): three plain words for the owner. **Stop:** does the opening stop the thumb (this section)? **Stay:** does every part earn the next second (section 5, 10.1)? **Act:** is there one clear ask, and does the video end right there? Three tests check them, on every cut, and at the first video also on the owner's last 3 to 5 reels (SKILL V1), so the owner sees their own pattern before the edit:
+**Stop / Stay / Act** (from Alex's video-editing course, in our words): three plain words for the owner. **Stop:** does the opening stop the thumb (this section)? **Stay:** does every part earn the next second (section 5, 10.1)? **Act:** is there one clear ask, and does the video end right there? Three tests check them on every cut. The owner's last 3 to 5 reels get the same three tests once, at the one-time setup (`one-time-setup.md` step 5.4), so the owner sees their own pattern:
 1. **Mute test:** with no sound, is the promise readable on screen by 2 s? (QC 5.15; the whole-video mute read is QC 5.11 and 9.1.)
 2. **Pause test:** stop on any frame of the contact sheet: what job is this picture doing? (QC 2.14, the One Job Rule in `filmmaking-broll.md` 3.)
 3. **Act test:** one ask only; on Reels and Shorts nothing after it but the planned end hold (QC 1.14).
 
-For the past-reels run the owner shares the files or screen recordings, with their yes; the files go to the Studio's `01 Reference Library/Reference Videos/` with the prefix `own_` (`workflow-tools.md` 4) and stay there as the owner's own; nothing is deleted. The result is a short list in `video-status.md` of what each test shows. No score.
+For the past-reels run at setup the owner shares the files or screen recordings; the files go to the Studio's `01 Reference Library/Reference Videos/` with the prefix `own_` (`workflow-tools.md` 4) and stay there as the owner's own; nothing is deleted. The result is a short list in `taste.md` of what each test shows. No score.
 
 **Myth:** "you have 3 seconds because attention spans are 8 seconds". The 3-second figure comes from how feeds count views and from swipe behaviour. People watch two-hour films; they skip irrelevant openings.
 
@@ -153,15 +148,15 @@ The retention graph shows the share still watching at each moment. Shapes: an ea
 
 **Before publishing (V4): predicted-dip list.** From the transcript: repeats, tangents, long setups, end-signals. From data: shots longer than the type's target with no change; loudness dips; silence gaps over ~0.7 s in talking heads.
 
-**After publishing (V6, 48 hours and 7 days): dip-to-transcript method.**
+**After publishing (V6, 48 hours and 7 days): dip-to-transcript method.** This is the single home for the method; other files point here.
 1. Ask the owner for: skip rate and retention chart (Reels), viewed vs swiped (Shorts), Intro % and retention graph (long), plus sends, saves, comments. Screenshots are fine.
 2. Read each dip and spike timestamp off the graph.
 3. Map it to the delivered edit's transcript line and to a frame at that time.
 4. Name the likely cause from the list above.
-5. Write one lesson per dip into the video's `results.md` and the kit's `lessons.md` (`07 Projects/A21 Video kit/`), and apply it in the next V2 plan.
+5. Write one lesson per dip into the video's `results.md` and the kit's `lessons.md` (`07 Projects/A21 Video kit/`), and apply it in the next video's plan (`edit-plan-V<n>.md`).
 6. Judge against the channel's own median, never internet benchmarks.
 
-**Shape → cause → fix (V6).** Name the shape first, then find its cause on the transcript line and the frame at that moment, then write the fix for the next V2 (`workflow-tools.md` 3.6):
+**Shape → cause → fix (V6).** Name the shape first, then find its cause on the transcript line and the frame at that moment, then write the fix for the next video's plan (`workflow-tools.md` 3.6):
 
 | Shape on the graph | Usual cause | Fix for the next video |
 |---|---|---|
@@ -169,7 +164,7 @@ The retention graph shows the share still watching at each moment. Shapes: an ea
 | **Middle drop** (a dip or a slide after the hook held) | Nothing new for too long (P/N stall, sameness, 10.1); the picture not matching the words; a tangent or a repeat | Cut or tighten the stretch; a picture with a job on the exact word (`filmmaking-broll.md` 3); a size, B-roll or music change with a reason; a re-hook before the predicted dip |
 | **Weak end** (watching holds but few saves, sends, comments or enquiries; or a drop just before the ask) | No ask, several asks, or the end signalled early ("to wrap up") | One ask inside the content, then end (QC 1.14); no sign-off |
 
-One graph is a hint, not a verdict. A fix becomes a dated rule in `lessons.md` when its cause is clear on the line, or when the same shape shows on two videos [calibrate]. The next V2 checks the plan against those rules.
+One graph is a hint, not a verdict. A fix becomes a dated rule in `lessons.md` when its cause is clear on the line, or when the same shape shows on two videos [calibrate]. The next video's plan is checked against those rules before the rough cut.
 
 ### Commands to test on first use
 
@@ -209,7 +204,7 @@ ffmpeg -ss 1 -i cut.mp4 -vf scale=270:-1 -frames:v 1 small_1s.png
 **Music's role.** Juslin and Västfjäll list mechanisms by which music moves people: reflex to loud or sudden sounds, rhythmic entrainment, learned associations, contagion, imagery, personal memories, and musical expectancy. [research] Practical rules:
 1. Tempo and mode set arousal and mood: fast and major for upbeat; slow, minor or sparse for reflective. A tendency, not a law. [established]
 2. Builds and drops placed on story beats work through expectancy.
-3. Known songs carry nostalgia, but licensing decides; use the Epidemic Sound library, and check the plan covers ads and client use before any ad use.
+3. Known songs carry nostalgia, but licensing decides: music only within the plan rules in `sound.md` 9.5.
 4. Music swells **after** the emotional line, never before it.
 5. A 0.5 to 1 s music drop before a key line is a strong interrupt.
 6. Duck music under speech (values in the sound reference).
@@ -274,7 +269,7 @@ Rules:
 6. Look real, not like an ad or a rumour: real faces, real place, the owner's name and city.
 7. Keep regional language and Hinglish; they signal "this is for us".
 
-**Claude checks:** write a one-line "why would someone send this?" answer tagged with one STEPPS lever; none means flag at V2. Run the 270 px downscale frame test and the out-of-context read (frames plus on-screen text only).
+**Claude checks:** write a one-line "why would someone send this?" answer tagged with one STEPPS lever; none means fix the plan before the rough cut, or raise it as a suggestion at Approval 1. Run the 270 px downscale frame test and the out-of-context read (frames plus on-screen text only).
 
 ---
 
@@ -283,14 +278,10 @@ Rules:
 **Evidence:** the well-known figures are old feed data: about 85% of Facebook feed videos watched without sound (c. 2016, secondary reports); a 2019 Verizon Media/Publicis survey found 69% of US consumers watch with sound off in public. Reels and Shorts are largely sound-on by design, but much viewing happens in public or late at night. [reported, older; current Indian share to verify] Captioned feed ads were reported to raise view time about 12%. [reported, older] Captions also help with noisy phone audio, accents, second-language viewers and deaf viewers.
 
 **Rules:**
-1. Captions on every Reel, Short and social cut, burned in (business stories included); SRT uploaded for YouTube long, and the YouTube or website master of a business story may stay clean with an SRT.
-2. Reels and Shorts: 1 to 4 words on screen at a time, one phrase; high contrast; inside the safe box. (Founder-story and 16:9 subtitle styles are in `motion-captions.md` 2.)
-3. Highlight the key word instead of animating every word.
-4. Reading speed: English and Roman Hinglish at or under 17 characters per second; Devanagari at or under 22 (standard subtitling guidance; Netflix Hindi guide).
-5. Caption what was said, in the language spoken; English subtitles as an option.
-6. The story must work sound-off (text hook plus visual proof) and be better sound-on.
-7. Close-ups and medium close-ups beat wide shots on phones; text at least about 5% of frame height in vertical. [established design practice; to verify per platform]
-8. Keep important visuals away from the bottom, where thumb and UI sit.
+1. Caption style, words on screen, highlight, reading speed and burn-in rules: `motion-captions.md` 2 (the single home). Caption language and script come from `languages` in `settings.md`.
+2. The story must work sound-off (text hook plus visual proof) and be better sound-on.
+3. Close-ups and medium close-ups beat wide shots on phones; text at least about 5% of frame height in vertical. [established design practice; to verify per platform]
+4. Keep important visuals away from the bottom, where thumb and UI sit.
 
 **Claude checks:** SRT timing against speech segments from silencedetect; characters per second per caption; downscaled readability; **mute test**: read only the on-screen text in order and confirm it carries the core message.
 

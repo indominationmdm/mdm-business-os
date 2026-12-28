@@ -15,7 +15,6 @@
 | Length | 10–40 s |
 
 ## Look spec
-*Brand kit fonts and colours always win: choose the brand font and colour closest to the character below. Use the named fonts only when the brand has none.*
 
 | Element | Character |
 |---|---|
@@ -46,9 +45,9 @@ Many shots or enough B-roll and stock to cut between; strong energy.
 
 ## Build recipe (our tools)
 1. Beat map of the music first; cut on beats.
-2. Stock and Flow or Magnific clips for variety; memes only if licensed or original.
+2. Stock and Magnific clips (Google Flow only if the owner has it) for variety; memes only if licensed or original.
 3. HyperFrames kinetic captions, flashes and shakes.
-4. Dense SFX pass (Epidemic via Higgsfield), every hit logged in licences.csv.
+4. Dense SFX pass (Epidemic Sound connector), every hit logged in licences.csv.
 
 ## Common mistakes
 - Speed without a message; viewers remember nothing.

@@ -2,15 +2,16 @@
 
 State as of 23 Dec 2026. Re-check facts marked [reported] or [to verify] online before relying on them.
 
-> **Commands to test on first use.** Nothing in this file has been run on the owner's machine yet. Option names come from the FFmpeg 8.1/9.x docs and the A21 research. On the first job, run each recipe on a 5 to 10 s sample, look at the output (frame, numbers, file), and fix this file if a command needs changing.
+> **What has been tested.** Tested on real footage in V01/V02 (Dec 2026, Mac): ffprobe intake, whisper-cli transcription with word timings, silencedetect, trim/atrim + concat, vstack split screen, pad/crop/scale, xfade, loudnorm/ebur128 measurement, volume + alimiter final gain, drawtext, HyperFrames check/render. Not yet tested: HDR-to-SDR tone-mapping (4.3), VFR-to-CFR (4.2), the arnndn/afftdn dialogue chain (5.6), sidechain ducking (5.7), scene detection (2.3), face-tracked reframing (5.5), librosa beat times (5.12), OTIO export, the Martin Riedl PKG (1.3) and every Windows step (1.4). Before using an untested recipe, run it on a 5 to 10 s sample, look at the output (frame, numbers, file), and fix this file if a command needs changing.
 
-> **Claude asks before installing anything** (Homebrew, FFmpeg, Node.js, HyperFrames, Python packages, Whisper models, fonts), once, as one list at the one-time setup (`one-time-setup.md` step 2), says what each is for and how big it is, and **the owner answers any computer password or admin prompt**. Claude never types or stores a password.
+> **Installs happen once,** as one list at the one-time setup (`one-time-setup.md` step 2: Homebrew, FFmpeg full, Whisper models, Node 22, HyperFrames 0.10.6, Python, fonts), with what each is for and how big it is; **the owner answers any computer password or admin prompt**. Claude never types or stores a password. Anything not on that list is a new install, a hard stop for one yes.
 
-> **Where files live.** Big files sit in the business's MDM Video Studio, outside the HQ and any synced folder: `studio_path`, by default `~/Movies/MDM Video Studio/<Business>/` (Windows `%USERPROFILE%\Videos\MDM Video Studio\<Business>\`), written in the kit's `settings.md` (layout, setup and the drop-in check in `workflow-tools.md` 4). A video's `work_path` is `03 Projects/<video-id>/` inside it; its `raw_path` is the shoot folder in `02 Raw Footage/<category>/<YYYY-MM-DD> <shoot-name>/`, linked as `raw` inside work_path on a Mac (on Windows or an exFAT drive there is no link: use the full `raw_path`). Both are absolute paths written in `video-status.md`. Every command here runs after `cd "<work_path>"`, so `raw/...` below means the video's raw folder (for a shoot shared by several videos, the shared `raw_path` written in `video-status.md`) and `work/...`, `review/...`, `exports/...`, `fonts/` are inside work_path. The HQ run folder `07 Projects/A21 Video <YYYY-MM>/<video-id>/` keeps only the small files (status, plans, review notes, QC, `licences.csv`, results). The business's kit text files (`glossary.md`, `spelling.md`, `settings.md`, `styles.ass`, `lessons.md`, `taste.md`, `benchmark.md`, `music-library.md`, `music-licences.csv`, `references/reference-notes.md`) are in `07 Projects/A21 Video kit/`. The media live in the Studio: music in `05 Background Music/<mood>/`, SFX in `06 Sound Effects/<type>/` (`sound.md` 9.9), fonts, logos and `look.cube` in `07 Graphics & Assets/` (`Fonts/`, `Logo & Brand/`, `LUTs & Looks/`). Before a render, copy `styles.ass`, `look.cube` and the chosen music, SFX and font files into work_path (`work/assets/`, `fonts/`). Approved finals are also copied to `04 Final Videos/<type>/<YYYY>/<MM>/` (`workflow-tools.md` 4.4).
+> **Where files live.** Every command here runs after `cd "<work_path>"` (`03 Projects/<video-id>/` in the Studio), so `raw/...` is the video's raw folder (on Windows or an exFAT drive, the full `raw_path`) and `work/...`, `review/...`, `exports/...`, `fonts/` are inside work_path; before a render, copy `styles.ass`, `look.cube` and the chosen music, SFX and font files into `work/assets/` and `fonts/`.
+> The Studio, HQ run folder and kit layouts, and their single list of files: `workflow-tools.md` 4.
 
 > **Long renders.** Claude Code stops a foreground command at 10 minutes. Before any full render, time a 10 s test of the same command and estimate the full time. Any render over about 5 minutes runs in the background with `-progress work/analysis/render-progress.txt -nostats` added (inside work_path), and Claude reads that file to report progress. `-progress` empties its file each time it starts, so it never shares a file with the batch log (5.11).
 
-> **Privacy on every output.** Phone files carry GPS location and device tags. Every review copy, export, `_WA` cut and clip-pack file gets `-map_metadata -1 -map_chapters -1` (QC 7.8 checks it).
+> **Privacy on every output.** Phone files carry GPS location and device tags. Every review copy, export, WhatsApp cut and clip-pack file gets `-map_metadata -1 -map_chapters -1` (QC 7.8 checks it).
 
 Why this matters: Claude cannot watch video. Everything it decides comes from metadata, frames, a transcript, audio measurements and shot data, and every render comes from a written edit list, so the same list always gives the same video. Targets (LUFS, safe zones, caption sizes) are set in the sound, colour and graphics references; this file covers *how*.
 
@@ -42,11 +43,11 @@ echo 'export PATH="/usr/local/opt/ffmpeg-full/bin:$PATH"' >> ~/.zprofile
 source ~/.zprofile
 ```
 5. Claude's own shell may not read `~/.zprofile`. Safest: call the full path in every command, e.g. `FF=/opt/homebrew/opt/ffmpeg-full/bin` and then `"$FF/ffmpeg"`, `"$FF/ffprobe"`.
-6. Updating later: `brew upgrade ffmpeg-full` (owner's yes).
+6. Updating later: `brew upgrade ffmpeg-full` (a change to the setup install: ask once).
 
 ### 1.3 Mac: Martin Riedl PKG (no-Terminal option)
 - Signed, notarised installers, native arm64 and Intel, release 9.1, from ffmpeg.martin-riedl.de [checked 23 Dec 2026]. Double-click to install.
-- **Whisper gap:** whisper is not listed for these builds [to verify with `-buildconf`]. Then local transcripts need a separate whisper.cpp install (which needs Homebrew anyway). Sarvam or another online service only after the owner's yes, and never for footage showing patients or children (1.6).
+- **Whisper gap:** whisper is not listed for these builds [to verify with `-buildconf`]. Then local transcripts need a separate whisper.cpp install (which needs Homebrew anyway). Sarvam or another online service only if local transcription fails and the `uploads` permission names it, and never for footage showing patients or children (1.6).
 - Do not use evermeet.cx builds on Apple Silicon (Intel only, run under Rosetta).
 
 ### 1.4 Windows: Gyan full build
@@ -72,13 +73,13 @@ Each missing item = a missing feature. Tell the owner in plain words and fall ba
 | libass / harfbuzz | No styled or Hindi captions | Install `ffmpeg-full`; or deliver SRT only |
 | freetype / drawtext | No timecode on review copies, no text labels | Install `ffmpeg-full` |
 | zimg / zscale | No HDR to SDR | libplacebo if present; or ask the owner to turn HDR off for shoots |
-| whisper | No local transcript | Separate whisper.cpp install (`whisper-cli`); an online service only after the owner's yes (1.6) |
+| whisper | No local transcript | Separate whisper.cpp install (`whisper-cli`); an online service only under the `uploads` permission (1.6) |
 
 ### 1.6 Transcription route and Whisper model
 - **Default: local `whisper-cli`** (whisper.cpp, which comes with `ffmpeg-full`) with `large-v3-turbo`. Check it is there: `whisper-cli --help | head -3` (or the full path in the ffmpeg-full `bin/`) [checked 23 Dec 2026 on Hemant's Mac: Homebrew `ffmpeg-full` 9.1 installs `whisper-cli` in `/opt/homebrew/bin`; the model goes in `~/Models/whisper/`].
 - **Final captions:** if the turbo transcript's accuracy is low (many glossary fixes, Hindi words wrong), re-run the caption passage with `large-v3` (about 3 GB, slower).
-- **Online (Sarvam or any other):** only after the owner's yes, and **never for footage showing patients or children**. The chosen engine is written in the kit's `settings.md`.
-- Model `ggml-large-v3-turbo.bin` (about 1.6 GB, owner's yes before download) from the whisper.cpp Hugging Face repo, stored once at `~/Models/whisper/`. `large-v3-turbo` is the usual speed and quality balance [established, whisper.cpp README].
+- **Online (Sarvam or any other):** only if local transcription fails and the `uploads` permission in `settings.md` names it (otherwise a hard stop), and **never for footage showing patients or children**. The chosen engine is written in the kit's `settings.md`.
+- Model `ggml-large-v3-turbo.bin` (about 1.6 GB, downloaded at setup) from the whisper.cpp Hugging Face repo, stored once at `~/Models/whisper/`. `large-v3-turbo` is the usual speed and quality balance [established, whisper.cpp README].
 - Optional VAD model (Silero, ggml format) to stop Whisper inventing words on silence [to verify file name].
 
 ---
@@ -90,7 +91,7 @@ Work from the video's work folder (`cd "<work_path>"`, see the top of this file)
 ### 2.0 Before probing: files really on the disk, and room to work
 - **iCloud / OneDrive placeholders.** A file that shows in Finder or Explorer may be only a cloud placeholder; ffprobe then fails or hangs. Make sure every raw file is downloaded first: Mac, "Download Now" in Finder or `brctl download "<path>"`; Windows OneDrive, right-click, "Always keep on this device".
 - **Free disk space** before any copy or render: `df -h "<work_path>"` (Git Bash on Windows too). 4K HEVC phone footage uses about 350 to 400 MB per minute [reported].
-- Originals are **moved** into `raw_path` only after the owner's yes, and a large shoot is never duplicated (one shared raw folder for all videos from it).
+- The Inbox sort makes **checked copies** into `raw_path` (`inbox_sort` permission); originals stay where they are, never moved or deleted (`workflow-tools.md` 4.3). One shared raw folder serves all videos from a shoot.
 
 ### 2.1 ffprobe every file
 ```bash
@@ -109,7 +110,7 @@ ffmpeg -i raw/clip01.mov -vf vfrdet -an -f null - 2>&1 | grep -i vfr
 - Codec (HEVC is heavy on old laptops: make proxies) and resolution (a 4K source allows a sharp 9:16 crop).
 - **Location and device tags**: `ffprobe -v error -show_entries format_tags -of json "raw/clip01.mov"` shows `location` / `com.apple.quicktime.location.ISO6709` and the phone model. They are stripped from every output (`-map_metadata -1 -map_chapters -1`).
 
-Also check disk space before rendering: `df -h .`
+Disk space before rendering: 2.0.
 
 ### 2.2 Frames and contact sheets with timestamps
 ```bash
@@ -146,10 +147,10 @@ whisper-cli -m ~/Models/whisper/ggml-large-v3-turbo.bin -f work/analysis/c01_16k
 # Quick segment-level SRT with the FFmpeg whisper filter (needs whisper in the build)
 ffmpeg -i work/analysis/c01_16k.wav -af "whisper=model=$HOME/Models/whisper/ggml-large-v3-turbo.bin:language=hi:queue=15:destination=work/analysis/c01.srt:format=srt" -f null -
 ```
-- **Route (1.6):** `whisper-cli` with `large-v3-turbo` is the default; `large-v3` for final captions if accuracy is low; Sarvam or any online service only after the owner's yes and never for footage showing patients or children.
+- **Route (1.6):** `whisper-cli` with `large-v3-turbo` is the default; `large-v3` for final captions if accuracy is low; Sarvam or any online service only if local fails and the `uploads` permission names it, never for footage showing patients or children.
 - `whisper-cli` gives token times for word-by-word captions and tight cuts; one word per segment is `-ml 1 -sow -osrt` [checked 23 Dec 2026]. For Hindi, `-sow` is required: `-ml 1` alone splits Devanagari into single characters. Names and places can be misspelt (for example a city name), so every transcript is corrected against the kit's `glossary.md` before captions.
 - Filter options: `model` (required), `language` (auto by default), `queue` (default 3 s; 10 to 20 is more accurate on files), `destination`, `format` (text, srt, json), `max_len`, `use_gpu`, `vad_model`, `vad_threshold` [established, FFmpeg filter docs]. The filter gives **segment** timing only, not reliable word timing.
-- `language=hi` writes Devanagari. For Roman Hinglish captions, Claude transliterates (an online `translit` service only with the owner's yes, as above). Names and brand terms come from the kit's `glossary.md` and `spelling.md` (`07 Projects/A21 Video kit/`); the owner approves spellings.
+- `language=hi` writes Devanagari. For Roman Hinglish captions, Claude transliterates (an online `translit` service only under the `uploads` permission, as above). Names and brand terms come from the kit's `glossary.md` and `spelling.md` (`07 Projects/A21 Video kit/`); the owner approves spellings.
 - Checks on the transcript: a hook in the first 3 s, filler words, repeated takes (chosen by the best-take method in `story-for-edit.md` 1), words per minute, long pauses.
 
 ### 2.4a The packed transcript and the cache (V1)
@@ -195,7 +196,7 @@ Per second: YMIN, YLOW, YAVG, YHIGH, YMAX, UAVG, VAVG, SATAVG. Flags exposure dr
 
 ---
 
-## 3. V2: plan support (no full renders yet)
+## 3. Plan support (no full renders yet)
 
 ### 3.1 Safe-zone overlay PNGs (make once per project)
 ```bash
@@ -207,8 +208,8 @@ ffmpeg -f lavfi -i "color=c=black@0.0:s=1920x1080,format=rgba" -vf "drawbox=x=96
 ffmpeg -i frame.jpg -i work/assets/graphics/safe_916.png -filter_complex "[0:v]scale=1080:1920[b];[b][1:v]overlay" -frames:v 1 frame_safe.jpg
 ```
 
-### 3.2 Motion style frame (one still for the owner to approve)
-Render one frame of the planned look (caption style, lower third, logo) over a real frame, using the same ASS and overlay commands as V4 (sections 5.4 and 5.3) with `-frames:v 1`. One approval of this still prevents most graphics revisions.
+### 3.2 Style check frame (internal)
+Render one frame of the planned look (caption style, lower third, logo) over a real frame, using the same ASS and overlay commands as V4 (sections 5.4 and 5.3) with `-frames:v 1`. This is A21's own check before finishing; the owner already saw the theme at setup, and the look shows in the Approval 2 copy.
 
 ---
 
@@ -216,13 +217,12 @@ Render one frame of the planned look (caption style, lower third, logo) over a r
 
 ### 4.0 Rules for every command in sections 4 to 7
 
-- **zsh trap (macOS default shell):** inside a double-quoted filter, `$A:e`, `$A:r`, `$A:h` and `$A:t` are zsh modifiers, so `trim=start_frame=$A:end_frame=$B` breaks (`$A:e` becomes "extension of A"). Always write `${A}` in filter strings.
+- **zsh trap (macOS default shell):** inside a double-quoted filter, `$A:e`, `$A:r`, `$A:h` and `$A:t` (and `$VAR:c…`) are zsh modifiers, so `trim=start_frame=$A:end_frame=$B` breaks (`$A:e` becomes "extension of A"). Always write `${A}` with braces in filter strings.
 - **Cut inside a finished timeline** (removing a pause after graphics and mix are done): cut picture and sound in one command with `trim`/`atrim` + `concat`, add 12 ms audio fades at the joint, and place the cut where the music is silent or on a hit so it does not jump.
 - **Streams mapped explicitly** when a source has more than one audio track (iPhone, 2.1): `-map 0:v:0 -map 0:a:<index from ffprobe>`, and `[0:a:<index>]` inside filter graphs. Without it FFmpeg picks one track by its own rules, which may be the wrong mic.
-- **Generation loss.** Each lossy re-encode softens the picture. Either keep intermediates lossless or mezzanine, `-c:v libx264 -crf 0 -preset ultrafast` or `-c:v prores_ks -profile:v 3` (ProRes 422 HQ, in `.mov`), or skip intermediates and make **one final render from the edit list** from the sources (4.5). Lossless and ProRes files are large (ProRes 422 HQ at 1080p is roughly 1.5 to 2 GB per minute, at 4K about four times that [reported]): check free space first (2.0) and move them to the Bin (as one listed batch, after the owner's yes) after V5.
+- **Generation loss.** Each lossy re-encode softens the picture. Either keep intermediates lossless or mezzanine, `-c:v libx264 -crf 0 -preset ultrafast` or `-c:v prores_ks -profile:v 3` (ProRes 422 HQ, in `.mov`), or skip intermediates and make **one final render from the edit list** from the sources (4.5). Lossless and ProRes files are large (ProRes 422 HQ at 1080p is roughly 1.5 to 2 GB per minute, at 4K about four times that [reported]): check free space first (2.0) and send them to the Bin after V5 (as one listed batch, after the owner's yes; the Bin always needs a yes).
 - **Intermediates use `-preset medium`**; `slow` only on the final export.
 - **Long renders** run in the background with `-progress` (see the top of this file).
-- **Placeholders from shell variables:** the Mac shell is zsh, so always write `${VAR}` with braces inside filter strings (zsh reads `$VAR:c…` or `$VAR:h…` as a modifier and breaks the command).
 
 ### 4.1 Proxies (analysis and slow laptops only; finals read originals)
 ```bash
@@ -330,6 +330,19 @@ ffmpeg -f lavfi -i color=c=black:s=1080x1920:d=1 -vf "ass=work/edit/devanagari_t
 4. Always deliver an `.srt` as well (YouTube upload, accessibility, handoff).
 5. drawtext is fine for simple static labels only; test the conjunct line with it too before using it for Hindi.
 
+### 5.4a HyperFrames (graphics) — tested on V02
+The Graphics Kit's motion graphics (`graphics-kit.md`) render with HyperFrames, pinned at 0.10.6 and installed at setup.
+```bash
+# Node 22 on PATH first (only if Node came through nvm; Homebrew node@22 needs its own PATH line from setup)
+export PATH="$HOME/.nvm/versions/node/$(ls "$HOME/.nvm/versions/node" | grep '^v22' | tail -1)/bin:$PATH"
+cd "<work_path>/work/hf"                      # the project folder the kit's write() made
+npx --yes hyperframes@0.10.6 check            # must report no errors before any render
+npx --yes hyperframes@0.10.6 render -o "<work_path>/work/edit/v04_graphics.mp4"
+```
+- The Graphics Kit writes the compositions with the main video as `assets/main.mp4`, so the render is the composited video (main picture plus graphics), not a separate overlay.
+- Never tween `fontSize` (or `letterSpacing`, `width`, `height` of text): `check` flags it and it stutters. Swap two elements with `tl.set(..., {display})` instead.
+- After every render, make a frame sheet at each graphic's start, middle and end (2.2) and a zoomed frame of small details, and look at it before the copy goes on (`graphics-kit.md` 3).
+
 ### 5.5 Reframing 16:9 to 9:16
 ```text
 # Static centre crop (speaker stays centred)
@@ -343,7 +356,7 @@ split[a][b];[a]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:19
 ```
 - crop's x is evaluated per frame, so expressions can move it [to verify smoothness]; keep moves few and smooth, with a dead zone so the frame does not twitch.
 - A 1080p source cropped to 9:16 is a 608 px wide window upscaled: soft. A 4K source stays sharp.
-- Face-tracked crops: MediaPipe (Python) per frame, smoothed path. Connected option: Higgsfield `reframe` (owner's yes, credits).
+- Face-tracked crops: MediaPipe (Python) per frame, smoothed path. Connected option: Higgsfield `reframe` (credits, within the AI budget and the `uploads` permission; otherwise a hard stop).
 - Never cut off the speaker's face; check frames against the safe box.
 
 ### 5.6 The audio chain (dialogue)
@@ -361,7 +374,7 @@ alimiter=limit=0.89
 - Neural alternative instead of afftdn: `arnndn=m=work/assets/sh.rnnn:mix=0.8` (GregorR models; feed 48 kHz). A/B `sh` and `bd` on the first clip of a new owner and record the winner in the kit's `settings.md`.
 - Hum (only if the spectrogram shows it): `equalizer=f=50:t=q:w=10:g=-30,equalizer=f=100:t=q:w=10:g=-20,equalizer=f=150:t=q:w=10:g=-15`.
 - Mild clipping: `adeclip`. Clicks: `adeclick`. Uneven long takes: `dynaudnorm=f=250:g=15:m=6`.
-- No real de-reverb, wind or crowd removal in FFmpeg. Use Magnific `audio_clean_speech` (set `targetLufs`, its default is −19) or `audio_isolate`, or ElevenLabs Voice Isolator, on a 30 s test first, with the owner's yes.
+- No real de-reverb, wind or crowd removal in FFmpeg. Use Magnific `audio_clean_speech` (set `targetLufs`, its default is −19) or `audio_isolate`, or ElevenLabs Voice Isolator, on a 30 s test first, within the AI budget and the `uploads` permission (otherwise a hard stop).
 - Do not stack strong cleaners; phones already denoise.
 
 **Room tone under jump cuts:** cut the quietest 1 to 3 s of the owner's own footage (silencedetect at about −45 dB, d=1) to `roomtone.wav`, then loop it under the dialogue:
@@ -389,6 +402,13 @@ ffmpeg -i work/edit/v04_mix.wav -af loudnorm=I=-14:TP=-1.5:LRA=11:print_format=j
 ffmpeg -i work/edit/v04_mix.wav -af "loudnorm=I=-14:TP=-1.5:LRA=11:measured_I=<input_i>:measured_TP=<input_tp>:measured_LRA=<input_lra>:measured_thresh=<input_thresh>:offset=<target_offset>:linear=true" -ar 48000 work/edit/v04_mix_norm.wav
 ```
 loudnorm works at 192 kHz inside, so always set `-ar 48000` on output. Targets per video type are in the sound reference.
+
+**Final gain, the V02 lesson:** a single linear `loudnorm` pass landed the V02 final at −15 LUFS, short of the −14 LUFS integrated, −1.5 dBTP target. What hit it (−14.3 LUFS, −1.5 dBTP): measure with `ebur128=peak=true`, apply the measured difference as plain gain, then a limiter:
+```bash
+ffmpeg -i work/edit/v04_mix.wav -af ebur128=peak=true -f null - 2>&1 | tail -12     # read I and the true peak
+ffmpeg -i work/edit/v04_mix.wav -af "volume=<xdB>,alimiter=limit=0.83" -ar 48000 work/edit/v04_mix_norm.wav   # x = −14 minus the measured I
+```
+Measure the result again with `ebur128=peak=true`; integrated within about 0.5 LU of −14 and true peak at or under −1.5 dBTP passes.
 
 ### 5.9 Basic colour moves (details in the colour reference)
 ```text
@@ -443,15 +463,15 @@ For a 16:9 copy use `s=1280x720` for the cards and `scale=1280:-2` for the parts
 
 ### 5.11 Overnight background batch
 Long local jobs (a full-length final, a set of cut-downs, exports for several platforms) may run overnight in the background, like any long render (top of this file, `-progress`):
-- a job list in `work/analysis/batch.md`, written before starting and shown to the owner;
+- runs under the `batches` permission in `settings.md` (no question); a job list in `work/analysis/batch.md`, written before starting and listed in the report;
 - a batch log `work/analysis/batch-progress.txt`, one dated START, DONE or FAILED line per item, so the next sitting sees what finished (ffmpeg's own `-progress` goes to `work/analysis/render-progress.txt`; it empties its file on every start, so the two never share a file);
 - the runner is a short loop Claude writes at run time in `work/analysis/` (never in the HQ or the plugin): for each item, append START, run the command, append DONE, or append FAILED and stop. Run it in the background as `caffeinate -i -s zsh work/analysis/<runner>` (keeps the Mac awake on power only while the batch runs) [checked 23 Dec 2026: a missing input stopped the batch at that item, and later items did not run];
-- local work only: no uploads, no AI credits, no installs and no downloads inside the batch unless the owner said yes to each by name;
-- `caffeinate` (built into macOS) only with the owner's yes; the batch stops at the first failure instead of retrying;
+- local work only: no uploads, AI credits, installs or downloads inside the batch beyond what `settings.md` and the approved finishing plan cover;
+- `caffeinate` (built into macOS) is covered by the `batches` permission; the batch stops at the first failure instead of retrying;
 - the next sitting opens by reading `batch-progress.txt` and running the 7.3 checks on every finished file.
 
 ### 5.12 Beat and onset times for music sync
-Method and fallback: `sound.md` 7.4. With the owner's yes for the install (name, source, size and licence stated, `workflow-tools.md` 6.6), Claude writes a short helper at run time in `work/analysis/` that loads the track with librosa, finds the tempo, beats and onsets, and writes `work/analysis/beats.json` (times in seconds). Call with keyword arguments: `librosa.beat.beat_track(y=y, sr=sr, units='time')` and `librosa.onset.onset_detect(y=y, sr=sr, units='time')`. The tempo comes back as a one-element array even for mono audio, so write `float(np.atleast_1d(tempo)[0])` and the times as plain lists (`.tolist()`), or the JSON write fails [checked against the librosa source, 23 Dec 2026]. The times are snapped to the frame grid in the EDL. Without librosa, the FFmpeg-only RMS method in `sound.md` 7.4 is the route. Always confirm the downbeat on a waveform image.
+Method and fallback: `sound.md` 7.4. librosa is not in the setup install, so the first time it is a new install (a hard stop for one yes, name, source, size and licence stated, `workflow-tools.md` 6.6); then Claude writes a short helper at run time in `work/analysis/` that loads the track with librosa, finds the tempo, beats and onsets, and writes `work/analysis/beats.json` (times in seconds). Call with keyword arguments: `librosa.beat.beat_track(y=y, sr=sr, units='time')` and `librosa.onset.onset_detect(y=y, sr=sr, units='time')`. The tempo comes back as a one-element array even for mono audio, so write `float(np.atleast_1d(tempo)[0])` and the times as plain lists (`.tolist()`), or the JSON write fails [checked against the librosa source, 23 Dec 2026]. The times are snapped to the frame grid in the EDL. Without librosa, the FFmpeg-only RMS method in `sound.md` 7.4 is the route. Always confirm the downbeat on a waveform image.
 
 ### 5.13 Story moves from the v1.5 class notes (where the commands live)
 All tested on synthetic media with FFmpeg 9.1 (23 Dec 2026):
@@ -472,10 +492,10 @@ Check: `blackdetect=d=0.1:pix_th=0.10` and `silencedetect=n=-60dB:d=0.5` report 
 ## 6. Review copies with burned timecode
 
 ```bash
-ffmpeg -i work/edit/v03_caps.mp4 -map 0:v:0 -map 0:a:0 -map_metadata -1 -map_chapters -1 -vf "scale='if(gt(iw,ih),1280,540)':-2,drawtext=fontfile=fonts/NotoSans-Regular.ttf:text='%{pts\:hms}  v03 RC':x=20:y=20:fontsize=26:fontcolor=white@0.85:box=1:boxcolor=black@0.5" -c:v libx264 -crf 26 -preset veryfast -pix_fmt yuv420p -color_primaries bt709 -color_trc bt709 -colorspace bt709 -color_range tv -c:a aac -b:a 128k -movflags +faststart "review/BRAND_REEL_TITLE_v03_RC_2026-12-23.mp4"
+ffmpeg -i work/edit/v03_caps.mp4 -map 0:v:0 -map 0:a:0 -map_metadata -1 -map_chapters -1 -vf "scale='if(gt(iw,ih),1280,540)':-2,drawtext=fontfile=fonts/NotoSans-Regular.ttf:text='%{pts\:hms}  v03':x=20:y=20:fontsize=26:fontcolor=white@0.85:box=1:boxcolor=black@0.5" -c:v libx264 -crf 26 -preset veryfast -pix_fmt yuv420p -color_primaries bt709 -color_trc bt709 -colorspace bt709 -color_range tv -c:a aac -b:a 128k -movflags +faststart "review/<video-id>_review_v03_TC.mp4"
 ```
 - `fontfile` points to a font in the run's `fonts/` folder (any Latin font there; same command on Mac and Windows). `-map_metadata -1 -map_chapters -1` removes GPS location and device tags.
-- Corner, about 50% box, never on a face. The version label matches the file name.
+- Corner, about 50% box, never on a face. The version label matches the file name (`workflow-tools.md` 3.4).
 - Scene thumbnails for the review sheet: one frame per scene start (from the EDL), each labelled with its number, then tiled:
 ```bash
 ffmpeg -ss 4.2 -i review.mp4 -frames:v 1 -map_metadata -1 -vf "scale=270:-2,drawtext=fontfile=fonts/NotoSans-Regular.ttf:text='03':x=8:y=8:fontsize=28:fontcolor=white:box=1:boxcolor=black@0.6" work/analysis/scene_03.jpg
@@ -493,21 +513,21 @@ ffmpeg -i work/analysis/scene_%02d.jpg -vf "tile=4x3" review/review_sheet_v03.jp
 |---|---|---|---|---|
 | Reels / Shorts master | 1080×1920 | Source frame rate, constant (25 is fine; never convert 25 to 30) [Instagram 25 fps penalty: to verify] | H.264 High, yuv420p, CRF 17 to 19, maxrate 15M | AAC-LC 48 kHz stereo 256 to 320k |
 | YouTube long | 1920×1080 (1440p/4K if the source allows) | As recorded | H.264 High, closed GOP of half the frame rate, 2 B-frames, at least 8 Mbps at 1080p30, 12 Mbps at 1080p60, 35 to 45 Mbps at 4K | AAC-LC 48 kHz stereo 384k |
-| Ad variant | As master | As master | No captions, no music (stems kept) | As master |
-| WhatsApp Status cut (`_WA`) | about 720×1280 | As master | H.264, 2 to 4 Mbps; Status length limit: a 90 s limit is reported rolling out, check in the app on the day [reported] | AAC 128k |
+| Ad variant (only when the `settings.md` versions list it) | As master | As master | No captions, no music (stems kept) | As master |
+| WhatsApp Status cut (`whatsapp`; only when the `settings.md` versions list it) | about 720×1280 | As master | H.264, 2 to 4 Mbps; Status length limit: a 90 s limit is reported rolling out, check in the app on the day [reported] | AAC 128k |
 | Review copy | 720p or 540×960 | As master | CRF 26, burned timecode | AAC 128k |
 
 Every export and review copy carries the bt709 tags and `-color_range tv` (limited range), so players and platforms do not shift the levels, and `-map_metadata -1 -map_chapters -1`, so no GPS location or device tags leave the machine (QC 7.8). Finals over about 5 minutes of render time run in the background with `-progress work/analysis/render-progress.txt` (top of this file).
 
 ```bash
 # Reels / Shorts
-ffmpeg -i master_in.mov -map 0:v:0 -map 0:a:0 -map_metadata -1 -map_chapters -1 -c:v libx264 -profile:v high -pix_fmt yuv420p -crf 18 -maxrate 15M -bufsize 30M -preset slow -color_primaries bt709 -color_trc bt709 -colorspace bt709 -color_range tv -c:a aac -b:a 256k -ar 48000 -ac 2 -movflags +faststart "exports/BRAND_REEL_TITLE_v05_FINAL_2026-12-23_IG916.mp4"
+ffmpeg -i master_in.mov -map 0:v:0 -map 0:a:0 -map_metadata -1 -map_chapters -1 -c:v libx264 -profile:v high -pix_fmt yuv420p -crf 18 -maxrate 15M -bufsize 30M -preset slow -color_primaries bt709 -color_trc bt709 -colorspace bt709 -color_range tv -c:a aac -b:a 256k -ar 48000 -ac 2 -movflags +faststart "exports/<video-id>_instagram_V1.mp4"
 
 # YouTube long (source frame rate kept; -g = half the rate: 15 at 30 fps, 12 at 25 fps)
-ffmpeg -i master_in.mov -map 0:v:0 -map 0:a:0 -map_metadata -1 -map_chapters -1 -c:v libx264 -profile:v high -pix_fmt yuv420p -preset slow -b:v 10M -maxrate 12M -bufsize 20M -g 15 -bf 2 -flags +cgop -color_primaries bt709 -color_trc bt709 -colorspace bt709 -color_range tv -c:a aac -b:a 384k -ar 48000 -ac 2 -movflags +faststart "exports/BRAND_YT_TITLE_v05_FINAL_2026-12-23_YT169.mp4"
+ffmpeg -i master_in.mov -map 0:v:0 -map 0:a:0 -map_metadata -1 -map_chapters -1 -c:v libx264 -profile:v high -pix_fmt yuv420p -preset slow -b:v 10M -maxrate 12M -bufsize 20M -g 15 -bf 2 -flags +cgop -color_primaries bt709 -color_trc bt709 -colorspace bt709 -color_range tv -c:a aac -b:a 384k -ar 48000 -ac 2 -movflags +faststart "exports/<video-id>_youtube_V1.mp4"
 
-# WhatsApp Status cut (from the final master; split into segments if longer than the Status limit the app shows on the day)
-ffmpeg -i exports/BRAND_REEL_TITLE_v05_FINAL_2026-12-23_IG916.mp4 -map 0:v:0 -map 0:a:0 -map_metadata -1 -map_chapters -1 -vf "scale=720:1280" -c:v libx264 -profile:v high -pix_fmt yuv420p -b:v 3M -maxrate 4M -bufsize 8M -preset slow -color_primaries bt709 -color_trc bt709 -colorspace bt709 -color_range tv -c:a aac -b:a 128k -ar 48000 -ac 2 -movflags +faststart "exports/BRAND_REEL_TITLE_v05_FINAL_2026-12-23_WA.mp4"
+# WhatsApp Status cut, only when listed in the settings.md versions (from the final master; split into segments if longer than the Status limit the app shows on the day)
+ffmpeg -i exports/<video-id>_instagram_V1.mp4 -map 0:v:0 -map 0:a:0 -map_metadata -1 -map_chapters -1 -vf "scale=720:1280" -c:v libx264 -profile:v high -pix_fmt yuv420p -b:v 3M -maxrate 4M -bufsize 8M -preset slow -color_primaries bt709 -color_trc bt709 -colorspace bt709 -color_range tv -c:a aac -b:a 128k -ar 48000 -ac 2 -movflags +faststart "exports/<video-id>_whatsapp_V1.mp4"
 ```
 - YouTube row: Google's official upload settings [established]. Instagram: 9:16, at least 720 px, High profile, 4:2:0, 48 kHz stereo; no official bitrate cap [established, Instagram Help]. Instagram Help lists 30 fps as a minimum, but A21 keeps the source rate and never converts 25 to 30; whether Instagram penalises 25 fps is [to verify]. Reels length limits are reported differently; check in the app on the day.
 - HEVC files are 30 to 50% smaller, but Instagram and WhatsApp re-encode anyway; H.264 is the safe default. If HEVC is used, add `-tag:v hvc1`.
@@ -516,7 +536,7 @@ ffmpeg -i exports/BRAND_REEL_TITLE_v05_FINAL_2026-12-23_IG916.mp4 -map 0:v:0 -ma
 ```bash
 ffmpeg -ss 00:00:03.2 -i exports/<final>.mp4 -frames:v 1 -q:v 2 -map_metadata -1 exports/thumb_01.jpg
 ```
-Hand A10 3 to 5 frame options (open eyes, clear expression) and the chapter list; the title and thumbnail design are A10's. Deliver the `.srt` next to each final.
+Frame options for A10 (open eyes, clear expression) and the chapter list go to A10, which owns titles and thumbnails; the Reel cover follows `versions-and-formats.md` 6 (the single home for cover rules). Deliver the `.srt` next to each final.
 
 ### 7.3 Final QC (run on every exported file)
 ```bash

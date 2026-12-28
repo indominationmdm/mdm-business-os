@@ -2,7 +2,7 @@
 
 State as of 23 Dec 2026. Re-check facts marked [reported] or [to verify] online before relying on them.
 
-Use this file in V2 (edit plan, pace targets), V3 (rough cut: story) and V4 (fine cut: timing, punch-ins, J/L cuts). Claude cannot watch the cut: it judges with word-level transcripts, extracted frames either side of each cut, silence and loudness data, and scene detection on its own render. The owner's eyes and ears in the two reviews are the final test.
+Use this file in V2 (story plan, pace targets), V3 (rough cut: story) and V4 (finishing: timing, punch-ins, J/L cuts). Claude cannot watch the cut: it judges with word-level transcripts, extracted frames either side of each cut, silence and loudness data, and scene detection on its own render. The owner's eyes and ears at the two approvals (Approval 1: rough cut; Approval 2: final) are the final test.
 
 Evidence marks: [established] widely agreed craft or official docs; [research] studies; [reported, date] trade or creator data; [to verify] not confirmed.
 
@@ -25,7 +25,7 @@ Walter Murch, *In the Blink of an Eye* (2nd ed. 2001) [established]. An ideal cu
 - **Rule:** when all six cannot be met, give them up from the bottom: 3D space first, then 2D, then eye trace, then rhythm, then story. Never emotion.
 - The percentages are a teaching device (Murch presents them half-playfully). Use them as an order of priority, not maths. Some editors argue eye trace deserves more weight on small screens [reported, 2018]; for 9:16 that argument is stronger.
 - **By type:** Reels: rhythm and eye trace matter more in practice than 3D space. YouTube long: story clarity carries most cuts. Founder story: emotion dominates; keep the take where the voice breaks even if framing drifts. Business story: emotion plus music rhythm; keep 2D/3D continuity in process shots.
-- **Claude check:** emotion is approximated, then confirmed by the owner. (a) Mark emotional beats in the transcript: pauses, laughter, loudness drops, words like "tab", "us din", "maa", "pehli baar". (b) Between takes of one line, prefer more pitch and loudness variation and fewer fillers, then confirm in frames that eyes are open and the expression fits the words. (c) Story is checked against the approved V2 plan.
+- **Claude check:** emotion is approximated, then confirmed by the owner. (a) Mark emotional beats in the transcript: pauses, laughter, loudness drops, words like "tab", "us din", "maa", "pehli baar". (b) Between takes of one line, prefer more pitch and loudness variation and fewer fillers, then confirm in frames that eyes are open and the expression fits the words. (c) Story is checked against the story plan in `edit-plan-V<n>.md`.
 
 ### 1.1 Blink theory
 Murch noticed actors tend to blink where he felt a cut should come. His idea: a blink is the mind's punctuation between thoughts, and a cut does the same job [established].
@@ -76,7 +76,7 @@ Imagine a line through two people talking, or along a movement. Keep the camera 
 
 ### 3.2 The 30-degree rule and size change [established]
 When cutting between two shots of the same subject, change angle by at least about 30 degrees or change shot size clearly. Otherwise it reads as an unintended jump cut. ("$30 rule" in some notes means this 30-degree rule.)
-- A digital punch-in passes if the size change is clearly visible. At least 1.2x; from a 1080p source at most about 1.25x, from 4K up to 2x [reported; minimum not measured by any primary source]. Smaller looks like a glitch; bigger softens 1080p unless the source is 4K.
+- A digital punch-in passes if the size change is clearly visible (this is the single home for punch-in limits; other files point here). At least 1.2x; from a 1080p source at most about 1.25x, from 4K up to 2x [reported; minimum not measured by any primary source]. Smaller looks like a glitch; bigger softens 1080p unless the source is 4K.
 - **Claude check:** face box height ratio between consecutive shots of the same speaker. Ratio about 0.9 to 1.15 with the same angle = unintended jump cut. Fix: punch to at least about 1.2x, cover with B-roll, or keep it as a deliberate jump cut where the type allows.
 
 ### 3.3 Cutting on action [established]
@@ -110,9 +110,9 @@ Frame counts assume 25 or 30 fps; frames = seconds x fps. Durations are craft no
 
 | Cut | What it is | When | A21 rules of thumb |
 |---|---|---|---|
-| Hard cut | Picture and sound change on one frame | Default; 90%+ of cuts | On a clause end or on motion; 10 to 40 ms audio crossfade against clicks |
+| Hard cut | Picture and sound change on one frame | Default; 90%+ of cuts | On a clause end or on motion; 10 to 20 ms audio crossfade against clicks (`sound.md` 2) |
 | Jump cut | Same shot, same angle, time skips | Remove fillers and dead air; Reels and YouTube energy | Rhythmic and consistent; eyes open both sides; avoid at founder-story emotional peaks |
-| Punch-in | Same shot scaled up at the cut | Hide a jump cut; emphasis | At least 1.2x; at most about 1.25x from 1080p; up to 2x from 4K for 1080p delivery; land exactly on the stressed word (two frames late reads as a mistake); alternate in and out, do not keep climbing |
+| Punch-in | Same shot scaled up at the cut | Hide a jump cut; emphasis | Scale limits in 3.2; land exactly on the stressed word (two frames late reads as a mistake); alternate in and out, do not keep climbing |
 | Axial cut | Closer or farther on the same axis | Sudden emphasis, reveal | At least one clear shot size |
 | J-cut | Next shot's sound starts before its picture | New speaker, new section, into B-roll | Dialogue lead about 6 to 12 frames at 30 fps (0.2 to 0.4 s) [reported, single vendor source]; scene changes with ambience or music 0.5 to 2 s |
 | L-cut | Outgoing sound continues over the next picture | B-roll or reaction while the speaker continues | A few frames up to 1 to 3 s over B-roll; the most common split edit |
@@ -214,7 +214,7 @@ From Mario Joos's teaching [reported, interviews]: pace is the rate of new infor
 Most A21 work. [established practice; Larry Jordan; PremiumBeat; documentary method]
 
 ### 6.1 Order of work
-1. **Transcript with word timings**: default local `whisper-cli` (whisper.cpp) with `large-v3-turbo`; `large-v3` for final captions if accuracy is low; Sarvam or any online service only after the owner's yes, never for footage showing patients or children (`motion-captions.md` 9). Check accuracy against the kit's `glossary.md`. Pick the best take of each repeated line. Mark the story spine from the approved V2 plan.
+1. **Transcript with word timings**: default local `whisper-cli` (whisper.cpp) with `large-v3-turbo`; `large-v3` for final captions if accuracy is low; an online service only within `uploads` in `settings.md` (only if local fails; never footage with patients or children); engine details in `motion-captions.md` 9. Check accuracy against the kit's `glossary.md`. Pick the best take of each repeated line. Mark the story spine from the story plan in `edit-plan-V<n>.md`.
 2. **Radio edit:** assemble the audio story first, like a podcast. If it works with eyes closed, it will work with pictures.
 3. **Remove fillers and dead air** by word timings (6.2).
 4. **Hide the cuts**, in order of quality: (a) B-roll or a photo over the audio edit; (b) punch-in or punch-out at the cut; (c) a clean jump cut where the type allows; (d) morph/frame-blend only for tiny cuts with little head movement, checked for warping (quality on noisy phone footage is untested).
@@ -226,7 +226,7 @@ Most A21 work. [established practice; Larry Jordan; PremiumBeat; documentary met
 - Gaps: shorten pauses longer than the target to the target length; do not remove them to zero (keeps speech human).
 - Breaths: in founder stories leave some natural breaths; in Reels remove almost all. Keep the breath before a sentence if cutting it makes the start sound clipped.
 - Never clip the end of a word; leave a few frames of tail.
-- Audio join: 5 to 20 ms crossfade at each join; cut on silence or a zero crossing where possible.
+- Audio join: 10 to 20 ms crossfade at each join (`sound.md` 2); cut on silence or a zero crossing where possible.
 
 ### 6.2.1 Where a cut may land: word boundaries graded by the silence gap
 From the open-source video-use skill's craft notes, in our words. **No cut edge ever sits inside a word.** Each candidate edge is snapped to a word boundary from the word timings, then to a frame (`ffmpeg-cookbook.md` 4.4), and graded by the silence gap between the last word kept and the next word:
@@ -243,15 +243,15 @@ From the open-source video-use skill's craft notes, in our words. **No cut edge 
 - **QC 3.14** checks every edge of the render against these grades.
 
 ### 6.3 Punch-ins
-- Alternate two or three framings: 100%, about 120 to 130%, and about 150% for emphasis only on 4K sources.
+- Alternate two or three framings: 100%, a clear punch-in, and a tighter one for emphasis only on 4K sources (scale limits in 3.2).
 - Tight framing for emphasis, emotion and punchlines; back to wide for a new section.
 - Keep eyes at the same height across framings (crop around the face position measured per segment).
 - Land on the stressed word. Check sharpness at delivery size.
 
 ### 6.3.1 Impact punch and the slow push (moving zooms)
 
-From Saif's teaching, in our words; both keep the punch-in numbers above.
-- **Impact punch:** at the one moment of impact in a story (the fall, the hit, the reveal), a fast zoom to **at least 1.2x** over about 4 to 8 frames (from 1080p at most about 1.25x), with one zoom or whoosh SFX whose loudest point sits on the end of the move (`sound.md` 6). Once or twice per film, only on a real event in the footage; never a "random zoom to add energy" (`attention-emotion.md` 10.1), never inside the stillness bite. Not in a founder-story film, which keeps no snap zooms (`playbook-founder-story.md` 5): there a hard punch-in on the cut does this job (`motion-captions.md` 6 keeps snap zooms rare).
+From Saif's teaching, in our words; both keep the punch-in limits of 3.2.
+- **Impact punch:** at the one moment of impact in a story (the fall, the hit, the reveal), a fast zoom within the 3.2 limits over about 4 to 8 frames, with one zoom or whoosh SFX whose loudest point sits on the end of the move (`sound.md` 6). Once or twice per film, only on a real event in the footage; never a "random zoom to add energy" (`attention-emotion.md` 10.1), never inside the stillness bite. Not in a founder-story film, which keeps no snap zooms (`playbook-founder-story.md` 5): there a hard punch-in on the cut does this job (`motion-captions.md` 6 keeps snap zooms rare).
 - **Slow push on long talking stretches:** when one A-roll shot must run about 10 to 20 s or more (YouTube long, founder story, a long Reel answer), a continuous push of about 5 to 10% over the whole stretch, slow enough that nobody notices it, so the frame never sits dead. Not on Reels with cuts every few seconds. The founder story's 100 to 108% push over 3 to 8 s on an emotional beat (`playbook-founder-story.md` 5) is the short form of the same move.
 - **The cut after a push:** a slow push ends between 1.05x and 1.1x, so never cut from it back to the same angle at 1.0x (that is the 0.9x to 1.15x framing jump of 6.6). Cut to B-roll, another angle, or a framing at least 1.2x apart.
 - **No jitter:** FFmpeg's `zoompan` places the frame in whole pixels, so a very slow push wobbles, even on a 4x upscale (desk test at 8% over 20 s: the image stepped backward on 144 of 450 frames). Use `perspective` with per-frame evaluation, which moves by fractions of a pixel (desk test: steady forward motion on every frame, never more than 0.15 px per frame, no backward step). The document push in `motion-captions.md` 6.1 moves about 0.5 px a frame, fast enough that `zoompan` stays acceptable there (desk test: one small backward step in 150 frames); if it ever looks uneven, the same `perspective` move works on a looped still.
@@ -269,9 +269,7 @@ N=6; Z="(1+0.22*clip((in-1)/${N},0,1))"
 - Check: frames at the start and end of the push (`-ss`), the face point in the same place, and sharpness at delivery size; QC 2.4 reads the end scale from the EDL.
 
 ### 6.4 Room tone
-- Every gap is filled with the location's own background sound, never digital silence, or the cut becomes audible.
-- Best: the owner records 30 to 60 s of silence in the same room with the same phone at the shoot.
-- Fallback: lift room tone from natural pauses, loop with crossfades under gaps. Denoise before cutting so the tone is consistent.
+Every gap is filled with the location's own background sound, never digital silence. Method in `sound.md` 5.3.
 
 ### 6.5 J and L cuts in talking heads
 - L-cut into B-roll: the owner keeps talking while the picture moves to the proof.
@@ -281,7 +279,7 @@ N=6; Z="(1+0.22*clip((in-1)/${N},0,1))"
 ### 6.6 Checks at every cut
 - Edge on a word boundary, graded clean or checked (6.2.1); none inside a word.
 - Frames either side: eyes open, no framing jump between 0.9x and 1.15x scale.
-- Loudness: momentary loudness should not jump sharply across a dialogue cut (a few LU at most [to verify threshold]).
+- Loudness: momentary loudness should not jump more than about ±2 LU across a dialogue cut.
 - No clicks: check peaks around joins.
 
 Commands to test on first use:
@@ -306,13 +304,7 @@ Removing every breath (robotic, "AI-sounding"); clipping sentence ends; random p
 
 ## 7. Joined sentences need the owner's approval
 
-Documentary editors join parts of different sentences ("frankenbites") to make a thought clear. For A21 this is a trust rule:
-
-1. Any sentence built from two or more separate clips is listed in the edit sheet with the original words and timecodes of each part and the joined result.
-2. The owner approves every such sentence, in V2 if planned or in V4 if it arises in the fine cut. No approval, no join.
-3. Never create a claim (a number, a promise, a result, a customer statement) the owner or the speaker did not make, and never change meaning by joining or by reordering.
-4. The same applies to customer and staff clips: their words keep their meaning, and their consent covers the use.
-5. Removing fillers and pauses inside one continuous sentence is normal editing and does not need this approval, unless removing words changes the meaning (e.g. dropping "not" or a condition).
+Any sentence built from two or more separate clips is listed in the edit sheet with the original words and timecodes of each part and the joined result, and approved at Approval 1 (or at Approval 2 if it arises in finishing). No approval, no join. Removing fillers inside one continuous sentence needs no approval unless it changes the meaning. The full rules live in `story-for-edit.md` 9.
 
 ---
 
@@ -325,7 +317,7 @@ Documentary editors join parts of different sentences ("frankenbites") to make a
 4. Business story: owner, staff and customer bites cross-cut with process B-roll; match cuts between process steps; montages to music; sound bridges between chapters.
 5. Let moments breathe: hold on the face after the words end at emotional peaks (the emotion hold, 8.1).
 6. Cut long first, then remove. Rough cuts usually lose a large share of length by the fine cut.
-7. Screenings: the owner watches the rough cut (V3) and marks only three things: wrong, boring, missing.
+7. Screenings: at Approval 1 the owner watches the rough cut with the finishing plan and A21's suggestions, and marks only three things: wrong, boring, missing.
 
 ### 8.1 The emotion hold
 From Tony Zhou's teaching (*Every Frame a Painting*): emotions take time, and the eyes tell the editor when the feeling has landed. Trimming to the last word kills the feeling.
@@ -334,9 +326,9 @@ From Tony Zhou's teaching (*Every Frame a Painting*): emotions take time, and th
 3. **Where to cut:** at the first eye change after the line: a look down, a blink after a held gaze, a look away, a breath before speaking again. Not when the words stop.
 4. **How Claude finds it:** the line's last word end from the word timings (T); frames every 0.1 s for 3 s after it: `ffmpeg -ss T -t 3 -i clip.mp4 -vf "fps=10,scale=480:-2" hold_%02d.jpg`. Read the eyes frame by frame; the out-point is the frame before the first clear change. If the eyes never change in 3 s, cut at about 2 s.
 5. **Sound under it:** room tone stays; music, if any, does not swell until after the hold (music swells after the line, `sound.md` 7.1). No caption on the silent hold.
-6. **Checks:** the hold is listed in the plan's Notes column; QC 2.8 (stale shots) treats a planned hold as allowed; the owner hears it in the radio edit or sees it in review 1.
+6. **Checks:** the hold is listed in the plan's Notes column; QC 2.8 (stale shots) treats a planned hold as allowed; the owner sees it in the rough cut at Approval 1.
 
-**Stage map:** selects and transcript, radio edit, rough cut (V3, story only, cut long), fine cut (V4, timing, punch-ins, J/L, B-roll, pace check), lock, then sound, colour, captions, graphics.
+**Stage map:** selects and transcript, radio edit, rough cut (V3, story only, cut long), Approval 1, finishing (V4: timing, punch-ins, J/L, B-roll, pace check, then sound, colour, captions, graphics), Approval 2.
 
 ## Myths
 - "Every cut must be invisible." Murch values rightness, not invisibility; social grammar accepts visible jump cuts.

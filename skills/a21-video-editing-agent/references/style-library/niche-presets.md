@@ -1,8 +1,8 @@
 # Niche presets (a starting point, never the decision)
 
-Where A21 starts when it knows the niche, the goal and the raw footage. The latest `~/Movies/MDM Video Studio/00 Common/Trend Watch/` scan for that niche overrides this table; the business's brand kit and ICP override both on look and tone.
+Where A21 starts when it knows the niche, the goal and the raw footage. These are Hemant's defaults and sit last in the order of authority: the brand kit and ICP → this business's `taste.md`, `benchmark.md` and `lessons.md` → the latest `~/Movies/MDM Video Studio/00 Common/Trend Watch/` scan and `what-worked.md` → this table (and Hemant's codes in `owner-styles.md`).
 
-Sources: the YouTube editors' lessons shared by Hemant (2026-12-25), the web sources in `README.md`, and our Apify scan of Hindi self-improvement and business reels (2026-12-24).
+Sources: the YouTube editors' lessons shared by Hemant (2026-12-25), the web sources in `README.md`, and Hemant's Apify scan of Hindi and English self-improvement and business reels (2026-12-24, 141 reels with 100k+ plays from the last 60 days). That scan covers only those niches; for others, run a fresh Trend Watch scan.
 
 For the regulator, the proof allowed, the B-roll to shoot and the sound per industry, see `../industry-playbooks.md` (skill 1.9). This table chooses the style family only.
 
@@ -11,7 +11,7 @@ For the regulator, the proof allowed, the B-roll to shoot and the sound per indu
 | Niche / content | Start with | Common mix | Must-haves |
 |---|---|---|---|
 | Coach, consultant, trainer (authority) | 02 Clean educator | 02 + 05 | 2–3 clean fonts, trustworthy motion graphics, a clear method |
-| Self-improvement, habits, psychology (Hindi) | 08 Animated story | 01 face hook + 08 body + 01 CTA | Character or parable, voice-over, short (30–45 s); our scan's biggest outliers |
+| Self-improvement, habits, psychology (Hindi) | 08 Animated story | 01 face hook + 08 body + 01 CTA | Character or parable, voice-over, short (30–45 s); the biggest outliers in Hemant's Dec 2026 scan of this niche |
 | Business, marketing, sales tips | 03 Retention | 03 + 05 | Bold claim hook, word captions, cutaways; check fatigue in Trend Watch |
 | Finance, investing | 05 Visual explainer | 05 + 03 | Charts, data viz, simplifying complex information |
 | Case study, business breakdown, history | 06 Documentary | 06 + 05 | Maps, timelines, highlights on real documents; story first |

@@ -15,7 +15,6 @@
 | Length | 45–90 s (longer is allowed if the story holds) |
 
 ## Look spec
-*Brand kit fonts and colours always win: choose the brand font and colour closest to the character below. Use the named fonts only when the brand has none.*
 
 | Element | Character |
 |---|---|
@@ -54,7 +53,7 @@ A story arc in the voice (or a voice-over), real photos, documents or footage.
 ## Common mistakes
 - A slow start; the hook still has to land in 2 seconds.
 - Too many fonts and looks.
-- Inventing facts or visuals that look like real proof (never; AI only as clear metaphor).
+- Fake-looking proof: see `../craft-principles.md` 14.
 
 ## Mixes well with
 12 (emotional ending), 05 (explainer charts), 07 (cinematic B-roll).

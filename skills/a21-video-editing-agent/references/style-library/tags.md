@@ -1,6 +1,6 @@
 # Tags (put on every reference reel and every edit plan)
 
-Pick one or more per group. New tags may be added; add them here first so the words stay the same everywhere.
+Pick one or more per group. New tags may be added; add them here first so the words stay the same everywhere. The One Job tags for each picture (`proof`, `feeling`, `contrast`, `stay-on-face`, `cover`) are a different set and live in `../filmmaking-broll.md` 3.
 
 ## Vibe
 funny · serious-authority · emotional · inspirational · premium · relatable · hype · calm · curious · bold-controversial

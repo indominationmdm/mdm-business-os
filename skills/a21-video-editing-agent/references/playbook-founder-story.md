@@ -11,7 +11,7 @@ The one-stop sheet for a 4 to 7 minute video in which the owner tells their own 
 - **For:** trust. A specific, honest founder story answers "why should I trust this person?" before any sales talk.
 - **Use it:** on YouTube and the website, at events and webinars (A5, A7), in WhatsApp follow-ups, and as the source of cut-downs.
 - **Choose it when:** there is a real journey with a cost and a turning point, and the business needs trust more than reach (services, high-ticket, family businesses).
-- **It must lead somewhere.** Founder content is everywhere and attention often fails to become sales [reported, 2024 to 2026]. Without a next step in the funnel it is a vanity film; A21 says so at V0.
+- **It must lead somewhere.** Founder content is everywhere and attention often fails to become sales [reported, 2024 to 2026]. Without a next step in the funnel it is a vanity film; A21 picks the next step from `sales-process.md` at V0 and names it in the finishing plan at Approval 1.
 - **Source:** the script or the beats in `05 Founder & Trust/founder-story.md` (written with the business-setup skill or the founder-story writer). With no script, A21 finds the story in the owner's long talk (often 30 to 90 minutes boiled down to 4 to 7).
 
 ## 2. The goal number
@@ -42,7 +42,7 @@ The HQ file `founder-story.md` holds a facts timeline: before the business, the 
 | 7. The proof | Today | Real results shown: documents, photos, footage |
 | 8. Change, mission and invitation | What drives them | Who they became; what they do now and for whom; the viewer's turn (what the viewer can take from it, in the owner's own words, `story-for-edit.md` 2.7); a soft next step |
 
-Owners skip the **cost** and the **change** (Story Circle "Take" and "Change"), which make the story credible. Empty beats become gap questions at V2 or a pickup recording.
+Owners skip the **cost** and the **change** (Story Circle "Take" and "Change"), which make the story credible. Empty beats become gap questions or a pickup recording, offered as a suggestion at Approval 1.
 
 ### 3.2 Timings
 
@@ -96,7 +96,7 @@ Rules:
 - **Face-led:** the person is the story. Return to the face for every hard memory, the turning point and the invitation.
 - B-roll: old photos (filmed flat in even light), the old place, family, the first product, today's work and proof. Slow founder moments hold 5 to 10 s.
 - **Kuleshov, honestly:** a quiet listening face followed by an old photo of the first shop reads as memory; never use juxtaposition to imply something untrue.
-- No stock laptops and skylines standing in for the real place. An AI re-enactment of a real past moment only with the owner's yes, labelled "Recreation" on screen and declared at upload.
+- No stock laptops and skylines standing in for the real place. An AI re-enactment of a real past moment only as a confirm item at Approval 1 (it touches meaning), labelled "Recreation" on screen and declared at upload.
 - Family members, first employee and first customer on screen only with their consent.
 - Story options that suit founder stories (`playbook-reels-shorts.md` 3, `filmmaking-broll.md` 3): a real photo or document behind every name and date said, and a face card for each new person not on camera (consent first, or the owner's yes for someone who has died).
 
@@ -108,7 +108,7 @@ Rules:
 - **Music arc:** soft or none on the hook, sparse under the struggle (60 to 80 BPM, piano or strings), **drop out at the lowest point or turning line**, build under the turnaround, full at the resolution, a clean ending under the invitation.
 - **Music swells after the emotional line, never before it.** Claude checks each music peak's time sits after its line.
 - **Earned stillness** (from Hayden Hillier-Smith's teaching: restraint makes the serious moment land). At the **single most serious moment** of the film (the loss, the near-shutdown, the parent's sacrifice), strip everything away:
-  1. Marked at V2 as the "stillness bite" in the breakdown, and the owner approves it. **At most once per film**; if no moment is that serious, there is none.
+  1. A21 decides the "stillness bite" and shows it, with its timecode, in the finishing plan at Approval 1. **At most once per film**; if no moment is that serious, there is none.
   2. Music fades out about 1 to 2 s before the bite (`afade=t=out`), never cut off mid-phrase; room tone only under it (full silence only in the black variant of step 3); no SFX.
   3. Picture: one steady shot of the face, no jump cuts, no punch-ins, no B-roll unless the line names a single real photo; the emotion hold applies at its end. **Or black and silence** (from Saif's teaching): when the moment is sudden (an accident, a death, a shutdown), cut to black with full silence for about 1 to 2 s right after it, then back to the face; the raw sound of the moment may rise for a beat just before the cut (`sound.md` 6.1 and 7.1). Still the one stillness of the film, and the only place true digital silence is allowed.
   4. Captions switch to a plain, static style for that span (a separate ASS style, no fade, no highlight).
@@ -116,7 +116,7 @@ Rules:
   6. **By video type:** the stillness belongs to the full founder film. Its teaser and fast cut-downs follow the trailer rule of no dead air (section 11) and never use the stillness span as a gap.
 - Under speech music sits 15 to 20 LU below the voice; emotional passages can rise to about 10 to 12 LU below.
 - **SFX:** almost none; only the real sounds of the business.
-- **Loudness:** −14 to −16 LUFS integrated, true peak at or below −1.5 dBTP, LRA up to about 10 LU.
+- **Loudness:** −14 LUFS integrated, true peak at or below −1.5 dBTP, LRA up to about 10 LU (targets: `sound.md` 4.1).
 - Flag sad piano or slow motion heavier than the line earns; audiences mock overdone sentiment.
 
 ## 8. Colour look
@@ -146,7 +146,7 @@ Rules:
 | Deliverable | Spec | Suffix |
 |---|---|---|
 | Master for YouTube, website, events | 4 to 7 min, 1920×1080, YouTube long settings, SRT alongside | `_YT169` |
-| Full vertical version (if agreed at V0) | 1080×1920, Reels settings. Over 3:00 is not recommended to non-followers (Buffer measured about −49% reach), so this serves followers and the profile, not reach | `_IG916` |
+| Full vertical version (only if `settings.md` or a request turns it on) | 1080×1920, Reels settings. Over 3:00 is not recommended to non-followers (Buffer measured about −49% reach), so this serves followers and the profile, not reach | `_IG916` |
 | Event or webinar copy | The 16:9 master; check loudness for a hall at the venue | — |
 | Review copy | 1280×720 (or 540×960), CRF 26, timecode and version label | `_RC`, `_FC` |
 
@@ -156,7 +156,7 @@ Frame rate constant at the source's rate. Loudness and colour as above.
 
 - Cut-downs are **single moments**: the hardest day, the first customer, the turning point, the "why I do this" line. 30 to 90 s each, reaching 90 s to 3 min only if retention holds.
 - Each is re-edited for Reels: a new hook from inside the moment, burned captions in the Reels style (still restrained for a serious story), a 9:16 reframe that follows the face. Follow `playbook-reels-shorts.md`.
-- A strong founder interview often yields 5 to 10 short pieces; plan them at V0.
+- A strong founder interview often yields 5 to 10 short pieces. **Default = the master + cover;** cut-downs and the teaser are made only if `settings.md` or a request turns them on, otherwise offered as one suggestion at Approval 1.
 - **A 20 to 40 s teaser** for the film (website, events, a launch Reel) is cut the trailer way: sound bed first, one repeatable punch line, picture on the beats, no dead air, the turning point hidden, and nothing promised that the film does not deliver. Method in `playbook-business-story.md` 11. For a founder film, the punch line is the owner's own most quotable line, and the teaser's mood matches the film's (a calm film never gets a hype teaser).
 - Keep the archive (transcript, selects, edit list) so cut-downs can be made months later without re-analysis.
 
@@ -165,19 +165,21 @@ Frame rate constant at the source's rate. Loudness and colour as above.
 | Problem | Fix |
 |---|---|
 | Owner tells the story in strict date order, with a long childhood | Paper edit tries two orders (chronological and start-at-the-crisis); compress early years to one specific detail |
-| No cost, no change ("phir sab theek ho gaya") | Gap questions or a short pickup recording before cutting |
+| No cost, no change ("phir sab theek ho gaya") | Cut with what exists; gap questions or a short pickup recording are one of the suggestions at Approval 1 (no story at all = a hard stop with a shoot list) |
 | Hustle clichés ("kabhi haar mat maano") with no story | Cut them; keep names, places, amounts and dates (specific beats adjectives) |
 | Superlatives with no proof ("city mein number one") | Find a proof bite or document, or cut the claim |
 | Tears without a point; a small setback scored as tragedy | Keep emotion that is earned; lighter music; let the pause carry it |
-| Echo in an office or hall | AI cleanup with the owner's yes; next shoot in a soft room with a clip-on mic |
+| Echo in an office or hall | AI cleanup within the settings.md AI budget, listed in the finishing plan; next shoot in a soft room with a clip-on mic |
 | Family photos shot off a phone screen with glare | Ask for originals, filmed flat in even light or scanned |
 | Hard sell right after the emotional peak | Soft invitation; the offer belongs on the end card and in the description |
 
-## 13. What the owner approves at V2
+## 13. Plan mode only: the V2 screen
 
-For a founder story the **V2 paper edit is the real edit**: owners are attached to their own lines, so the lines are agreed before cutting (`workflow-tools.md` 2).
+On autopilot the same items appear in Approval 1 (SKILL.md). The founder story has **no exception** to the owner's rule: **the rough cut is the paper edit.** Owners are attached to their own lines, so Approval 1 shows every joined line with its original words and timecodes, and no join stays without the owner's yes. A **short radio-edit audio** (the bite order as sound only, a few minutes at most, sent as a WhatsApp document) is offered as one of the suggestions, because a founder hears their own story better than they read it. The stillness bite is A21's decision in the finishing plan; an AI recreation is a confirm item.
 
-**What the owner sees.** The owner gets **one screen**, not the plan file: the hook frames, the style frame, the joins-and-numbers list (every flagged join with its original words, every number, name, date, place and claim to confirm), and **at most 3 yes/no decisions**, each with A21's recommendation. With it goes a **short radio-edit audio** (the bite order as sound only, a few minutes at most, sent as a WhatsApp document), because a founder hears their own story better than they read it. The full plan below stays in `edit-plan-V<n>.md`; the owner's reply to the one screen is the approval.
+The screen below runs only when the owner says "plan dikhao" or `autopilot: off`.
+
+**What the owner sees.** The owner gets **one screen**, not the plan file: the hook frames, the style frame, the joins-and-numbers list (every flagged join with its original words, every number, name, date, place and claim to confirm), and **at most 3 yes/no decisions**, each with A21's recommendation. The full plan below stays in `edit-plan-V<n>.md`; the owner's reply to the one screen is the approval.
 
 1. The macro ABT and the opening question, and where the ending answers it.
 2. The bite order with timecodes, in plain Hindi or Hinglish.
@@ -186,10 +188,10 @@ For a founder story the **V2 paper edit is the real edit**: owners are attached 
 5. Answers to gap questions, or the pickup recording plan; the **best take per beat**, with reasons and slips (`story-for-edit.md` 1).
 6. Who appears and their consent, recorded in `05 Founder & Trust/proof.md`: family, staff, customers; patients and children only with written consent (a child's from a parent).
 7. The music arc (where it drops out), the **stillness bite** if any, and the colour direction, shown on the style frame.
-8. The invitation and the next step; the cut-downs and teaser planned; the hook pick among 2 to 3 variants.
+8. The invitation and the next step; cut-downs and teaser only if settings or a request turn them on; the hook pick among 2 to 3 variants.
 9. Any AI recreation, labelled.
 
-**Health businesses (clinics, physiotherapy, diagnostics, wellness).** The regulated-claims checker runs at V2 on the plan and **again at V5 on the final transcript and every on-screen text** (QC 1.11). For physiotherapy, the ASCI healthcare rules and the NCAHP Act 2021 apply: no claim outside the profession's scope. **No result or cure claims** ("100% theek", "dard hamesha ke liye khatam"), no guarantees, no before-and-after presented as a typical result. **No patient is shown** (face, voice, name, reports) **without written consent**, recorded in `05 Founder & Trust/proof.md`; patient footage never goes to any online tool (transcription, analysis, AI).
+**Health businesses (clinics, physiotherapy, diagnostics, wellness):** the rules and the regulated-claims checker are in `industry-playbooks.md` 2.1 (the single home).
 
 ## 14. Results at V6 (48 hours and 7 days)
 

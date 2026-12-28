@@ -15,7 +15,6 @@
 | Length | 7–30 s is strongest; up to ~70 s when the points are strong (5-point list) |
 
 ## Look spec
-*Brand kit fonts and colours always win: choose the brand font and colour closest to the character below. Use the named fonts only when the brand has none.*
 
 | Element | Character |
 |---|---|

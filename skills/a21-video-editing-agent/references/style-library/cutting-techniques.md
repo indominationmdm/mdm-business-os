@@ -19,6 +19,3 @@ Families say what kind of reel it is. Techniques say how the cuts are timed. One
 
 ## Hybrid: the modern formula
 Fast cuts for attention, story for retention, motion graphics for clarity. Most top creators (MrBeast, Iman Gadzhi, Tech Burner per the editors) combine narrative, rhythmic, montage and motion graphics. A21 starts from narrative (the story of the reel), then adds the others where the family needs them.
-
-## Learning order (for reference)
-Basic non-linear editing, then montage or rhythmic (timing and flow), then narrative plus motion graphics, then hybrid (a signature style).

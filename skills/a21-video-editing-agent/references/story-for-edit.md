@@ -10,12 +10,13 @@ Owner footage is unscripted, so **the story is written in the edit**. A21 works 
 
 Claude cannot watch video, but story work happens mostly in the **transcript**, which Claude reads well. Frames and audio come later, to check that the spoken story holds up on screen.
 
-Where this file sits in the sittings:
-- **V0 Kaam ki samajh:** read Business HQ (ICP, message map, brand voice, founder story file). Agree the video type and the one-line ABT.
-- **V1 Footage:** transcribe into `takes-packed.md`, tag (P/N included), selects, gap questions.
-- **V2 Edit plan (main approval gate):** best take per beat, paper edit as a line-by-line breakdown, structure, hook with 2 to 3 variants, show-don't-tell pass, controlling idea, confirm-with-owner list.
-- **V3 Rough cut (review 1, story):** radio edit, then string-out with A-roll locked; pickup lines if the cut shows a gap.
-- **V4 Fine cut:** B-roll, sound, colour, graphics, captions. Story changes here are expensive; avoid them.
+Where this file sits in the stages (autopilot, the default; `SKILL.md`):
+- **V0 Kaam ki samajh (no owner needed):** read Business HQ (ICP, message map, brand voice, founder story file). Decide the video type and the one-line ABT.
+- **V1 Footage (no owner needed):** transcribe into `takes-packed.md`, tag (P/N included), selects, gaps noted.
+- **V2 story part and V3 rough cut (A21 decides):** best take per beat, paper edit as a line-by-line breakdown in `edit-plan-V<n>.md`, structure, the hook, show-don't-tell pass, controlling idea, confirm-with-owner list; then radio edit and string-out with A-roll locked.
+- **Approval 1 ("Approved: rough cut <video-id>", review round 1):** the rough cut, the finishing plan, at most 3 suggestions (a pickup line, a radio edit, a stronger hook), the joins and the confirm list (below).
+- **V4 Finishing:** B-roll, sound, colour, graphics, captions. Story changes here are expensive; avoid them.
+- **Approval 2 ("Approved: final <video-id>", review round 2):** the finished video and review sheet.
 - **V6 Results:** map retention dips back to transcript lines.
 
 ---
@@ -29,8 +30,8 @@ Rule: decide the story as text, cheaply, before touching picture. Why: reorderin
 | 1. Transcribe | Every clip, word-level timestamps, speaker labels. Keep the original language (Hindi, Hinglish, regional). A translated copy sits alongside, never replaces it. All clips go into one packed file (below). | `transcript/takes-packed.md` + translation |
 | 2. Tag (log) | Per passage: theme (origin, struggle, cost, turning point, customer, product, values, proof/number, humour, emotion peak); value-in/value-out (section 3); **P or N** (new information or a story move, or not; `editing-craft.md` 5.5); usability (clean audio, eyes to lens, energy); speaker role. | Tagged transcript |
 | 3. Selects | Every bite worth considering: file, in, out, speaker, text, tags. Keep 1.5 to 2 times more than needed; some bites die when picture is added. Where a line was said in several takes, pick the best take per beat (below). | Selects table (CSV or JSON) |
-| 4. Paper edit | Arrange selects in story order as text, with bracketed notes for B-roll, music, on-screen text. Try two orders (chronological and start-at-the-crisis) and compare. | Paper edit for the V2 plan |
-| 5. Radio edit | Assemble the paper edit as audio only. It must work with eyes closed. If it does not, no B-roll will save it. Can be sent to the owner on WhatsApp. | Listen file |
+| 4. Paper edit | Arrange selects in story order as text, with bracketed notes for B-roll, music, on-screen text. Try two orders (chronological and start-at-the-crisis) and compare. | Paper edit in `edit-plan-V<n>.md` |
+| 5. Radio edit | Assemble the paper edit as audio only. It must work with eyes closed. If it does not, no B-roll will save it. A21 listens to it itself; sending it to the owner on WhatsApp is offered as a suggestion at Approval 1. | Listen file |
 | 6. String-out | Place the radio edit as picture. **A-roll locked before any B-roll.** | Rough cut (V3) |
 | 7. Verify on picture | 1 to 3 frames per chosen bite: face visible, eyes open, in focus, not looking off-camera. Text that reads well can play badly. | Bite pass/fail list |
 | 8. B-roll layer | Only after A-roll lock: cover jump cuts, show what is said, add pace. Kept as a separate layer in the plan. | B-roll map |
@@ -56,13 +57,15 @@ For a founder story, a scripted Reel with retakes, or any shoot where a line was
 1. Group the takes of each beat (same idea, same planned line) from `takes-packed.md`.
 2. Judge each take on: words complete and as meant; slips (a stumble, a wrong number, a restart, a word swallowed); energy and pitch variation; fillers; eyes to lens and expression in 1 to 3 frames; audio (noise, clipping). Emotion outweighs polish (`editing-craft.md` 1).
 3. Choose one take per beat, with **a one-line reason** (what made it best: the cleanest delivery, eyes on the lens, the number said right) and **the slips named** for every take not chosen and for any slip kept in the chosen one. A slip that cannot be avoided is kept and named, never hidden by a join that changes meaning.
-4. For long shoots this can run as a separate sub-agent pass that gets the packed transcript, the approved structure, the runtime target and the known slips, and returns the table; Claude then checks it against frames.
-5. The owner sees the choices in V2 next to the flagged joins: beat, chosen take, reason, slips. A changed choice is recorded in `video-status.md`.
+4. For long shoots this can run as a separate sub-agent pass that gets the packed transcript, the chosen structure, the runtime target and the known slips, and returns the table; Claude then checks it against frames.
+5. The choices are shown at Approval 1 next to the flagged joins: beat, chosen take, reason, slips. A changed choice is recorded in `video-status.md`.
 
 ### Pickup lines after the rough cut (V3)
 
+This file is the single home for pickup lines; other files point here.
+
 From Mario Joos's teaching that narration is best recorded after the picture is roughly cut, so the voice answers what is on screen. For an SME this fills real gaps.
-1. After the rough cut, Claude lists what the story still lacks in words: a bridge between two bites, a clearer hook line, a signpost ("ab doosri galti"), a missing fact the owner already confirmed.
+1. After the rough cut, Claude lists what the story still lacks in words: a bridge between two bites, a clearer hook line, a signpost ("ab doosri galti"), a missing fact the owner already confirmed. The pickup sheet is offered as one of the Approval 1 suggestions; the owner records only if they take it.
 2. Claude writes **1 to 5 pickup lines** in the owner's own words and style (built from their transcript phrases, never a new claim, number or promise; any fact goes on the confirm-with-owner list). Each line on a pickup sheet: timecode where it goes, why it is needed, the line, and how to say it (calm "to" or energetic "toward").
 3. The owner records them **on the same phone, in the same place, at the same distance** as the main shoot, 3 takes each, plus 20 to 30 s of room silence (`workflow-tools.md` 3.5).
 4. Claude matches the sound to the main take (EQ, room tone, loudness) and picks the best take by the method above.
@@ -71,22 +74,20 @@ From Mario Joos's teaching that narration is best recorded after the picture is 
 By type:
 - **Reel/Short:** one idea, 3 to 8 bites. The paper edit is a short list. One long owner interview usually yields 5 to 15 Reels, each with its own ABT.
 - **YouTube long:** a paper edit per chapter, plus a re-hook map (section 7).
-- **Founder story:** the heaviest paper edit. 30 to 90 minutes of talk boils down to 4 to 7 minutes.
+- **Founder story:** the heaviest paper edit. 30 to 90 minutes of talk boils down to 4 to 7 minutes. No exception to autopilot: the rough cut is the paper edit shown at Approval 1, and the radio edit is offered as a suggestion.
 - **Business story:** selects across several speakers (owner, staff, customers). Tag speaker role and proof.
 
-### The owner-approval gate (V2)
+### What Approval 1 shows (the story side)
 
-The paper edit is the main thing the owner approves. Present it in plain Hindi or Hinglish, not editing jargon. It must contain:
+On autopilot A21 decides the paper edit itself, makes the rough cut from it, and shows the owner the result at Approval 1 ("Approved: rough cut <video-id>"), in plain Hindi or Hinglish, not editing jargon. Next to the rough cut review copy and the finishing plan (`SKILL.md`), the story side contains:
 1. The one-line ABT and the controlling idea.
 2. The opening story question and where the ending answers it.
-3. The bite order (short quotes with times), with B-roll and music notes in brackets.
-4. **Flagged joins:** any reorder of bites across topics, and any join inside a sentence, listed separately for a yes or no.
-5. **Gap questions:** what the story needs that the footage lacks (for example the cost, the turning point, proof). Asked as simple questions, or as a pickup recording request.
-6. The **confirm-with-owner list:** every number, name, date, place, claim and superlative.
-7. The **best take per beat** table (above), with reasons and named slips.
-8. **Creative alternatives** where a real choice exists (below).
+3. **Flagged joins:** any reorder of bites across topics, and any join inside a sentence, listed separately for a yes or no.
+4. The **confirm-with-owner list:** every number, name, date, place, claim and superlative.
+5. The **best take per beat** table (above), with reasons and named slips.
+6. **Gaps** (what the story needs that the footage lacks: the cost, the turning point, proof) become one of the **at most 3 suggestions** (a pickup line, a re-shoot, a radio edit, a stronger hook), each with what it adds and its effort. If the gap leaves no watchable video, it is the unusable-footage hard stop (a shoot list), not a suggestion.
 
-No rough cut starts until the owner says yes. Changes after V3 should be story-level only; after V4, only small fixes.
+Changes after Approval 1 should be small story fixes only; after V4, only small fixes. **Plan mode only** ("plan dikhao" or `autopilot: off`): the same items plus the bite order go to the owner before any cut, as "Approved: edit plan V<n>", and no rough cut starts before it.
 
 ### The line-by-line breakdown (in `edit-plan-V<n>.md`)
 
@@ -102,15 +103,15 @@ The paper edit is written as a table with one row per script line or beat, so pi
 | Sound | Music on/off and which track or mood, SFX on the word or event, silence, room tone, a drop-out |
 | Notes | Join flags, emotion hold, stillness bite, pickup needed, alternative A/B/C |
 
-The owner never reads this table on the V2 screen; it is Claude's plan and the editor's handoff. The one screen shows only what needs the owner's eye.
+The owner never reads this table; it is Claude's plan and the editor's handoff. Approval 1 shows only what needs the owner's eye.
 
-### Creative alternatives (V2)
+### Creative alternatives
 
-Indian trailer editors build two or three openings and choose; the same habit avoids revision rounds here.
-1. **Always for the hook:** 2 to 3 opening variants (a different first line, a proof-first frame, a different on-screen text; for a true story also the outlier-fact line or the photo-stack opener, `attention-emotion.md` 4), each with its frames. These are variants inside the one hook pick, never extra decisions. Optionally a 3 to 5 s low-resolution render of each from the source (`-crf 30`, 540×960) so the owner sees, not reads.
-2. **Elsewhere only where a real choice exists:** for example two B-roll treatments of the proof section, or a chronological versus start-at-the-crisis order for a founder story. At most two such sections.
-3. The **one-screen limit holds:** the hook pick plus at most two other picks, so the owner never faces more than 3 decisions; every pick carries Claude's recommendation. Other sections go ahead on the recommendation, written in the plan. The stillness bite (`playbook-founder-story.md` 7) is approved inside the radio edit, not as a separate decision. At a business's first video, the motion personality pick (`motion-captions.md` 8) takes one of the two non-hook slots; it never adds a fourth decision. At a first video with AI jobs, the three slots are the hook, the motion pick and the AI jobs (`ai-models-map.md` 3; the AI style line rides inside the AI-jobs decision or is asked at the end of V1); creative alternatives wait for the next video or go ahead on the recommendation. Teaser opening variants are shown with the teaser's own review copy (V4 or V5), not on the V2 screen.
-4. The owner's choice, in their words, goes in `video-status.md` and the plan's Notes column; an unchosen variant is kept only as text, never rendered at full quality.
+Indian trailer editors build two or three openings and choose; A21 does the choosing itself.
+1. **The hook:** A21 weighs 2 to 3 opening options (a different first line, a proof-first frame, a different on-screen text; for a true story also the outlier-fact line or the photo-stack opener, `attention-emotion.md` 4) against frames, **picks one, cuts it into the rough cut, and records one line of why** in the plan's Notes column and `video-status.md`. The hook variants are rendered for the owner (3 to 5 s low-resolution renders from the source, `-crf 30`, 540×960) only in plan mode or when `versions` in `settings.md` turns them on.
+2. **Elsewhere,** where a real choice exists (two B-roll treatments of the proof section, a chronological versus start-at-the-crisis order for a founder story), A21 picks and records why. If the other option is clearly worth the owner's look, it becomes one of the at most 3 suggestions at Approval 1.
+3. The stillness bite (`playbook-founder-story.md` 7) rides inside the rough cut. The motion personality and style frame were picked once at setup (`settings.md`; `motion-captions.md` 8). AI jobs are listed with cost in the Approval 1 finishing plan (`ai-models-map.md` 3). Teaser opening options are handled the same way, shown with the teaser's own review copy.
+4. A21's pick and its reason (or the owner's override, in their words) go in `video-status.md` and the plan's Notes column; an unchosen option is kept only as text, never rendered at full quality.
 
 ### Commands to test on first use
 
@@ -132,7 +133,7 @@ Common mistakes: cutting picture before the story is decided; translating early 
 
 ## 2. Structures, chosen by video type
 
-Rule: pick the structure from the video type and the real material, not from habit. Write a one-sentence ABT first; if you cannot, the story is not there yet, so ask the owner.
+Rule: pick the structure from the video type and the real material, not from habit. Write a one-sentence ABT first; if you cannot, the story is not there yet: suggest the missing piece at Approval 1 (a pickup line), or, if no watchable story remains, stop with the unusable-footage hard stop and a shoot list.
 
 ### 2.1 Three-act, scaled
 
@@ -159,7 +160,7 @@ Mistake: forcing an "all is lost" on a business whose story is steady growth. Us
 
 Dan Harmon's eight steps: You (comfort zone), Need, Go, Search, Find, **Take** (the price paid), Return, **Change** (who they became). [established]
 
-Owners tell You, Need, Go, Find ("I started, then it worked"). They skip Take and Change, which are what make a founder story credible and moving. Map selects to the eight steps in a table; any empty step becomes a gap question at V2 (for example, "Is safar mein sabse badi keemat kya chukani padi?", "What was the biggest price you paid?"). A long video can hold one mini-circle per chapter.
+Owners tell You, Need, Go, Find ("I started, then it worked"). They skip Take and Change, which are what make a founder story credible and moving. Map selects to the eight steps in a table; any empty step becomes a pickup-line suggestion at Approval 1 (for example, "Is safar mein sabse badi keemat kya chukani padi?", "What was the biggest price you paid?"). A long video can hold one mini-circle per chapter.
 
 ### 2.3 ABT and the but/therefore test
 
@@ -189,7 +190,7 @@ Conflict resolved by type: in a **founder story** the owner is the protagonist b
 
 Kenn Adams's improv skeleton: Once upon a time / Every day / Until one day / Because of that / Because of that / Until finally / Ever since then. Spread via Pixar (Emma Coats's 2011 tips, which were never official Pixar rules). [established]
 
-Use it to outline a 60 to 90 s story Reel or a 2-minute brand film. Each line points to one or two selects. Show the filled spine to the owner in plain Hindi at V2.
+Use it to outline a 60 to 90 s story Reel or a 2-minute brand film. Each line points to one or two selects. Write the filled spine in the plan; at Approval 1 it can stand in plain Hindi as the story summary next to the rough cut.
 
 Useful related craft points: we admire trying more than succeeding; know the ending before the middle; coincidence that gets someone *out* of trouble feels like cheating.
 
@@ -217,10 +218,10 @@ From Saif's teaching (Editing School, a 2026 class), in our words. Many story vi
 4. **Point C, the viewer's turn:** one short closing beat where the speaker says what the viewer can take from this, framed widely enough that the viewer sees their own want in it: the lesson lifted from this owner's case to the viewer's own postponed goal. This is what turns viewers into followers, not just views. Only then the soft next step.
 
 Rules for C, kept honest:
-- It comes only from what the owner really learned and **said on camera**. If it is missing, a pickup line (1) may be drafted only from the owner's own words elsewhere in the footage or the V0 talk; the owner approves and records it. Claude never invents a moral, and none appears as on-screen text without the owner's yes.
+- It comes only from what the owner really learned and **said on camera**. If it is missing, a pickup line (1) may be drafted only from the owner's own words elsewhere in the footage or the Business HQ founder story file, offered as an Approval 1 suggestion; the owner approves and records it. Claude never invents a moral, and none appears as on-screen text without the owner's yes.
 - No hustle clichés, no guilt, no promise that the viewer will get the owner's result (`attention-emotion.md` 7). For a regulated business, C is checked like any claim (SKILL V0 step 4).
 - It fits the type: in a **founder story** it is the change and mission beat (`playbook-founder-story.md` 3.1, beat 8); in a **business story** it is the controlling idea turned toward the viewer; in a **story Reel** it is a one-line takeaway after the payoff, before the end (`playbook-reels-shorts.md` 3). Explainers and offer Reels need no C.
-- Short: about 5 to 10% of the running time. If the footage has no such line, C is a gap question at V2, never invented.
+- Short: about 5 to 10% of the running time. If the footage has no such line, C becomes a pickup-line suggestion at Approval 1, never invented.
 
 ---
 
@@ -264,7 +265,7 @@ Bernard: the opening sets the story question for the whole film, and the ending 
 From Hayden Hillier-Smith's teaching (Andrew Stanton's "2 + 2"): give the viewer two and two and let them add it up. When the picture already says a line, the spoken line is redundant, and the viewer working it out is more engaging than being told.
 1. Read each line of the breakdown against its On screen column. Mark a line **redundant** when the picture shows the same fact (the line says what the hands are visibly doing, or names what is plainly in frame).
 2. Suggest one of: drop the line and let the picture carry it; trim the line to the part the picture cannot show (the reason, the cost, the feeling); or keep the line and drop the obvious shot.
-3. **The meaning rule stays:** a line is removed only if what the speaker meant is still fully there. Never drop a "not", a condition, a number the viewer needs, or the only statement of a claim. A removed claim, number or promise goes to the owner as a yes/no.
+3. **The meaning rule stays:** a line is removed only if what the speaker meant is still fully there. Never drop a "not", a condition, a number the viewer needs, or the only statement of a claim. A removed claim, number or promise goes on the Approval 1 confirm list as a yes/no.
 4. Never apply it to the hook's spoken line on Reels (sound-off viewers still need the text hook) or to the next step at the end (it must be said and shown).
 5. Note the time saved in the plan; it often brings a long cut to target without losing a beat.
 
@@ -315,7 +316,7 @@ Options:
 4. **Mosaic:** 4 to 8 voices build one theme, ending on the owner's line.
 
 Rules:
-1. The owner approves the controlling idea at V2, before cutting.
+1. A21 writes the controlling idea before cutting and states it in the Approval 1 finishing plan.
 2. Real customers only, with consent. Testimonials specific (before, after, a detail) and unscripted. Guiding questions are fine; writing lines for customers is not.
 3. Proof in the final third, shown visually.
 4. End on a human moment or the controlling idea, then a brief logo and CTA.
@@ -359,7 +360,7 @@ Rules:
 4. Pattern interrupts serve the story; they are not random.
 5. **End:** pay off, one clear CTA, end. Long outros lose viewers.
 
-Claude: build a retention map (timestamp to hook, re-hook, payoff) in the V2 plan; flag any stretch over ~90 s with no new question, reveal or visual change; draft chapter titles from the paper edit. At V6, map each dip to its transcript line (method in `attention-emotion.md`). A dip at an "and then" transition confirms the diagnosis.
+Claude: build a retention map (timestamp to hook, re-hook, payoff) in `edit-plan-V<n>.md`; flag any stretch over ~90 s with no new question, reveal or visual change; draft chapter titles from the paper edit. At V6, map each dip to its transcript line (method in `attention-emotion.md`). A dip at an "and then" transition confirms the diagnosis.
 
 ---
 
@@ -391,35 +392,37 @@ Claude: match bites to the ICP's emotional drivers from Business HQ; flag melodr
 
 ## 9. Honesty rules (non-negotiable)
 
+This section is the single home for the joins and honesty rules; other files point here.
+
 1. **No frankenbites that change meaning.** Stitching half-sentences into a new claim is a known ethics problem in documentary and reality TV. Removing fillers, false starts and repeats is fine. Changing what the owner meant is not.
-2. **Flag every risky join at V2:** any reorder of bites across topics, and any join inside a sentence, goes on the flagged-joins list for the owner's yes.
+2. **Flag every risky join at Approval 1** (or at Approval 2 if it arises in finishing): any reorder of bites across topics, and any join inside a sentence, goes on the flagged-joins list for the owner's yes.
 3. **Confirm-with-owner list:** every number, name, date, place, award and claim. Auto-transcripts err most on exactly these. Nothing on the list reaches V5 unconfirmed.
 4. **Superlatives** ("best", "No. 1", "first in the city") need proof in the footage or get cut.
 5. **No fakes:** no fake testimonials, actors posed as customers, AI-generated "customers", invented numbers, staged before/after. AI footage is labelled where platforms require.
 6. **Consent:** no customer names, phone numbers or faces without consent; family members too.
 7. **Proportion:** do not cut a story to look harder or more heroic than it was.
-8. **Missing material is asked for, never invented.** If a claim needs proof the footage does not have, mark it and ask.
+8. **Missing material is asked for, never invented.** If a claim needs proof the footage does not have, mark it: an unsupported claim is a hard stop (`SKILL.md`); missing proof footage becomes a suggestion at Approval 1.
 9. **No borrowed footage passed off as the owner's.** Do not join other people's clips so they look like the owner's own continuous action (one "jump" made from three people's jumps) when the shot works as `proof`. As a `feeling` or `cover` picture it is allowed only when it is true to what happened and each footage owner has agreed in writing, with a `licences.csv` row; never tagged `proof` (`filmmaking-broll.md` 3).
 
 ---
 
 ## 10. Checklist
 
-Planning (V0 to V2)
+Planning (V0 to V2 story part, no owner needed)
 1. Read Business HQ: ICP pains and words, message map, brand voice, founder story file.
 2. Transcribe with word timestamps into `takes-packed.md` (cached clips reused); original language kept, translation separate.
 3. Tag theme, value-in/out, P/N, usability, speaker role, proof, emotion peak; best take per beat with reasons and slips.
-4. One-line ABT (per chapter for YouTube). None possible means ask the owner.
-5. Choose the structure by type; map selects to beats; list gaps as simple questions.
+4. One-line ABT (per chapter for YouTube). None possible means a pickup suggestion, or the unusable-footage hard stop.
+5. Choose the structure by type; map selects to beats; note gaps as suggestions.
 6. Write the controlling idea and the opening question; check the ending answers it.
-7. Write the line-by-line breakdown; run the show-don't-tell pass; prepare 2 to 3 hook variants.
-8. Present the paper edit, flagged joins, best takes, the picks and the confirm-with-owner list. Get a yes.
+7. Write the line-by-line breakdown; run the show-don't-tell pass; pick the hook and record why.
+8. Write the paper edit, flagged joins, best takes, A21's picks with reasons and the confirm-with-owner list in `edit-plan-V<n>.md`. The rough cut follows; all of it is shown at Approval 1.
 
 Rough cut (V3)
 9. Radio edit works with eyes closed.
 10. No "and then" transitions; no three same-charge bites in a row; no stalled stretch (P/N tag) left unexplained.
 11. Every chosen bite frame-checked.
-12. A-roll locked, then B-roll.
+12. A-roll locked, then B-roll (B-roll finishing waits for "Approved: rough cut").
 
 Type gates
 13. Reel: one idea, hook from inside the story, one loop, payoff in last 20%, quick end, a reason to send.

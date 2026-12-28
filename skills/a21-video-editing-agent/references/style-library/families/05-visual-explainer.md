@@ -15,7 +15,6 @@
 | Length | 30–60 s |
 
 ## Look spec
-*Brand kit fonts and colours always win: choose the brand font and colour closest to the character below. Use the named fonts only when the brand has none.*
 
 | Element | Character |
 |---|---|
@@ -52,7 +51,7 @@ Clear mentions to hang visuals on; a frame that leaves room for a side panel or 
 4. A small SFX on each visual arrival.
 
 ## Common mistakes
-- Labels instead of explanation (a word on screen is not a picture).
+- Labels instead of explanation (`../craft-principles.md` 5).
 - Centre cards that cover the face too long; use metaphor B-roll plus a small top tag.
 - Visuals arriving late; they must land on the word.
 

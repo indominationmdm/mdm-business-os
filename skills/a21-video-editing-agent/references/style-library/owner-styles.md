@@ -1,16 +1,20 @@
-# Owner style codes (A to M): order a style by its code
+# Style codes A to M (Hemant's defaults): order a style by its code
 
-State as of 26 Dec 2026. Built from Hemant Vyas's own study of 19 reels he likes (talking heads, a podcast clip, a stage talk, a product film, an AI demo and a long vertical vlog), measured by FFmpeg, watched by an AI viewer (Magnific `video_analyze`) and judged frame by frame. The full study, frame sheets and one reel note per reel sit on Hemant's computer in `~/Movies/MDM Video Studio/00 Common/Trend Watch/owner-picks/2026-12-26 talking-head study/` and the family folders of `00 Common/Reel Style Library/`. On another computer, these codes still work as written here.
+> **Hemant's default codes** (the plugin author's study of 19 reels he likes). They ship to every participant. This business's `taste.md` and benchmark come first; use a code when the owner names it or it scores best.
 
-**How an owner orders:** "Is video ko **Style A** mein edit karo", or "**R01 jaisa** banao" (Hemant's computer), or names two codes for a mix ("D with the I ending"). A21 then:
-1. reads the code below (and, where it exists, the reel note and frame sheet);
+State as of 26 Dec 2026. Built from Hemant Vyas's own study of 19 reels he likes (talking heads, a podcast clip, a stage talk, a product film, an AI demo and a long vertical vlog), measured by FFmpeg, watched by an AI viewer (Magnific `video_analyze`) and judged frame by frame. The full study, frame sheets and reel notes (R01, R02…) exist only on Hemant's computer (`~/Movies/MDM Video Studio/00 Common/Trend Watch/owner-picks/2026-12-26 talking-head study/` and the family folders of `00 Common/Reel Style Library/`). On a participant's computer those files are not there: A21 uses the written DNA and codes below, which work as written.
+
+**How an owner orders:** "Is video ko **Style A** mein edit karo", or names two codes for a mix ("D with the I ending"). "**R01 jaisa** banao" works only on Hemant's computer, where the reel notes exist. A21 then:
+1. reads the code below (and, where it exists on this computer, the reel note and frame sheet);
 2. checks the raw footage has what the code needs (last column). If not, A21 says so in one line and offers the nearest code that fits;
-3. treats the code as the **winning candidate** in the scored style decision (`decision-process.md` step 3), still scoring two others so the owner sees the trade-off;
+3. treats the code as the **winning candidate** in the scored style decision (`decision-process.md` step 3), still scoring two others so the owner sees the trade-off at Approval 1;
 4. maps the look onto the business's brand kit: the brand's fonts and colours always win over the reference look. The method is borrowed, never the creator's content, graphics or music.
 
 ---
 
 ## 1. The shared DNA (all 19 reels)
+
+Measured in Hemant's 19 reels; descriptive, not rules. Where a playbook or this business's taste says otherwise, the playbook wins.
 
 1. **Zero dead air:** every pause over 0.15 s and every filler cut.
 2. **The picture changes every 1 to 4 s** (median about 2.3 s; the premium podcast clip 0.9 s): a cut, a punch-in of 110 to 150 %, a B-roll insert or a graphic.
@@ -25,7 +29,7 @@ State as of 26 Dec 2026. Built from Hemant Vyas's own study of 19 reels he likes
 11. **A clear ending:** a comment keyword, a share line, a follow card, or a loop.
 12. **Editorial serif accent:** sans-serif captions with one word or the hook in an italic serif.
 
-**The premium agency layer** (Ayush Wadhwa's reels, the owner's top pick):
+**The premium agency layer** (Ayush Wadhwa's reels, Hemant's top pick; also measured, not rules):
 
 13. **Designed depth:** big words and graphics placed **behind** the speaker (person matte over text).
 14. **Proof first:** the biggest real result (a brand, a real number counter) inside 5 s, from `proof.md` only.
@@ -63,7 +67,7 @@ State as of 26 Dec 2026. Built from Hemant Vyas's own study of 19 reels he likes
 
 | Need | How A21 builds it (`../resources-and-tools.md` 2 for the tool choice) |
 |---|---|
-| Person cut-out (A corner face, I and J text behind subject) | A person matte: Magnific `video_remove_background` or `video_segment` (upload, owner's yes), HeyGen background removal, or a local matting tool installed with a yes (`workflow-tools.md` 6.6). Text layer between background and matte in FFmpeg overlay. Test 5 s first; hair edges checked at 200 % |
+| Person cut-out (A corner face, I and J text behind subject) | A person matte: Magnific `video_remove_background` or `video_segment` (upload within the settings.md uploads permission, listed in the finishing plan), HeyGen background removal, or a local matting tool installed at the one-time setup (`workflow-tools.md` 6.6). Text layer between background and matte in FFmpeg overlay. Test 5 s first; hair edges checked at 200 % |
 | Mockups, counters, rounded cards, device moves (A, H, K, L) | HyperFrames (local HTML to video, `motion-captions.md` 10) with the brand's real screens; Magnific `mockups_generate` for a device frame |
 | 3D logo or chrome badge (I) | Only the business's own logo, made 3D with an image or 3D model, checked against the real logo; never another brand's logo |
 | Before/after (L) | Real before and real after footage first; an AI change only when AI change is the topic, said out loud and labelled |

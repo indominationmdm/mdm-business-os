@@ -1,16 +1,19 @@
 # Industry playbooks: editing for each kind of business
 
-Version 1.0, 2026-12-28. Added in skill 1.9 at Hemant's request, so that a clinic, a builder, a bakery and a coach do not get the same edit.
+So that a clinic, a builder, a bakery and a coach do not get the same edit. State as of 28 Dec 2026. This file is the single home of the industry rules (health and other regulated claims); playbooks point here.
 
 **How to use it.** At V0, find the business's row below and copy into `video-status.md`:
 - the **rules line**: what must be on screen and what may never be;
 - the **shoot card**: what to film (sent to the owner before the shoot, section 3);
-- the **starting styles**: they feed the V2 style decision.
+- the **starting styles**: they feed the scored style decision (`style-library/decision-process.md`).
 
 The order of authority:
 1. The owner's brand kit and ICP decide the look and the tone.
-2. The newest Trend Watch scan for the niche decides what is working now.
-3. This file is the starting point.
+2. This business's `taste.md`, `benchmark.md` and `lessons.md`.
+3. The newest Trend Watch scan for the niche and `what-worked.md` decide what is working now.
+4. The presets: this file's starting styles, `style-library/niche-presets.md`, and the style codes A to M in `style-library/owner-styles.md` (Hemant's defaults as the plugin author; used when the owner names one or it scores best).
+
+The rules lines are not presets: they always apply.
 
 `style-library/niche-presets.md` gives the style family per niche. This file adds what a niche table cannot hold: the regulator, the proof that is allowed, the B-roll to shoot, the sound and the caption language.
 
@@ -39,7 +42,7 @@ Each row lists:
 
 ### 2.1 Clinic and health (physio, dental, skin, eye, diagnostics, ayurveda, nutrition)
 - **Who watches:** patients and families looking for trust and safety. Usually Hindi-first, with Devanagari captions in tier-2 and tier-3 cities.
-- **Styles:** 02 Clean educator first; 06 for the doctor's story; Style A or I for talking heads. No hype (04).
+- **Styles:** 02 Clean educator first; 06 for the doctor's story; Style A or D for talking heads, I for interview or podcast clips. No hype (04).
 - **Proof B-roll:**
   - the clean clinic, the equipment, the doctor's hands demonstrating on a consenting staff member or on a model;
   - certificates shown with private numbers blurred.
@@ -49,13 +52,16 @@ Each row lists:
   - no before-and-after or patient result without written consent and the regulator's allowance;
   - never a patient's face without written consent; footage with patients is never uploaded to an online tool;
   - the Drugs and Magic Remedies Act 1954 bars ads that claim to treat its scheduled diseases and conditions (the full list is on India Code);
-  - ASCI healthcare guidelines; physiotherapy also under the NCAHP Act 2021; doctors also check the current NMC conduct rules at V0.
+  - ASCI healthcare guidelines; physiotherapy also under the NCAHP Act 2021 (no claim outside the profession's scope); doctors also check the current NMC conduct rules at V0;
+  - no result or cure claims ("100% theek", "dard hamesha ke liye khatam"), no guarantees, no before-and-after presented as a typical result;
+  - every patient's written consent is recorded in `05 Founder & Trust/proof.md`; patient footage never goes to any online tool (transcription, analysis, AI);
+  - the regulated-claims checker runs on the rough cut and finishing plan before Approval 1, and again at V5 on the final transcript and every on-screen text (QC 1.11). This holds for every video type, founder and business stories included.
 
 ### 2.2 Coach, consultant, trainer, education and edtech
 - **Who watches:** owners, students, parents. They want a clear method and proof of thinking.
 - **Styles:**
   - 02 Clean educator + 05;
-  - Style A, B, G for authority;
+  - Style A or D for authority (E on a set with character), B for a story with proof, J for seminar clips;
   - 08 animated parable for psychology and habits;
   - Style L for before/after demos.
 - **Proof B-roll:** the class or session (people with consent), the frameworks drawn, real student work with permission, the stage.
@@ -99,7 +105,7 @@ Each row lists:
 
 ### 2.5 Retail, fashion, saree, jewellery, home decor
 - **Who watches:** shoppers who want to see the product on a person and in a home.
-- **Styles:** 07 + 04 for collections; 01 UGC try-on; Style C for "real voices".
+- **Styles:** 07 + 04 for collections; 01 UGC try-on; real customer voices by `playbook-testimonial.md`.
 - **Proof B-roll:** the product in daylight and in hand, fabric texture macro, the price tag (owner's numbers), the shop.
 - **Sound:** trend-shaped but licensed music; whoosh on outfit changes.
 - **Captions:** short; product names and prices from `products.md`.
@@ -128,7 +134,7 @@ Each row lists:
 
 ### 2.8 Finance, insurance, CA, tax, loans
 - **Who watches:** savers, families and small owners worried about money. Trust beats excitement.
-- **Styles:** 05 Visual explainer + 02; Style G (stats grid) with sourced numbers.
+- **Styles:** 05 Visual explainer + 02, with a stats grid of sourced numbers.
 - **Proof B-roll:** charts rebuilt from source numbers with a source line; the office; never fake screenshots.
 - **Rules line:**
   - **Mutual funds:** the standard warning "Mutual Fund investments are subject to market risks, read all scheme related documents carefully" (no words added or removed), visible on screen and read aloud in audio-visual ads; earlier circulars set at least 5 seconds; check the current SEBI advertisement code at V0;
@@ -178,7 +184,7 @@ Write the card into `brief.md`. A shoot that ignored the card is noted in `intak
 ## 4. Audio for noisy places
 
 Shops, clinics, kitchens and factories are noisy. In V1 intake, when the noise floor is above about −50 dBFS or the voice is under traffic, a fan or a crowd:
-- plan a cleanup step: local first (`sound.md`), then Magnific `audio_clean_speech`, with the extracted audio only and its cost in the Make list;
+- plan a cleanup step: local first (`sound.md`), then Magnific `audio_clean_speech`, with the extracted audio only, within the settings.md AI budget and uploads permission, its cost in the finishing plan's AI jobs;
 - never send audio of a patient consultation.
 
 ## Sources (checked 28 Dec 2026)

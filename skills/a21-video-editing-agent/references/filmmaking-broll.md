@@ -2,7 +2,7 @@
 
 State as of 23 Dec 2026. Re-check facts marked [reported] or [to verify] online before relying on them.
 
-Use this file in V1 (footage check), V2 (edit plan, B-roll map, missing shots) and whenever the owner must shoot again. Claude cannot watch video: every check below works from `ffprobe` metadata, extracted frames, the transcript and FFmpeg measurements.
+Use this file in V1 (footage check), V2 (story plan, B-roll map, missing shots), the Approval 1 finishing plan and whenever the owner must shoot again. Claude cannot watch video: every check below works from `ffprobe` metadata, extracted frames, the transcript and FFmpeg measurements.
 
 Evidence marks: [established] widely agreed craft or official docs; [research] studies; [reported, date] trade or creator data; [to verify] not confirmed.
 
@@ -56,7 +56,7 @@ Static, pan, tilt, push-in (rising importance), pull-out (reveal, ending), follo
 
 ## 2. Lighting checks
 
-[established] (Blain Brown; In Depth Cine). Claude cannot relight footage; it judges it, decides what grading can fix, and asks for a reshoot only when it cannot.
+[established] (Blain Brown; In Depth Cine). Claude cannot relight footage; it judges it, decides what grading can fix, and suggests a reshoot at Approval 1 only when it cannot (a shoot list hard stop if the footage is unusable).
 
 | Check | Good | Fault | What Claude measures |
 |---|---|---|---|
@@ -97,7 +97,7 @@ Rules:
 3. Typical on-screen B-roll length (practice ranges, not rules): Reels 1.5 to 4 s; YouTube long and brand films 3 to 6 s; slow founder moments 5 to 10 s. **Proof is held as long as the story needs it** (from Saif's teaching): a strong `proof` shot that is the story's main event (the real moment the claim is about) may run 10 to 20 s, even in a Reel, instead of being squeezed to a few seconds by habit; it stays only while the action in it keeps moving the story (each moment a P in the P/N test, `editing-craft.md` 5.5). Mark it in the plan's Notes as a **planned proof hold**, so the variety audit (QC 2.13) treats it like a planned emotion hold. Show the proof right after the problem it answers.
 4. Keep the B-roll's natural sound low under the voice (about 20 to 30 dB below dialogue) for life.
 5. Match white balance and exposure of A-roll and B-roll so they feel like one world.
-6. Real footage first, then free stock (Pexels, Pixabay), then Magnific stock. AI-generated shots only for abstract or impossible images, with the owner's yes, labelled where platforms require, and never shown as the business's real work, customers or results.
+6. Real footage first, then free stock (Pexels, Pixabay), then Magnific stock. AI-generated shots only for `feeling`, `contrast` or `cover` pictures (the One Job table below), each listed with its cost in the Approval 1 finishing plan and inside `ai_budget_per_video`, labelled where platforms require, and never shown as the business's real work, customers or results.
 
 Share of face vs B-roll by type:
 
@@ -112,21 +112,21 @@ Share of face vs B-roll by type:
 
 | Job tag | What the picture does | Allowed pictures |
 |---|---|---|
-| `proof` | Backs a claim about this business: a product, the place, a process, a number, a result, a customer, a review, an award | **Only real footage and assets of this business:** the owner's footage, `06 Assets/assets-index.md`, `05 Founder & Trust/proof.md` (reviews and screenshots with permission), real documents (4.4). Never stock, never AI, never a drawing. A text or number graphic may restate a fact confirmed in QC 1.3, never dressed as a real document. No real asset means `MISSING`: a Find-list line or a gap question, never a stand-in |
-| `feeling` | Sets a mood, or shows an idea or a general situation, not a fact about this business (the lines v1.3 called `illustration`) | Own footage first; then licensed stock, an AI shot (`ai-models-map.md`) or a drawn insert, with its licence row in `licences.csv`, labelled where the platform requires, never looking like this business's premises, staff, customers or results |
+| `proof` | Backs a claim about this business: a product, the place, a process, a number, a result, a customer, a review, an award | **Only real footage and assets of this business:** the owner's footage, `06 Assets/assets-index.md`, `05 Founder & Trust/proof.md` (reviews and screenshots with permission), real documents (4.4). Never stock, never AI, never a drawing. A text or number graphic may restate a fact confirmed in QC 1.3, never dressed as a real document. No real asset means `MISSING`: a Find-list line (a suggestion at Approval 1), never a stand-in |
+| `feeling` | Sets a mood, or shows an idea or a general situation, not a fact about this business | Own footage first; then licensed stock, an AI shot (`ai-models-map.md`) or a drawn insert, with its licence row in `licences.csv`, labelled where the platform requires, never looking like this business's premises, staff, customers or results |
 | `contrast` | Puts two things side by side so the point lands: a problem and its fix, then and now, the wrong way and the right way | As `feeling`. But a before and after of **this business's own result** is `proof` (real only), and no patient before-and-after at all |
 | `stay-on-face` | Emotion or credibility that needs the face | No cutaway |
 | `cover` | Only an edit point to hide | Any allowed shot that matches the neighbouring line's job |
 
-`illustration` is no longer a tag. Stock, AI and drawn pictures are allowed only for `feeling`, `contrast` and `cover` pictures; the One Job tags are the same in every file of this agent.
+Stock, AI and drawn pictures are allowed only for `feeling`, `contrast` and `cover` pictures; the One Job tags are the same in every file of this agent.
 
-Then build the table: timecode, sentence, role, needed shot, available clip (from frame labels) or `MISSING`, source and licence. It goes into the V2 breakdown's On screen column.
+Then build the table: timecode, sentence, role, needed shot, available clip (from frame labels) or `MISSING`, source and licence. It goes into the On screen column of the breakdown in `edit-plan-V<n>.md`.
 - **On the exact word:** a cutaway starts on the first frame of the word it supports (from the word timings, frame-snapped), or up to 2 frames before; it ends at a clause end or on motion, never mid-word. A shot of the product lands on the product's name, not a sentence later.
 - **Choose the shot by what the line means in this story** (from Saif's teaching): the picture that shows this owner's real want or moment, not the prettiest or most generic shot that fits the words. If the owner says the dream was the mountains, the shot is their own mountain footage, not a stock waterfall run.
 - **Shared cultural references, without film clips:** the audience's common reference points (a famous film scene, a festival moment, a cricket memory) can be evoked by **recreating the feeling** with the owner's own footage or licensed stock (a similar framing, light or moment), or by licensed in-app audio the owner adds inside the app (`sound.md` 9.3). **Do not** cut clips from Bollywood or other films, TV, or other creators into a business video as B-roll, even a few seconds: it is a copyright risk and an originality problem (`sound.md` 9.2, `platforms-now.md` 1).
-- **Every name and date said** (a person, a place, a year, the first shop) gets its real photo or document when one exists (4.4), tagged `proof`. A new person who is not on camera (a parent, a first customer) can get a face card with their real photo, name and relation (`motion-captions.md` 6), only with their consent, or the owner's yes for someone who has died. Both are options the plan offers, not fixed rules.
-- **The Find list and the Make list** (on the V2 screen): from the map, two short lists. **"Dhoondhna hai"** (find): the real shots, photos and documents the owner must send or shoot, including every `proof` line marked `MISSING`; these are never replaced by AI or stock. **"Banana hai"** (make): the AI shots, graphics and drawn inserts, each with its cost in credits (about rupees) or "free (FFmpeg)". The AI jobs on the Make list are the one AI decision on the V2 screen.
-- **The business's taste file:** read `07 Projects/A21 Video kit/taste.md` before every V2 and every B-roll map. It holds this owner's likes and dislikes as short rules, grouped under pace, captions, music, colour, motion and B-roll, each with the date and where it came from (a V2 pick, a review note, a V6 lesson). Add a rule only from the owner's own words or an approved choice; no customer names. When a rule and a plan disagree, the rule wins unless the owner changes it. (Before v1.4 this file was `broll-taste.md` with B-roll lines only; an existing one is renamed `taste.md` with the owner's yes and its lines kept under "B-roll".)
+- **Every name and date said** (a person, a place, a year, the first shop) gets its real photo or document when one exists (4.4), tagged `proof`. A new person who is not on camera (a parent, a first customer) can get a face card with their real photo, name and relation (`motion-captions.md` 6), only with their consent, or the owner's yes for someone who has died. Both are options A21 decides per video, not fixed rules.
+- **The Find list and the Make list** (in the Approval 1 finishing plan): from the map, two short lists. **"Dhoondhna hai"** (find): the real shots, photos and documents the owner must send or shoot, including every `proof` line marked `MISSING`; these are never replaced by AI or stock, and are offered as suggestions. **"Banana hai"** (make): the AI shots, graphics and drawn inserts, each with its cost in credits (about rupees) or "free (FFmpeg)", inside `ai_budget_per_video`. "Approved: rough cut" approves the Make list and its costs; nothing on it runs before that.
+- **The business's taste file:** read `07 Projects/A21 Video kit/taste.md` before every plan and every B-roll map. It holds this owner's likes and dislikes as short rules, grouped under pace, captions, music, colour, motion and B-roll, each with the date and where it came from (the setup taste input, an Approval 1 or Approval 2 note, a V6 lesson). Add a rule only from the owner's own words or their Approval 1 or 2 notes; no customer names. When a rule and a plan disagree, the rule wins unless the owner changes it.
 
 ---
 
@@ -170,10 +170,10 @@ Sources differ on order (some start with the wide). Hands-first is easier for ow
 
 ### 4.4 Documents, old photos and archive as proof
 The way Vox, Johnny Harris and Dhruv Rathee's team make paper move [own and observed], fitted to an SME: often the strongest proof is on paper, and moving it slowly makes it watchable instead of an archive dump.
-- **What to ask the owner for** (V1 gap list): the first bill book or first invoice, the old shop or first stall photo, the first order slip, the loan or lease letter, certificates and registrations (GST, FSSAI, ISO, trade licence), awards, newspaper cuttings, old product packaging, early WhatsApp orders. Only what the story actually uses.
+- **What to look for, then suggest on the Find list at Approval 1** (V1 gaps): the first bill book or first invoice, the old shop or first stall photo, the first order slip, the loan or lease letter, certificates and registrations (GST, FSSAI, ISO, trade licence), awards, newspaper cuttings, old product packaging, early WhatsApp orders. Only what the story actually uses.
 - **How to capture:** a scan if the owner has one; else a phone photo flat, in daylight from a window, phone parallel to the paper, no flash, no glare, the whole page in frame, 2 or 3 shots. Old photos the same way, never re-photographed off a phone screen.
 - **Privacy first:** before any motion, blur every phone number, account or GST number not meant to be public, address, customer name, signature and patient detail on the still (`motion-captions.md` 6.1). The blur sits on the still, so it moves with the paper. QC 7.5 checks it at full size.
-- **Never fabricate.** Only real documents of this business. No AI-made, re-typed or "cleaned up" document is ever shown as evidence. AI may restore an old photo (scratches, fading) only with the owner's yes, and gets an on-screen label if the restoration changes content (a face, text, a background).
+- **Never fabricate.** Only real documents of this business. No AI-made, re-typed or "cleaned up" document is ever shown as evidence. AI may restore an old photo (scratches, fading) only as a Make-list job approved with "Approved: rough cut", and gets an on-screen label if the restoration changes content (a face, text, a background).
 - **Motion and highlight** (slow push-in, a highlight on the key line, a paper texture, one soft sound): `motion-captions.md` 6.1. Each document shot is a `proof` line in the B-roll map, and every number or date it shows goes on the confirm-with-owner list.
 
 ---
@@ -213,7 +213,7 @@ For documentary-style business video the working order is:
 4. Shot list of missing shots.
 5. Storyboard, at least for the hook and key sequences.
 
-**Why:** planning finds missing shots before cutting, and the owner approves the visual story once in V2. That is how revisions stay at two rounds.
+**Why:** planning finds missing shots before cutting, and the owner sees the visual story only at the two autopilot approvals (the rough cut with its finishing plan, then the final). That is how revisions stay at two rounds.
 
 **Shot list for the owner** (simplified from StudioBinder's industry columns):
 
@@ -265,7 +265,7 @@ Shutter about 1/(2 x fps): 1/50 at 25 fps, 1/60 at 30. Auto mode in daylight use
 Phones record variable frame rate. Editing VFR causes audio drift and stutter. If `r_frame_rate` and `avg_frame_rate` differ, convert to constant frame rate before any edit.
 
 ### 8.4 HDR off [established; reported, Nov 2025]
-iPhones record HDR (Dolby Vision HLG, 10-bit) by default. Mixed HDR and SDR clips look inconsistent; HDR shown on SDR screens or by tools that ignore the metadata looks washed out or too bright. Instagram iOS added proper Dolby Vision support in Nov 2025 (Meta Engineering); Facebook, WhatsApp, many Android viewers and editing apps may still mishandle it [to verify]. **Rule:** ask owners to turn off HDR Video (iPhone: Settings > Camera > Record Video > HDR Video). When HDR arrives, tone-map to SDR Rec.709 and check frames by eye. Deliver SDR.
+iPhones record HDR (Dolby Vision HLG, 10-bit) by default. Mixed HDR and SDR clips look inconsistent; HDR shown on SDR screens or by tools that ignore the metadata looks washed out or too bright. Instagram iOS added proper Dolby Vision support in Nov 2025 (Meta Engineering); Facebook, WhatsApp, many Android viewers and editing apps may still mishandle it [to verify]. **Rule:** the shoot card asks owners to turn off HDR Video (`color.md` 4.5). When HDR arrives, tone-map to SDR Rec.709 and check frames by eye. Deliver SDR.
 
 ### 8.5 Rotation
 Phones store rotation as metadata. FFmpeg auto-rotates by default; some tools do not. Read it before cropping or reframing.
@@ -284,8 +284,7 @@ Commands to test on first use:
 ffprobe -v error -show_entries stream=codec_type,width,height,r_frame_rate,avg_frame_rate,color_transfer,color_primaries:stream_side_data=rotation:format=duration -of json clip.mov
 # VFR to CFR at the clip's own nominal rate (25 or 30, from ffprobe); same command as ffmpeg-cookbook.md 4.2
 ffmpeg -i clip.mov -vf fps=<source_rate> -fps_mode cfr -c:v libx264 -crf 17 -preset medium -af aresample=async=1 -c:a aac -b:a 256k -ar 48000 clip_cfr.mp4
-# HDR (HLG/PQ, bt2020) to SDR Rec.709; needs FFmpeg with zimg (ffmpeg-full); full recipe in ffmpeg-cookbook.md 4.3
-ffmpeg -i hdr.mov -vf "zscale=t=linear:npl=100,format=gbrpf32le,zscale=p=bt709,tonemap=hable:desat=0,zscale=t=bt709:m=bt709:r=tv,format=yuv420p" -c:v libx264 -crf 16 -preset medium -c:a copy sdr.mp4
+# HDR (HLG/PQ, bt2020) to SDR Rec.709: use the command in ffmpeg-cookbook.md 4.3
 # shakiness measure (needs libvidstab)
 ffmpeg -i clip.mp4 -vf vidstabdetect=result=shake.trf -f null -
 ```
@@ -316,14 +315,14 @@ How the agent briefs an owner to shoot missing shots. Send **one batched brief**
 8. **Documents and old photos** the story needs, with how to photograph them (4.4).
 
 ### 9.2 Consent and privacy
-- Customers and staff agree to be filmed before the shot. Claude records it in `05 Founder & Trust/proof.md` as "Consent: video, <written/verbal>, <uses: organic/ads/website>, <date>, signed form kept at <owner's place, not in the HQ>". A voice note or written "ok" is enough for adults; **patients and children need written consent** (a child's from a parent).
+- Customers and staff agree to be filmed before the shot; the consent line and its format are in `SKILL.md` "Rules for every edit" (patients and children: written consent, a child's from a parent).
 - No customer names, phone numbers, invoices, screens with personal data or faces of people who did not agree. Frame them out, or do not shoot them. A person without consent who moves through the shot means the shot is dropped or cropped; tracked blur is a job for the human editor in Resolve, and such footage is never uploaded to any online tool.
 - No staged "customers" presented as real customers, no invented results.
 
 ### 9.3 Sending originals (footage in)
-- Claude opens the Studio's Inbox, `<studio_path>/02 Raw Footage/00 Inbox - naya footage yahan/` (default `~/Movies/MDM Video Studio/<Business>/...`, Windows `%USERPROFILE%\Videos\MDM Video Studio\<Business>\...`), in Finder or Explorer, and the owner puts the files there. With the owner's yes, Claude sorts a checked copy into the shoot folder, which becomes `raw_path` (`workflow-tools.md` 4.3); the original is never deleted by the sort.
+- Claude opens the Studio's Inbox, `<studio_path>/02 Raw Footage/00 Inbox - naya footage yahan/` (default `~/Movies/MDM Video Studio/<Business>/...`, Windows `%USERPROFILE%\Videos\MDM Video Studio\<Business>\...`), in Finder or Explorer, and the owner puts the files there. Claude sorts a checked copy into the shoot folder, which becomes `raw_path` (`workflow-tools.md` 4.3); this is a standing permission (`inbox_sort` in `settings.md`), non-destructive, and the originals are never moved, changed or deleted.
 - Ways to send: AirDrop, a cable, Google Drive, or WhatsApp Desktop as a **document/file**, never as a normal WhatsApp video (it is heavily compressed) [established].
-- If clips already came compressed through WhatsApp, ask **once** for the originals. If they are not available, use the clips, note "soft" for them in `intake.md`, and do colour matching only (no heavy grading or punch-ins on them).
+- If clips already came compressed through WhatsApp, asking for the originals is one of the Approval 1 suggestions (a hard stop only if the clips are unusable). Meanwhile use the clips, note "soft" for them in `intake.md`, and do colour matching only (no heavy grading or punch-ins on them).
 - Owners never drop footage in the HQ's `08 Inbox`; footage goes only to the Studio's `02 Raw Footage/` Inbox.
 - Do not edit, filter or trim clips in the phone before sending.
 - Keep the original file names.
@@ -351,7 +350,7 @@ Then **one batched fix list** (at most 5 lines, the most important first) in the
 
 ## 10. What is working now (re-check live)
 
-[reported, 2025-26; Indian trade press, not hard data]. Refresh with V1 Trend Pulse research for each project.
+[reported, 2025-26; Indian trade press, not hard data]. Refresh with the Trend Pulse (once per series, or when the last one is more than 30 days old; `platforms-now.md` 7).
 - Founder-led, behind-the-scenes content (the workshop, packing orders, family) keeps winning on trust for small and D2C brands.
 - Realness over polish for small-town audiences: clean and intentional, not glossy.
 - Episodic series and story arcs instead of one-off reels: plan wardrobe and place continuity across episodes.

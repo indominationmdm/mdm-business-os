@@ -1,6 +1,6 @@
 # Playbook: customer testimonial and case-study videos
 
-Version 1.0, 2026-12-28. Added in skill 1.9. Style families 01 Raw and 06 Story; owner style code C (real voices) where it fits.
+Style families 01 Raw and 06 Story. No style code is built for testimonials; for a case study with field footage, Hemant's code F (Field Documentary, `style-library/owner-styles.md`) can fit.
 
 Testimonials are the strongest proof a small business has. They are also where an edit can most easily become dishonest. The rule: **the customer's meaning, in the customer's words, from a real, current customer.**
 
@@ -16,12 +16,12 @@ Testimonials are the strongest proof a small business has. They are also where a
   5. Who would you tell about it?
 - **Shoot card** (`industry-playbooks.md` 3): quiet place, the customer's face lit from a window, a clip-on mic, plus B-roll of the customer using the product or at the place, with consent.
 
-## 2. The edit (V2 to V4)
+## 2. The edit (rough cut to finishing)
 
 - **Structure:** problem, the moment of choice, the change, the recommendation. A, conflict, B, the viewer's turn (`story-for-edit.md` 2.7). Open on the problem or the most human line, never on the praise.
 - **Words:**
   - every sentence stays whole, or is cut only where the meaning does not change;
-  - every join is listed in V2 (SKILL.md "Meaning");
+  - every join is listed at Approval 1 with the original words (SKILL.md "Meaning");
   - no line made stronger by removing a condition ("mostly", "for me", "after three months").
 - **Captions verbatim,** in the customer's language and script (Hinglish stays Hinglish). Corrected spellings only, never corrected grammar that changes the voice.
 - **Name card:** first name and city, or as the consent allows. Never a full name for patients unless written consent says so.

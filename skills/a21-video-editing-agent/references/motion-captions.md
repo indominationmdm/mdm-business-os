@@ -2,7 +2,7 @@
 
 State as of 23 Dec 2026. Re-check facts marked [reported] or [to verify] online before relying on them.
 
-Use this file in V2 (edit plan: caption script, style sheet, graphics list) and V4 (fine cut: build and check captions and graphics). Evidence marks: [established] craft or official docs; [research] study; [reported, date] trade or vendor data; [to verify] test before trusting.
+Use this file in V2 (plan: caption script, style sheet, graphics list; shown in the Approval 1 finishing plan) and V4 (finishing: build and check captions and graphics). Evidence marks: [established] craft or official docs; [research] study; [reported, date] trade or vendor data; [to verify] test before trusting.
 
 **Ground rule for every graphic: it needs a motive.** It explains, it emphasises, or it shifts the emotion. If it does none of these, cut it. The plain cut is still the best transition. [established]
 
@@ -91,7 +91,7 @@ From the measured rules of the Motionmaxxing project (Apache 2.0), rewritten in 
 1. Transcript with word timestamps (section 9); when an approved script exists, its words aligned to those timings (9.1).
 2. Correct against Business HQ: brand and product names, prices, numbers, people and places. The per-business vocabulary lives in the kit's `glossary.md` and `spelling.md` (`07 Projects/A21 Video kit/`).
 3. Group into phrases (rules above), then write the ASS file (section 4).
-4. For videos carrying an offer or price, send the owner a **caption proof**: text with timestamps, before render.
+4. Every on-screen price, number and name goes on the Approval 1 confirm list (the **caption proof**: text with timestamps), so the final render carries only confirmed text.
 
 **Checks.** Script-check every event: characters per second, duration ≥ 0.3 s, position inside the safe box. Extract 6 to 10 frames at caption changes: clipped text, broken conjuncts, contrast on bright shots, caption over face or mouth. Scale a frame to 360 px wide and check it is still readable.
 
@@ -101,7 +101,7 @@ From the measured rules of the Motionmaxxing project (Apache 2.0), rewritten in 
 
 ## 3. Roman Hinglish or Devanagari: chosen from the ICP
 
-There is no independent Indian study comparing the two. [to verify] It is an owner decision in V0, backed by the ICP:
+There is no independent Indian study comparing the two. [to verify] It is set once at setup in `languages` in the kit's `settings.md`, from the ICP; per video A21 follows it:
 
 | ICP | Caption script |
 |---|---|
@@ -117,8 +117,8 @@ Notes:
 - Caption the speech as spoken. Do not turn Hinglish speech into formal Hindi.
 - Netflix writes English words in Devanagari (वेरी सॉरी); that is formal subtitling, not social style.
 
-**Regional languages (skill 1.9).** When the ICP speaks Gujarati, Marathi, Punjabi, Bengali, Tamil, Telugu, Kannada or Malayalam, caption in that language and its own script, unless the ICP types it in Roman.
-- **Transcription:** Whisper large-v3 handles these less well than Hindi. Check a sample, and for weak results suggest Sarvam or AI4Bharat models (online, owner's yes, never for patients or children). Always proofread with the owner or a native speaker before the final.
+**Regional languages.** When the ICP speaks Gujarati, Marathi, Punjabi, Bengali, Tamil, Telugu, Kannada or Malayalam, caption in that language and its own script, unless the ICP types it in Roman.
+- **Transcription:** Whisper large-v3 handles these less well than Hindi. Check a sample, and for weak results use Sarvam or AI4Bharat models (online, only within `uploads` in `settings.md`: only if local fails, never for patients or children). Always proofread with the owner or a native speaker before the final.
 - **Fonts:** a licensed font with the script's glyphs, glyph-checked like Devanagari (section 9.1). For example, the Noto Sans families (OFL): Gujarati, Gurmukhi, Bengali, Tamil, Telugu, Kannada, Malayalam. Mukta covers Devanagari and Latin only. The font goes into the business theme (`graphics-kit.md`).
 - **Word groups:** these scripts render wider; drop to 1 or 2 words per group and check line breaks against the safe zone.
 - **Mixed audiences:** burn one language in; give the other as an SRT on YouTube. Never two burned languages.
@@ -263,7 +263,7 @@ ffmpeg -loop 1 -framerate 25 -t 6 -i work/assets/docs/doc01_safe.png -filter_com
 - Use `chromakey` (YUV, suits filmed green); `colorkey` only for flat synthetic backgrounds.
 - Start similarity about 0.10 to 0.15, blend about 0.05 to 0.10. Raise similarity until the fringe goes; lower it if hair or clothes vanish. Then `despill` (type green).
 - Phone footage (4:2:0, noisy) keys poorly; an evenly lit smooth screen matters more than settings. A light `hqdn3d` before keying may help. [to verify on real clips]
-- **Usually better: AI background removal** without a green screen (Magnific `video_remove_background`, HeyGen, Higgsfield) — paid, so only with the owner's yes. Then match light and colour temperature to the new background and add a slight background blur.
+- **Usually better: AI background removal** without a green screen (Magnific `video_remove_background`, HeyGen, Higgsfield) — paid, so listed with its cost in the Approval 1 finishing plan, inside `ai_budget_per_video`. Then match light and colour temperature to the new background and add a slight background blur.
 
 ```bash
 # commands to test on first use: key a green-screen clip over a background
@@ -281,15 +281,15 @@ ffmpeg -i bg.mp4 -i fg_green.mp4 -filter_complex \
 
 ## 8. Brand kit to a motion style sheet, approved once
 
-Turn the Business HQ brand kit into a motion style sheet in V2. It is part of the edit plan:
+Turn the Business HQ brand kit into a motion style sheet once, at the one-time setup (with the business theme, `graphics-kit.md` 1). Every plan reuses it:
 
 1. **Colours.** Primary (bars, backgrounds), accent (the single caption highlight and callouts), neutral (caption base, usually white or off-white), dark (outline, shadow). Caption text against its outline or box at least 4.5:1 contrast; pure brand red or yellow text with no outline fails on varied footage.
 2. **Fonts.** At most two families: one display (titles, hook), one text (captions, lower thirds). If Hindi captions are planned, it must have Devanagari or be paired with Mukta, Hind or Noto Sans Devanagari.
-3. **Logo.** Sting of 1.5 to 3 s (scale 96 to 100% with ease-out and fade, or a mask reveal) at the end of YouTube long and business stories. On Reels skip the opening logo (it costs the hook); handle in the closing frame; optional corner watermark at 60 to 80% opacity inside the safe box, top-left safest, only if listed in the approved plan (1.1 rule 8), and never in the same corner as a list-Reel counter. Never stretch or recolour the logo against the brand guide.
-4. **Motion personality.** One of: calm or premium (slow ease-outs, no overshoot), friendly (small overshoot, rounded shapes), energetic (fast, more stagger). Use it for every graphic and across the series. **At the first video, show, don't ask:** render 3 short moving previews (3 to 5 s each, low resolution, the same lower third and caption line in each personality) and recommend the one that fits the speaker: their pace in words per second from the Whisper word timings of the selects, and their energy (loudness range, how much they move on the frames). A slow, calm speaker gets calm motion even in a loud niche. The pick takes one of the two non-hook decision slots on the V2 screen (`story-for-edit.md` 1), so the screen still holds at most 3 decisions. It is locked in the kit's `settings.md`, and later videos reuse it without asking.
+3. **Logo.** Sting of 1.5 to 3 s (scale 96 to 100% with ease-out and fade, or a mask reveal) at the end of YouTube long and business stories. On Reels skip the opening logo (it costs the hook); handle in the closing frame; optional corner watermark at 60 to 80% opacity inside the safe box, top-left safest, only if listed in the finishing plan approved at Approval 1 (1.1 rule 8), and never in the same corner as a list-Reel counter. Never stretch or recolour the logo against the brand guide.
+4. **Motion personality.** One of: calm or premium (slow ease-outs, no overshoot), friendly (small overshoot, rounded shapes), energetic (fast, more stagger). Use it for every graphic and across the series. **Picked once, at setup (`one-time-setup.md` step 5.4), show, don't ask:** render 3 short moving previews (3 to 5 s each, low resolution, the same lower third and caption line in each personality) and recommend the one that fits the speaker: their pace in words per second from the Whisper word timings, and their energy (loudness range, how much they move on the frames). A slow, calm speaker gets calm motion even in a loud niche. The pick is stored in the kit's `settings.md`, and every video reuses it without asking.
 5. **Templates per business.** Save the ASS `[V4+ Styles]` block as `styles.ass`, and the caption style name in `settings.md`, in that business's kit folder (`07 Projects/A21 Video kit/`) for reuse. Built from its own brand kit; never shared between businesses.
 
-**The style frame.** Render one still with caption (normal and highlighted word), lower third, title card and logo, in the chosen script and inside the safe box. The owner approves it once, **before** the full render. This one approval prevents most graphics revisions in review 2.
+**The style frame.** Render one still with caption (normal and highlighted word), lower third, title card and logo, in the chosen script and inside the safe box. The owner approves it once, at setup (stored in `settings.md`). Per video it is shown at Approval 1 only if the look changes. This one approval prevents most graphics revisions at Approval 2.
 
 ---
 
@@ -310,18 +310,18 @@ Captions, the cut list and B-roll timing all depend on word timestamps.
 **Method.**
 1. **Default: local `whisper-cli` (whisper.cpp, comes with `ffmpeg-full`) with `large-v3-turbo`**, VAD and word timestamps. Footage never leaves the computer.
 2. **Final captions:** if accuracy is low (many corrections, Hindi words wrong), re-run the caption passage with `large-v3`.
-3. **Online engines** (Sarvam `translit` or `codemix`, about ₹0.5 for a 60 s Reel; AssemblyAI STT-3.7 as second choice) only after the owner's yes for cloud upload, and **never for footage showing patients or children**.
+3. **Online engines** (Sarvam `translit` or `codemix`, about ₹0.5 for a 60 s Reel; AssemblyAI STT-3.7 as second choice) only within `uploads` in `settings.md`: only if local fails, and **never for footage showing patients or children**.
 4. Always run Claude's correction pass against the kit's `glossary.md` and `spelling.md`.
-5. **Measure accuracy on the owner's own voice** (no public Hinglish benchmark exists for stock Whisper): on the first project, hand-correct 60 s of the owner's speech, compute word error rate (wrong + missing + extra words ÷ words in the corrected text) for each engine tried, record the result and the chosen engine in the kit's `settings.md`, and use that engine for this owner. Re-test if the mic or setting changes.
+5. **Measure accuracy on the owner's own voice** (no public Hinglish benchmark exists for stock Whisper): at the setup test video, hand-correct 60 s of the owner's speech, compute word error rate (wrong + missing + extra words ÷ words in the corrected text) for each engine tried, record the result and the chosen engine in the kit's `settings.md`, and use that engine for this owner. Re-test if the mic or setting changes.
 6. Never "fix" a transcript in a way that changes what the owner meant.
 
 ### 9.1 Script words, Whisper timings, and the glyph check (V4)
 
 From the subtitles skill in OpenAI's plugins repository, in our words.
 1. **Script words, Whisper timings.** When an approved script exists (A3, A10, A18 or `founder-story.md`), the caption words come from the script, so names, brand terms, numbers and Hinglish spellings are right; the **timings always come from Whisper** on the video's own audio. Align line by line: match each script line to the transcript span that says it, then map script words onto Whisper's word times (same word count: one to one; otherwise spread the script words across that span's word times in order).
-2. **Said differently on camera.** Where the owner said something other than the script (a different word, a dropped or added phrase, a different number), the caption follows **what was said**, because captions never change meaning, and the line goes on a "said differently" list with both versions and the timecode. A different number or claim also goes on the confirm-with-owner list. The owner sees the list with the V4 review copy (QC 5.13).
+2. **Said differently on camera.** Where the owner said something other than the script (a different word, a dropped or added phrase, a different number), the caption follows **what was said**, because captions never change meaning, and the line goes on a "said differently" list with both versions and the timecode. A different number or claim also goes on the confirm-with-owner list. The owner sees the list on the Approval 2 review sheet (QC 5.13).
 3. **Breaks at real pauses** (section 2, rule 1): a gap over about 0.3 s between words ends a caption chunk; then break on meaning within the 1 to 4 word or 42-character limits.
-4. **Glyph check before burning.** List every distinct character in the caption and graphics text, then confirm the chosen font file covers each one. Devanagari letters, matras and the virama, the rupee sign ₹ (U+20B9), curly quotes and any emoji are the usual gaps. With fontconfig (installed with `ffmpeg-full` as a dependency; on Apple Silicon `/opt/homebrew/bin/fc-query` and `/opt/homebrew/bin/fc-list`, on Intel `/usr/local/bin/`; call the full path, because Claude's shell may not have that folder on PATH) [checked 23 Dec 2026 on Hemant's Mac]:
+4. **Glyph check before burning.** List every distinct character in the caption and graphics text, then confirm the chosen font file covers each one. Devanagari letters, matras and the virama, the rupee sign ₹ (U+20B9), curly quotes and any emoji are the usual gaps. With fontconfig (installed with `ffmpeg-full` as a dependency; on Apple Silicon `/opt/homebrew/bin/fc-query` and `/opt/homebrew/bin/fc-list`, on Intel `/usr/local/bin/`; call the full path, because Claude's shell may not have that folder on PATH) [checked 23 Dec 2026 on the setup machine]:
 ```bash
 # the font's coverage as Unicode ranges (look for 900-97f for Devanagari, 20b9 for ₹)
 # a .ttc file holds several faces and prints one line per face: pick the face with -i <index> (0 = first)
@@ -341,23 +341,22 @@ perl -CSD -ne 'BEGIN{open F,"<","work/analysis/charset.txt";my $cs=<F>;for my $x
 
 | Tool | Use | Licence and price |
 |---|---|---|
-| **FFmpeg (ffmpeg-full) + ASS — the default** | captions, labels, PNG overlays, crops and zooms, layouts, chroma key, grain, vignette, fades, `xfade`, whisper | Free (LGPL/GPL) |
-| Remotion (React to video) | kinetic captions (`createTikTokStyleCaptions`), lower thirds, animated charts, logo stings, Lottie | Source-available. **Free for individuals and companies of up to 3 people** (and non-profits). Otherwise Company Licence: Creators $25 per seat per month (AI agents need no seat), Automators $0.01 per render with $100/month minimum, Enterprise from $500/month [established, remotion.dev FAQ] |
+| **FFmpeg (ffmpeg-full) + ASS — the default for plain captions and simple overlays** | captions, labels, PNG overlays, crops and zooms, layouts, chroma key, grain, vignette, fades, `xfade`, whisper | Free (LGPL/GPL) |
 | Motion Canvas | explainer animations and diagrams | MIT, free |
 | Lottie | small animated icons and arrows | MIT player; each LottieFiles animation has its own licence |
-| **HyperFrames** (HeyGen) | HTML-to-video for animated charts, kinetic lower thirds, an animated end card. Its timelines are GSAP timelines, so Claude follows the official **GSAP skills** (greensock/gsap-skills) when writing them: paused, seekable timelines, the right eases, no properties that force layout on every frame | Apache 2.0, no company-size limit, no render fee; local renderer only (a hosted route uploads); Node install after the owner's yes (`workflow-tools.md` 6.6) |
+| **HyperFrames 0.10.6 (pinned) + the Graphics Kit — the default for all motion graphics** (HeyGen) | HTML-to-video for animated charts, kinetic lower thirds, number cards, an animated end card, built through `graphics-kit.md`. Its timelines are GSAP timelines, so Claude follows the official **GSAP skills** (greensock/gsap-skills) when writing them: paused, seekable timelines, the right eases, no properties that force layout on every frame | Apache 2.0, no company-size limit, no render fee; local renderer only (a hosted route uploads); Node 22 and HyperFrames installed once at setup (`one-time-setup.md` step 2) |
 | Huashu Motion | packaging a talking head with a transparent overlay (name plate, number cards, keyword captions, chapter cards) | MIT; optional; its "Made with" end tag switched off every time (`workflow-tools.md` 6.6) |
 | Anidoodle | hand-drawn explainer inserts (a `feeling` or `contrast` picture, never `proof`) | Apache 2.0; optional (`workflow-tools.md` 6.6) |
 
-**Rule.** Use FFmpeg + ASS unless a graphic truly needs more. Then HyperFrames first (no licence limit), with the 1.1 motion rules. Offer Remotion only when the owner's business has 3 or fewer people, or they buy a seat; who the licensee is when one plugin runs for many businesses is not settled [to verify with Remotion]. Paid AI tools (Magnific, Higgsfield, HeyGen) only for a named effect, with the owner's yes. Smooth tracking, curved speed ramps and text tracked to surfaces go to the human editor via the DaVinci Resolve timeline and clip pack.
+**Rule.** Plain captions: FFmpeg + ASS. Every motion graphic: HyperFrames 0.10.6 through the Graphics Kit (`graphics-kit.md`), in the business theme, with the 1.1 motion rules. The other tools in the table are optional and used only if installed at setup; a new install is a hard stop (`SKILL.md`). Paid AI tools (Magnific, Higgsfield, HeyGen) only for a named effect, listed with its cost in the Approval 1 finishing plan and inside `ai_budget_per_video`. Smooth tracking, curved speed ramps and text tracked to surfaces go to the human editor via the DaVinci Resolve timeline and clip pack.
 
 ---
 
 ## 11. Checklist
 
-**Setup once:** `ffmpeg-full` build confirmed; whisper models plus VAD; project `fonts/`; conjunct test line passed; safe-box overlays made.
+**Setup once** (`one-time-setup.md`): `ffmpeg-full` build confirmed; whisper models plus VAD; Node 22 and HyperFrames 0.10.6; Graphics Kit theme and smoke test; project `fonts/`; conjunct test line passed; safe-box overlays made; motion style sheet, style frame and motion personality stored in `settings.md`.
 
-**V2 plan:** caption script from the ICP; caption style per video type (from the kit's `settings.md` and `styles.ass` when they exist); motion style sheet and style frame approved; at the first video, the motion personality picked from 3 moving previews (section 8, item 4); every graphic listed with time, text, position, motive; owner's yes for cloud transcription (never for patients or children) or paid tools.
+**Plan, shown at Approval 1:** caption script from `languages` in `settings.md`; caption style per video type (from the kit's `settings.md` and `styles.ass`); every graphic listed with time, text, position, motive; on-screen prices, numbers and names on the confirm list; any paid tool with its cost inside the budget; cloud transcription only within `uploads` (never for patients or children).
 
 **V4 checks:** the 1.1 motion rules and no unplanned screen furniture (QC 5.9, 5.16); script words with Whisper timings and the "said differently" list; glyph coverage; phrases broken at pauses and on meaning; Hindi ≤ 22 cps; ≥ 0.3 s per event; one highlight word; sync ≤ 2 frames; all inside the safe box; frames checked at every caption and graphic; SRT exported; end-screen area clear.
 
@@ -377,4 +376,3 @@ perl -CSD -ne 'BEGIN{open F,"<","work/analysis/charset.txt";my $cs=<F>;for my $x
 9. Gernsbacher (2015), "Video captions benefit everyone", DOI 10.1177/2372732215602130
 10. AI4Bharat, Vistaar and IndicWhisper — https://github.com/AI4Bharat/vistaar
 11. Sarvam AI, speech-to-text output modes and pricing — https://docs.sarvam.ai , https://sarvam.ai/api-pricing
-12. Remotion, licence pricing and FAQ — https://www.remotion.dev/docs/license/faq

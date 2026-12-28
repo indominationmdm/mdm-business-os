@@ -1,6 +1,6 @@
 # One-time setup: the Video Studio (S0)
 
-Version 1.0, 2026-12-28. Added in skill 1.11 at Hemant's decision: "install once, decide everything after that, so every video becomes repeat work."
+Matches skill 1.12 (2026-12-28). Install once and decide the standing rules once, so every video after that is repeat work.
 
 **Why.** The Business HQ already holds the business, the ideal customer, the offer, the proof and the brand. So after one setup, A21 works on **autopilot** (`SKILL.md`, "Autopilot"): the owner drops footage, approves the rough cut with A21's finishing plan and suggestions, and approves the final. Everything that needs a yes is asked **once, here**, as standing permissions in the kit's `settings.md`, never again per video.
 
@@ -38,7 +38,7 @@ Show the list with sizes, then install in this order, checking each:
 
 Then the build check (`ffmpeg-cookbook.md` 1.5) and `node --version`, `python3 --version`. Every version goes in `settings.md`.
 
-## Step 3. Connect the services (owner signs in himself)
+## Step 3. Connect the services (the owner signs in)
 
 | Service | Job | Plan to choose |
 |---|---|---|
@@ -47,11 +47,11 @@ Then the build check (`ffmpeg-cookbook.md` 1.5) and `node --version`, `python3 -
 | Apify | niche trend scans and the Craft Pulse | free monthly credit is enough to start |
 | Optional: Higgsfield, HeyGen | jobs where they clearly beat Magnific (`ai-models-map.md`) | only if the owner already has them |
 
-Connectors are added in Claude's settings by the owner (the `connect` skill guides). Write each plan name in `settings.md`.
+Connectors are added in Claude's settings by the owner (the `connect` skill guides). Write each plan name, and the channels the music licence covers (registered or safelisted with Epidemic now, once), in `settings.md`; this is the only place they are kept.
 
 ## Step 4. Standing permissions (asked once, written in `settings.md`)
 
-These replace the per-video questions. Each has a recommended default; the owner may change any line later by saying so.
+These replace the per-video questions. Each has a recommended default; the owner may change any line later by saying so. The budget lines replace the older "no fixed per-video limit" rule. Anything not covered here is a hard stop (`SKILL.md`).
 
 | Permission | Recommended default | What it allows without asking again |
 |---|---|---|
@@ -65,13 +65,17 @@ These replace the per-video questions. Each has a recommended default; the owner
 | `versions` | one version only (Hemant's rule): Reel = master + cover; ad = the master in the ratios A18 asks for; YouTube = master (+ Shorts only if A10 planned them). Hook variants or cut-downs only if the owner turns them on here | made with every video, no question |
 | `languages` | from the ICP (e.g. Hinglish captions in Roman, Hindi in Devanagari) | caption language and script |
 | `review_rounds` | 2: the rough cut (with the finishing plan and suggestions) and the final | notes in one message per round |
+| `inbox_sort` | checked copy from `02 Raw Footage/00 Inbox` into the shoot folder | sorting without asking; originals are never moved, changed or deleted |
+| `batches` | overnight local renders with a progress file; `caffeinate` (Mac) keeps the computer awake | long local renders, no uploads or credits inside them beyond the budget |
+| `cover` | A21 picks the cover | 2 alternatives shown at approval 2 for a swap |
+| `ai_style_line` | derived from the brand kit at setup | used in every AI prompt (never on photos of real people) |
 | `autopilot` | on | A21 cuts without a plan approval and decides every creative call; finishing waits for "Approved: rough cut"; "plan dikhao" turns plan mode on for one video |
 
 ## Step 5. Build the kit
 
 1. **Studio folders** (`workflow-tools.md` 4.1) and `00 Common/` with `Reel Style Library/`, `Trend Watch/` and `Graphics Kit/`.
 2. **Graphics Kit:** write `hf_kit.py` from `graphics-kit-source.md` 1, the business theme from the brand kit (`graphics-kit.md` 1, template in `graphics-kit-source.md` 2), then the smoke test (`graphics-kit-source.md` 3).
-3. **Kit files** in `07 Projects/A21 Video kit/`: `settings.md` (all of the above, `setup: done <date>`), `glossary.md` and `spelling.md` seeded from the HQ (business, product, people and place names, customer words), `styles.ass` from the theme, `taste.md`, `lessons.md`, `music-library.md`, `music-licences.csv`, `results-log.md`.
+3. **Kit files** in `07 Projects/A21 Video kit/`: `settings.md` (all of the above; `setup: done` is added only after step 6), `glossary.md` and `spelling.md` seeded from the HQ (business, product, people and place names, customer words), `styles.ass` from the theme, `taste.md`, `lessons.md`, `music-library.md`, `music-licences.csv`, `results-log.md` (the full list and layout: `workflow-tools.md` 4).
 4. **Taste and yardstick (the only creative input asked, once):**
    - the owner's 3 to 5 favourite reels (any creator), studied for method into `taste.md` and the reference notes;
    - the owner's last 3 to 5 reels, Stop / Stay / Act (`attention-emotion.md` 4);

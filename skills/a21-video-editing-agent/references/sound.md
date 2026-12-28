@@ -4,7 +4,7 @@ State as of 23 Dec 2026. Re-check facts marked [reported] or [to verify] online 
 
 Marks: [established] = agreed craft or official docs; [research] = studies; [reported, date] = trade or creator reports; [to verify] = test or confirm before use.
 
-Used in: V2 (sound line per section, licence route), V3 (dialogue clean, rough music), V4 (full mix, SFX, loudness), V5 (measure, licence record).
+Used in: V2 (sound line per section, licence route; shown in the Approval 1 finishing plan), V3 (dialogue clean, rough music from the local library only), V4 (full mix, SFX, loudness), V5 (measure, licence record).
 
 ---
 
@@ -17,10 +17,10 @@ Sound is planned in V2, not added at the end. Viewers forgive soft picture soone
 3. **Empathetic music only.** Music that ignores the emotion is a film device that confuses a business message [established].
 4. **Design for sound (Randy Thom).** Leave space for sound: a held shot, a pause, the real sounds of the business. *How:* in V2 list where silence lands, where music turns, which real sounds (machine, kitchen, counter) are used [established].
 5. **Two-and-a-half layers (Murch).** Words are decoded, music is felt, effects sit between. A listener follows about two to two-and-a-half layers of one kind before it turns to noise. *How:* never put sung lyrics under speech; under dialogue at most one music bed plus one ambience; SFX only in gaps or on visual hits [established].
-6. **Sound map (Sonnenschein).** One row per section of the transcript: emotion, energy, music on/off, SFX moments, silence. This table goes into the V2 plan for the owner to approve [established].
+6. **Sound map (Sonnenschein).** One row per section of the transcript: emotion, energy, music on/off, SFX moments, silence. This table goes into the finishing plan shown at Approval 1 [established].
 7. **Mix order is fixed:** dialogue, then music, then effects, then ambience. Dialogue is the spine; everything else is set against it [established].
 
-**Sound line per video type (for the V2 plan):**
+**Sound line per video type (for the plan in `edit-plan-V<n>.md`, shown at Approval 1):**
 
 | | Reels / Shorts | YouTube long | Founder story | Business story |
 |---|---|---|---|---|
@@ -35,7 +35,7 @@ Sound is planned in V2, not added at the end. Viewers forgive soft picture soone
 1. Every word must be clear on a phone speaker at medium volume in a noisy home or shop.
 2. Protect the speech band, roughly 300 Hz to 4 kHz, from music (EQ dip in the music, or ducking).
 3. Voices must not jump in level or tone across jump cuts and takes. Match tone (EQ) first, then level.
-4. Put a 10–30 ms crossfade on every audio cut to remove clicks. Use J-cuts and L-cuts to hide edits at scene changes [established].
+4. Put a 10–20 ms crossfade on every dialogue cut to remove clicks; this is the single home for that value, other files point here. Use J-cuts and L-cuts to hide edits at scene changes [established].
 5. No edit point inside a word. Check every cut against the transcript's word timestamps.
 6. Breaths: remove loud gasps, keep short breaths. Cutting all breaths is fine in a 15–45 s Reel and tiring in a 6-minute founder story.
 7. **Never change what the owner meant by joining clips.** If a cut joins two phrases into a new claim, flag it in the review.
@@ -93,7 +93,7 @@ Models come from the GregorR rnnoise-models set (download once to `~/Models/rnno
 - `lq` (voice in general noise): noisier, outdoor-like recordings.
 - `cb` / `mp` (general signal): not for dialogue.
 
-The model README names no best choice [to verify]. On each new business's first clip, A/B `sh` and `bd` on 30 seconds, compare noise floor and the owner's ear, and save the winner in the business's kit file `07 Projects/A21 Video kit/settings.md` (with the loudness target used).
+The model README names no best choice [to verify]. At the setup test video (`one-time-setup.md` step 6), A/B `sh` and `bd` on 30 seconds, compare the noise floor and the owner's ear in that review, and save the winner in the business's kit file `07 Projects/A21 Video kit/settings.md` (with the loudness target used).
 
 ### 3.4 When AI cleanup is better
 
@@ -102,7 +102,7 @@ Use AI only after the free FFmpeg pass, and only when one of these is true:
 - noise is louder than or as loud as the voice;
 - after FFmpeg cleanup the noise floor in pauses is still above about −50 dBFS.
 
-Rules: tell the owner the cost and get their **yes** before any paid run. Test 30 seconds first, compare, then process the whole file. If the AI voice sounds artificial, mix back 10–30% of the FFmpeg-cleaned version.
+Rules: the job is listed with its cost in the Approval 1 finishing plan, inside `ai_budget_per_video`, and runs only after "Approved: rough cut" (a new or higher cost needs a new yes). Test 30 seconds first, compare, then process the whole file. If the AI voice sounds artificial, mix back 10–30% of the FFmpeg-cleaned version.
 
 | Tool | Notes [reported, Dec 2026] |
 |---|---|
@@ -112,7 +112,7 @@ Rules: tell the owner the cost and get their **yes** before any paid run. Test 3
 | Adobe Podcast Enhance Speech v2 | Free tier has daily limits; Premium adds strength control; 60–80% sounds natural, 100% can sound fake |
 | Higgsfield `separate_stems` (connected) | Splits voice from a song playing in the shop |
 
-Files leave the computer: get consent for anything with customer voices.
+Files leave the computer: only within `uploads` in `settings.md`, never footage with patients or children, never a person without a consent line.
 
 ### 3.5 Prevention (goes into the shoot guide)
 
@@ -255,11 +255,11 @@ ffmpeg -i work/assets/sfx/whoosh.wav -filter_complex "[0:a]aformat=channel_layou
 
 From Hayden Hillier-Smith's teaching: decide the feelings first, then find music for them; never start from a track you like.
 1. **Write the map** from the line-by-line breakdown (`story-for-edit.md` 1): one feeling per section ("doubt", "grit", "relief", "pride"), with its energy (low, rising, high) and where music is off. This is the feeling column of the sound map (section 1, rule 6). **Crest and trough** (from Saif's teaching): across sections the energy should rise and fall, not run flat. A common true-story shape: high (the hook, the proof) → low (the backstory) → near silence (a pause or the earned stillness, if any) → high (the push for the goal) → calm (the goal reached) → high again (the viewer's turn, `story-for-edit.md` 2.7, and the close). A shape to check against, never a template: the real story decides where the peaks fall, and the emotion curve check in `attention-emotion.md` 6 and the flat-stretch check (QC 2.13) read the same map.
-2. **Shortlist per feeling:** 2 to 3 tracks for each feeling, first from the business's own mood library (9.9), then from Epidemic Sound by mood and tempo within the plan on record. Trending audio is reference only, never a candidate.
+2. **One pick per feeling:** A21 shortlists 2 to 3 tracks for each feeling, first from the business's own mood library (9.9), then from Epidemic Sound by mood and tempo within the plan on record, and **picks one cue per feeling** with one line of why. At Approval 1 each pick is named with its preview link. Trending audio is reference only, never a candidate.
 3. **One cue per feeling, changed at a real turn:** a short video usually keeps one track whose own build matches the map; a long video, and a story Reel of about 60 s or more with real turns, may use one cue per feeling (Saif's 2:20 story Reel used four), changing at chapter or story turns, never mid-thought. **Break a track where the story turns** instead of stretching one file over a change it does not fit: end it on a bar or phrase (7.3), into a hard cut, a drop-out or the next cue. Every cue is licensed and has its own `licences.csv` row.
    - **No music at the start when the footage is already intense:** if the opening's own sound carries it (a real fall, a crowd, a machine), let the raw sound play and bring music in at the first calmer turn. The hook still has meaningful sound within about 0.3 s (the first-3-seconds check, `attention-emotion.md` 4).
 4. **Montages and music-led sections:** lock the track first, find its bars and phrases (7.4), and cut the picture to **4- and 8-bar phrases**: shot changes on bar starts, section changes on phrase starts, the reveal on the downbeat after a build. Talking-head sections still follow speech (7.2).
-5. **Check:** each music peak sits after its emotional line; the feeling of each section in the map matches the track's mode and tempo (7.1 table). The map, the shortlist and the choice go in the V2 plan.
+5. **Check:** each music peak sits after its emotional line; the feeling of each section in the map matches the track's mode and tempo (7.1 table). The map and A21's pick per feeling (with its preview link) go in the Approval 1 finishing plan; nothing is downloaded before "Approved: rough cut".
 
 ### 7.1 Choose by emotion and tempo [established craft; tempo is a guide]
 
@@ -274,7 +274,7 @@ From Hayden Hillier-Smith's teaching: decide the feelings first, then find music
 - Sparse piano or strings for struggle; plucks and light percussion for progress; full drums for the win. Indian instruments can root a brand; avoid tourism-ad cliché.
 - Under speech (especially fast Hindi or regional speech) use simple beds with little melody in 1–4 kHz: pads, low piano, rhythm.
 - **Energy curve follows the story.** Founder story: soft or no music on the hook → sparse under the struggle → drop out at the lowest point or turning line → build under the turnaround → full at the resolution → clean ending under the CTA.
-- **Earned stillness, chosen by video type** (from Hayden Hillier-Smith's teaching): in a founder story the single most serious moment may drop music, effects and jump cuts completely, once per film, so the return of the music feels earned (method in `playbook-founder-story.md` 7). **Black and silence** (from Saif's teaching) is one way to play the stillness: right after a hard, sudden moment (an accident, a death, a shutdown), cut the picture to black and the sound to full silence for about 1 to 2 s, often after a short raw-sound burst (6.1), then come back on the face or the next turn. It is the film's one stillness, not an extra one, and is approved the same way. True digital silence is allowed only under this black span; everywhere else gaps keep room tone (5.3, QC 3.9). A trailer-style teaser is the opposite case: no dead air at all (`playbook-business-story.md` 11). Reels keep only the short 0.3 to 1 s drop-out (section 6); a story Reel may make that one drop-out a 0.5 to 1 s black-and-silence beat after its hard moment, once.
+- **Earned stillness, chosen by video type** (from Hayden Hillier-Smith's teaching): in a founder story the single most serious moment may drop music, effects and jump cuts completely, once per film, so the return of the music feels earned (method in `playbook-founder-story.md` 7). **Black and silence** (from Saif's teaching) is one way to play the stillness: right after a hard, sudden moment (an accident, a death, a shutdown), cut the picture to black and the sound to full silence for about 1 to 2 s, often after a short raw-sound burst (6.1), then come back on the face or the next turn. It is the film's one stillness, not an extra one, and is shown the same way, inside the rough cut at Approval 1. True digital silence is allowed only under this black span; everywhere else gaps keep room tone (5.3, QC 3.9). A trailer-style teaser is the opposite case: no dead air at all (`playbook-business-story.md` 11). Reels keep only the short 0.3 to 1 s drop-out (section 6); a story Reel may make that one drop-out a 0.5 to 1 s black-and-silence beat after its hard moment, once.
 - Long YouTube: change track at chapter changes; one loop for 12 minutes tires the ear [reported].
 
 ### 7.2 Cutting picture on bars and phrases
@@ -298,7 +298,7 @@ From Hayden Hillier-Smith's teaching: decide the feelings first, then find music
 ```
 ffmpeg -i track.wav -af "asetnsamples=n=1024,astats=metadata=1:reset=1,ametadata=print:key=lavfi.astats.Overall.RMS_level:file=rms.txt" -f null -
 ```
-3. **librosa (optional, the most reliable beat and onset finder):** with the owner's yes for the install (name, source, size and licence, `workflow-tools.md` 6.6), Claude writes a short helper at run time in the work folder that finds tempo, beats and onsets and writes `beats.json`; the times are snapped to the frame grid in the EDL (`ffmpeg-cookbook.md` 5.12). `aubio` only if already installed. If the owner says no, method 2 (FFmpeg only) is the route; nothing else is required.
+3. **librosa (optional):** method 2 (FFmpeg only) is the default and needs nothing else. Only if librosa was installed at setup, Claude may write a short helper at run time in the work folder that finds tempo, beats and onsets and writes `beats.json`; the times are snapped to the frame grid in the EDL (`ffmpeg-cookbook.md` 5.12). `aubio` only if already installed.
 4. Always confirm the grid: the downbeat is the hard part. Render a waveform image of a few seconds and check predicted beats sit on drum hits.
 
 ### 7.5 Trending audio on Reels
@@ -319,7 +319,7 @@ ffmpeg -i track.wav -af "asetnsamples=n=1024,astats=metadata=1:reset=1,ametadata
 7. **Before/after:** compare noise floor and loudness of original and cleaned files; check the `afftdn ... om=noise` output carries little energy during speech (if it does, cleanup is eating the voice).
 8. **Delivery check:** 48 kHz stereo, AAC 256–320 kbps (192 minimum), I = target ±1 LU, true peak on target at ≤ −1.5 dBTP (fail above −1.0 dBTP), mono fold-down (`pan=mono`) loses less than 3 dB and the voice stays, `aphasemeter` shows no phase problem.
 
-**Owner's listening check (required before V5 approval).** Claude cannot hear, so the owner or editor listens on a phone speaker and on earphones and answers three questions:
+**Owner's listening check (part of the Approval 2 review sheet).** Claude cannot hear, so the owner or editor listens on a phone speaker and on earphones and answers three questions:
 1. Is every word clear?
 2. Is the music ever too loud?
 3. Any click, echo or robotic sound?
@@ -358,6 +358,8 @@ To borrow the shared feeling of a famous film, recreate it with the owner's foot
 
 ### 9.3 Meta Sound Collection: only on Meta
 
+This section is the single home for in-app audio rules; other files point here.
+
 - Business accounts see the Meta Sound Collection (14,000+ tracks). Commercial use, including ads, is allowed **only on Meta's apps** [reported, 2026]. A Reel with this music must not be reposted to YouTube or a website.
 - **In-app audio only from the Meta Sound Collection, added by the owner inside the Instagram app** at posting time. A21 never burns it into the file, never downloads it, and never uses film or label songs from the app. A21 delivers the Reel without that track (and tells the owner the level to set it to).
 - Switching to a creator account to get the big library does not make brand use legal.
@@ -372,7 +374,9 @@ To borrow the shared feeling of a famous film, recreate it with the owner's foot
 
 ### 9.5 Epidemic Sound: the chosen source
 
-- Owner's decision: Epidemic Sound for music and SFX. The owner reports about **₹600 a month** [reported by owner, Dec 2026].
+This section is the single home for the Epidemic plan rules; other files point here.
+
+- Owner's decision: Epidemic Sound for music and SFX. The plan name and price are in `settings.md` (`music`).
 - Plan terms [checked 23 Dec 2026, epidemicsound.com/our-plans]:
   - **Creator:** own channels only, **no digital ads, no client work**, 1 channel per platform.
   - **Pro:** ads and client work allowed, 3 channels per platform.
@@ -381,12 +385,12 @@ To borrow the shared feeling of a famous film, recreate it with the owner's foot
 - Use Epidemic's stems, cutdowns and BPM data; register each business's YouTube and Instagram channels with Epidemic.
 - Keep the download licence/certificate for each track.
 
-**The Epidemic Sound connector (direct, since Dec 2026; skill 1.9).** When the connector is on, it replaces the Higgsfield route for Epidemic music:
-- `SearchRecordings`: search by term, mood, BPM, duration, vocal type (use `NO_VOCALS` under speech). Its preview link lets the owner hear a shortlist before anything is downloaded.
+**The Epidemic Sound connector** (connected at setup) is the route for Epidemic music:
+- `SearchRecordings`: search by term, mood, BPM, duration, vocal type (use `NO_VOCALS` under speech). Its preview link lets the owner hear A21's pick per feeling at Approval 1 before anything is downloaded.
 - `EditRecording` (with `PollEditRecordingJob` and `DownloadRecordingEdit`): makes a version of a track at an exact length, up to 5 minutes. It can keep a chosen region at a chosen time (`requiredRegionsAtOffsets`), for example the drop landing on the reveal, and can make a loopable version. Use it instead of hand-cutting loops when one track carries a section.
 - `DownloadRecording`: the full mix or one stem (bass, drums, instruments, melody). Stems let the music thin out under dense speech.
 - `SearchSoundEffects` and `DownloadSoundEffect` for SFX.
-- Downloads follow the usual rule: the tracks named in the approved V2 sound plan may be downloaded; anything else needs a yes. Keep the `ES_` file name. Each item gets a `music-licences.csv` row with its Epidemic id and the plan name.
+- Downloads: after "Approved: rough cut", the cues named in the finishing plan are downloaded under `music` and `downloads` in `settings.md`; a replacement within the plan on record is also allowed under `music` and named on the Approval 2 sheet. Keep the `ES_` file name. Each item gets a row, with its Epidemic id and the plan name, in **both** the kit's `music-licences.csv` and the video's `licences.csv`.
 - The plan terms above still decide what is allowed (Creator: own channels, no ads).
 
 ### 9.6 Free sources and their limits
@@ -407,7 +411,7 @@ To borrow the shared feeling of a famous film, recreate it with the owner's foot
 
 ### 9.8 Licence record rule
 
-For every video, keep `licences.csv` in that video's folder (`V<nn>-<short-name>/`), one row per music track and SFX (the same file also holds stock clips, fonts and AI items):
+For every video, keep `licences.csv` in that video's folder (`V<nn>-<short-name>/`), one row per music track and SFX (the same file also holds stock clips, fonts and AI items). Every music and SFX item also has its row in the kit's `music-licences.csv` (9.9); both files are kept:
 
 ```
 item,type,source,url,licence_or_plan,ai_tool_model,date,where_used
@@ -444,7 +448,7 @@ Licensed tracks and sounds that suit this business, chosen once and reused acros
 3. Before reusing an item in a new video, check the subscription is still active and the use is allowed [to verify the library's current terms after cancelling]; copy its row into that video's `licences.csv` with `where_used` filled, and add the video id to the kit row.
 4. The library belongs to this business only. It is never copied into another business's kit (that would be client work, and the plan may not cover it).
 5. The brand sound decided in section 6 (soft and organic, or punchy) is recorded in the brand kit (section 6); the library holds the matching files and the sonic logo file, if any.
-6. Grow it from V2 shortlists, V6 lessons and the owner's own drops; ask the owner before adding a new paid download. An item no longer wanted moves to `08 Archive/Unused Assets/` with the owner's yes, its rows kept and marked "archived".
+6. Grow it from the per-video cue picks, V6 lessons and the owner's own drops; new downloads within the plan on record are allowed under `music` in `settings.md`. An item no longer wanted moves to `08 Archive/Unused Assets/` with the owner's yes, its rows kept and marked "archived".
 
 ---
 

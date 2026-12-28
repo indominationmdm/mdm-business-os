@@ -6,7 +6,7 @@ Copy this file into the family folder of `~/Movies/MDM Video Studio/00 Common/Re
 - Added by: owner / A21 scan
 - Date added:
 - Niche:
-- Plays / followers / outlier score (plays ÷ followers):
+- Plays / followers / outlier score: for a niche scan, plays ÷ followers; for a Craft Pulse account scan, views ÷ the account's median views (an outlier is 3× or more, `craft-pulse.md` 2). Say which one:
 - Posted on:
 - Tag line: (see `tags.md` in the skill)
 

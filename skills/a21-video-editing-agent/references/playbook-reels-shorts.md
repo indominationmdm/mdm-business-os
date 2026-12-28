@@ -45,10 +45,10 @@ Rules:
 2. **One open loop** only: plant a question early, close it near the end.
 3. Payoff in the final 20%, then end fast. No "thanks for watching", no long sign-off.
 4. **Loop ending** where natural: the last line or frame leads back into the first (Shorts especially) [reported].
-5. A reason to send: the one-line answer to "why would someone send this?" with one STEPPS lever; none means flag it at V2 (`attention-emotion.md` 8). Problem language comes from the ICP and message map.
+5. A reason to send: the one-line answer to "why would someone send this?" with one STEPPS lever; none means it goes in the finishing plan as a weakness, with a fix among the suggestions (Approval 1; `attention-emotion.md` 8). Problem language comes from the ICP and message map.
 6. **Story Reels** (the owner's or a customer's true story): open on the want or the trouble, never the win already announced; start straight at the conflict; show the proof right after the problem and hold it as long as it adds tension (`filmmaking-broll.md` 3); after the payoff, one line of the viewer's turn in the owner's own words, then the next step (`story-for-edit.md` 2.7). Offer and tip Reels keep the proof-first shape.
 
-**Story pattern options** (offered at V2 where they fit, never fixed rules; from Alex's video-editing course, in our words):
+**Story pattern options** (A21 picks one where it fits and names it in the finishing plan at Approval 1; never fixed rules; from a video-editing course (research notes), in our words):
 - **Problem and fix pairs:** each beat shows a problem, then its fix, as `contrast` pictures (`filmmaking-broll.md` 3).
 - **Pictures first, then the face:** real pictures carry the first ~8 s under the voice, then the owner on camera.
 - **A real photo or document behind every name and date** said, when one exists (`filmmaking-broll.md` 3).
@@ -64,7 +64,7 @@ Full method and the first-3-seconds check: `attention-emotion.md` section 4.
 3. Speech or a meaningful sound within about 0.3 s.
 4. Face plus movement in frame 1 when the owner is the brand; frame 1 must read as a still (it is often the preview).
 5. Hook types: visual result, verbal claim, text promise, proof-first, identity call-out, pattern interrupt (only if it connects), and for story Reels the outlier fact and the photo-stack opener (`attention-emotion.md` 4, types 7 and 8). It must be true to the body.
-6. V2 gives **2 to 3 opening variants** (a different first line, a proof-first frame, a different text hook), shown as frames or 3 to 5 s low-resolution renders, with Claude's recommendation; the owner picks and the choice is recorded (`story-for-edit.md` 1, creative alternatives). If the owner cannot choose and the account has 1,000+ followers, deliver two and suggest one as a Trial Reel (`platforms-now.md` 1; variant rules in section 11).
+6. **A21 picks one hook** after weighing 2 to 3 openings (a different first line, a proof-first frame, a different text hook) and records the pick with one line of why; it is shown in the rough cut and the finishing plan at Approval 1 (`story-for-edit.md` 1, creative alternatives). Hook variants are made only in plan mode or when `settings.md` (`versions`) turns them on; a Trial Reel test is then a variant route (section 11).
 
 ## 5. Pace and cut rhythm
 
@@ -85,7 +85,7 @@ Detail: `editing-craft.md` sections 2, 5 and 6; `attention-emotion.md` 1 and 10.
 
 - Face share varies; B-roll cutting every 1 to 3 s over continuous voice is common. B-roll shots 1.5 to 4 s.
 - Return to the face for the credibility line, the emotional line and the call to action.
-- Mostly **literal**, real B-roll; then Pexels or Pixabay, then Magnific stock. AI only for abstract ideas, with the owner's yes, never as real work, customers or results.
+- Mostly **literal**, real B-roll; then Pexels or Pixabay, then Magnific stock. AI only for abstract ideas, within the settings.md AI budget and listed in the finishing plan, never as real work, customers or results.
 - A pure stock montage with voice-over risks originality penalties (`platforms-now.md` 1).
 
 ## 7. Sound
@@ -95,8 +95,8 @@ Detail: `editing-craft.md` sections 2, 5 and 6; `attention-emotion.md` 1 and 10.
 - **Dialogue:** upfront and compressed, every word clear on a phone speaker.
 - **Music:** one track by default, often beat-led; a story Reel of about 60 s or more may change cue at each real story turn (`sound.md` 7.0, rule 3), and may start with no music when the footage's own sound is intense. Instrumental under speech. 110 to 130 BPM for energy, 85 to 105 for explainers, matched to the speaker. Music about 15 to 20 LU below the voice. Montages cut on beats; talking heads follow speech.
 - **SFX:** accents on text, transitions and reveals, up to one every 2 to 4 s in fast styles, soft, in the brand's sound. Never on every cut or caption word. A 0.3 to 1 s drop-out before the key line is one of the strongest tools; in a story Reel it may be a black-and-silence beat after the hard moment, once (`sound.md` 7.1).
-- **Loudness:** −14 to −12 LUFS integrated, true peak at or below −1.5 dBTP, two-pass loudnorm on the final mix (`ffmpeg-cookbook.md` 5.8).
-- **Licence:** Epidemic Sound; the plan name is in `video-status.md`. Creator = own channels only, no ad variant, no boosting, no client businesses; ads and client work need Pro (`sound.md` 9.5). Trending audio only in-app, added by the owner; Meta Sound Collection stays on Meta; no film or label songs. A Short over 1 minute with a Content ID claim is blocked.
+- **Loudness:** −14 LUFS integrated, true peak at or below −1.5 dBTP, two-pass loudnorm on the final mix (targets: `sound.md` 4.1; command: `ffmpeg-cookbook.md` 5.8).
+- **Licence:** Epidemic Sound (direct connector); the plan name is in the kit's `settings.md`, written at the one-time setup. Creator = own channels only, no ad variant, no boosting, no client businesses; ads and client work need Pro (`sound.md` 9.5). Trending audio only in-app, added by the owner; Meta Sound Collection stays on Meta; no film or label songs. A Short over 1 minute with a Content ID claim is blocked.
 
 ## 8. Colour look
 
@@ -121,7 +121,7 @@ Detail: `editing-craft.md` sections 2, 5 and 6; `attention-emotion.md` 1 and 10.
 | Position | About 60 to 70% from the top, inside the safe box |
 | Reading speed | English and Roman Hinglish ≤ 17 cps; Devanagari Hindi ≤ 22 cps; at least 0.3 s per chunk |
 
-- **Script** (Roman Hinglish, Devanagari or English) is an ICP decision at V0; one script per video's burned captions.
+- **Script** (Roman Hinglish, Devanagari or English) is set once in `settings.md` (`languages`) from the ICP at the one-time setup; one script per video's burned captions.
 - **Safe box: x 65 to 888, y 288 to 1248** at 1080×1920 for key text, logos and faces; organic captions may drop to about y 1500, right 192 px clear.
 - No opening logo. Logo in the closing frame; optional corner mark at 60 to 80% opacity, top-left.
 - End frame: the one next step from `sales-process.md`, held long enough to read.
@@ -131,6 +131,8 @@ Detail: `editing-craft.md` sections 2, 5 and 6; `attention-emotion.md` 1 and 10.
 ## 10. Length, aspect ratio and export
 
 Settings and commands: `ffmpeg-cookbook.md` 7.1; rules: `platforms-now.md` 1, 2 and 4.
+
+**Default = master + cover.** The other rows are made only if `settings.md` (`versions`) or a request turns them on; ads = the ratios A18 asks for.
 
 | Deliverable | Length | Frame | Export | File suffix |
 |---|---|---|---|---|
@@ -145,10 +147,10 @@ Settings and commands: `ffmpeg-cookbook.md` 7.1; rules: `platforms-now.md` 1, 2 
 
 ## 11. Cut-downs
 
-- A Reel is usually the cut-down. From it: a 15 s ad version (hook plus proof), an alternative-hook Trial Reel, a WhatsApp Status cut, and stills for Stories.
+- A Reel is usually the cut-down. Possible versions from it, each only if `settings.md` or a request turns it on (default = master + cover): a 15 s ad version (hook plus proof), an alternative-hook Trial Reel, a WhatsApp Status cut, and stills for Stories.
 - One long owner interview usually yields 5 to 15 Reels, each with its own ABT (`story-for-edit.md` 1).
 - A Short meant to feed a long video names that video as its Related video; pull it from the long video's best-retention moment.
-- **Trial Reel variants** (when A3 asks with the reel id and the one change, or the owner cannot pick at V2): each variant changes one named thing (the opening, the length or pace, the ending, the graphics or structure), never only a flip, zoom or speed change (`platforms-now.md` 1). Each is rebuilt from the same EDL with that one change, QC'd like any cut-down, and the first 10 s of all variants are shown side by side (`ffmpeg-cookbook.md` 5.10.2). A21 makes and delivers them; A3 plans the trial and the owner posts.
+- **Trial Reel variants** (when A3 asks with the reel id and the one change, or `settings.md` turns Trial Reels on): each variant changes one named thing (the opening, the length or pace, the ending, the graphics or structure), never only a flip, zoom or speed change (`platforms-now.md` 1). Each is rebuilt from the same EDL with that one change, QC'd like any cut-down, and the first 10 s of all variants are shown side by side (`ffmpeg-cookbook.md` 5.10.2). A21 makes and delivers them; A3 plans the trial and the owner posts.
 - **Variant route** (a Trial Reel variant request, lighter than a new video): same video id with suffix `-T<n>` in the original's folder; V0 is one line per variant (the change, the metric) and the owner's yes; V1 is skipped when the original EDL exists; V2 is one screen with the variants' first 10 s side by side as the one decision; one review round (QC as a cut-down, `qc-checks.md` 1.13 against the original paper edit plus the change); V5 delivers by the Trial hand-off in SKILL V5 (`06 Assets/Videos/<post_id>/trial-<n>-<change>_V<v>.mp4`, never over `final.mp4`; the owner posts in the app, not A17). If the reel was not edited by A21, only length and ending changes are made from the posted file; an opening change needs the raw clips.
 
 ## 12. What goes wrong with SME owner footage, and the fix
@@ -158,12 +160,14 @@ Settings and commands: `ffmpeg-cookbook.md` 7.1; rules: `platforms-now.md` 1, 2 
 | Opens with a greeting, name or "pehle subscribe" | Start on the strongest true line; move the name into a lower third or drop it |
 | B-roll clips of 2 s | Use as cutaways only; send the shoot guide (hold 8 to 10 s, repeat the action 3 times) |
 | Owner reads from the phone, eyes off the lens | Keep the lens moments for the face; cover reading with B-roll; ask for a pickup of the hook line |
-| Fan, AC, shop noise, echo | One denoise stage, then measure; AI cleanup only with the owner's yes; next time a clip-on mic |
+| Fan, AC, shop noise, echo | One denoise stage, then measure; AI cleanup within the settings.md AI budget, listed in the finishing plan; next time a clip-on mic |
 | Filmed horizontal 1080p | 9:16 crop is soft (608 px wide); blurred-background pad or reshoot vertical |
-| Owner asks for a film song in the file | One line: a Bombay High Court interim order (Sony Music v Pep Technologies, mCaffeine, 3 Dec 2026; next hearing 20 Jan 2027) already stopped a brand from this, though the case is not decided; an Epidemic track of similar feel |
+| Owner asks for a film song in the file | One line: a Bombay High Court interim order (Sony Music v Pep Technologies, mCaffeine, 3 Dec 2026; next hearing 20 Jan 2027 [re-check after Jan 2027]) already stopped a brand from this, though the case is not decided; an Epidemic track of similar feel |
 | Owner wants every word animated, a zoom every second | Style frame; one highlight word, punch-ins with reasons |
 
-## 13. What the owner approves at V2
+## 13. Plan mode only: the V2 screen
+
+On autopilot the same items appear in Approval 1 (SKILL.md). This screen runs only when the owner says "plan dikhao" or `autopilot: off`.
 
 **What the owner sees.** The owner gets **one screen**, not the plan file: the hook frames, the style frame, the joins-and-numbers list (every flagged join with its original words, every number, price, name and claim to confirm), and **at most 3 yes/no decisions**, each with A21's recommendation. The full plan below stays in `edit-plan-V<n>.md` for A21 and anyone who wants the detail; the owner's reply to the one screen is the approval.
 
@@ -173,9 +177,8 @@ Settings and commands: `ffmpeg-cookbook.md` 7.1; rules: `platforms-now.md` 1, 2 
 4. The B-roll map, with missing shots and where each comes from.
 5. The music mood and licence route, SFX style, and whether ads are planned (the plan must cover them).
 6. The **style frame**: caption script, style and colours, cover idea, end frame with the next step.
-7. Length and the delivery list (Reel, Short, ad variant, WhatsApp cut, product-page videos for an online shop).
-8. Review rounds: for a Reel under 60 s with a detailed plan, V3 and V4 may merge into one review, but the total stays two (`workflow-tools.md` 2).
-9. The AI-label decision, if any AI shot is planned.
+7. Length and the delivery list (default = master + cover; Short, ad variant, WhatsApp cut or product-page videos only if `settings.md` or a request turns them on).
+8. The AI-label decision, if any AI shot is planned.
 
 ## 14. Results at V6 (48 hours and 7 days)
 

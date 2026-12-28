@@ -15,7 +15,6 @@
 | Length | 30–45 s in our scan's winners |
 
 ## Look spec
-*Brand kit fonts and colours always win: choose the brand font and colour closest to the character below. Use the named fonts only when the brand has none.*
 
 | Element | Character |
 |---|---|
@@ -48,7 +47,7 @@ A clean voice track (the speaker's own or an approved voice). Video of the speak
 ## Build recipe (our tools)
 1. Script beats to scenes (one scene per 2–4 s).
 2. Character sheet first so the character stays the same (Magnific keep-a-character-consistent or Higgsfield character sheet; cost first).
-3. Scenes as stills, then image-to-video (Flow free credits first, then paid with cost shown).
+3. Scenes as stills, then image-to-video (Magnific first; Google Flow only if the owner has it; within the settings.md AI budget, listed in the finishing plan).
 4. HyperFrames for kinetic text, thought bubbles, transitions; SFX for every action.
 5. Face of the speaker for the CTA if it is a personal brand.
 

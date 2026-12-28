@@ -45,7 +45,7 @@ Rules:
 3. **Stack loops:** open the next question before closing the current one; give partial payoffs. Re-hook before the soft spot 25 to 35% in [reported].
 4. Heavier explanation after the viewer is invested, not in the first minute.
 5. **End:** pay off, one CTA from `sales-process.md`, end. No early "to wrap up"; no long outro.
-6. Build a **retention map** in the V2 plan: timestamp, hook, re-hook, payoff, chapter.
+6. Build a **retention map** in the finishing plan (Approval 1; the V2 plan in plan mode): timestamp, hook, re-hook, payoff, chapter.
 7. **Structural signposting** (Mario Joos's "structural context", the Vox and Kurzgesagt habit): the viewer always knows where they are. At every chapter: a spoken signpost from the owner's own words ("ab doosra step"), a chapter card (section 9), the same short sound sting each time from the kit's SFX library, and the same chapter in the YouTube description chapters. A list video can also carry a small corner counter ("2/5"). A missing spoken signpost can be a pickup line (`story-for-edit.md` 1).
 
 ## 4. The hook
@@ -58,7 +58,7 @@ Rules:
 4. No pause over 0.7 s in the first 30 s (silencedetect).
 5. Glimpse the payoff (result, finished work, number).
 6. Every title and thumbnail promise is paid off, timestamp noted (YouTube removes egregious clickbait, India first, Dec 2024).
-7. V2 gives 2 to 3 cold-open variants for the owner's pick, each with Claude's recommendation (`story-for-edit.md` 1, creative alternatives).
+7. **A21 picks one cold open** after weighing 2 to 3, records the pick with one line of why, and shows it in the rough cut and finishing plan at Approval 1 (`story-for-edit.md` 1, creative alternatives). Cold-open variants only in plan mode or when `settings.md` turns them on.
 
 ## 5. Pace and cut rhythm
 
@@ -78,7 +78,7 @@ Rules:
 
 - About 60 to 80% face. Trust is built on the face; examples carry the rest.
 - B-roll 3 to 6 s per shot: examples, screen recordings, the product in use, the place, real proof (reviews with permission, documents with private data blurred).
-- Tag every sentence with its One Job tag: `proof` (real footage and assets only), `feeling` or `contrast` (stock, AI or drawn inserts allowed, licensed), `stay-on-face` or `cover`, and build the B-roll map for V2 (`filmmaking-broll.md` 3); real documents move by `motion-captions.md` 6.1.
+- Tag every sentence with its One Job tag: `proof` (real footage and assets only), `feeling` or `contrast` (stock, AI or drawn inserts allowed, licensed), `stay-on-face` or `cover`, and build the B-roll map for the finishing plan (`filmmaking-broll.md` 3); real documents move by `motion-captions.md` 6.1.
 - Wides to breathe between chapters; medium and medium close-up for A-roll.
 
 ## 7. Sound
@@ -88,8 +88,8 @@ Rules:
 - **Dialogue:** natural and steady over the whole length; short-term loudness within about ±2 LU.
 - **Music:** low bed or none under talk; music in the cold open, B-roll passages and chapter changes. 85 to 105 BPM, warm and explaining. **Change track at chapter changes**; one loop for 12 minutes tires the ear. Simple beds with little melody in 1 to 4 kHz under fast Hindi or regional speech. Music 15 to 20 LU below the voice while speaking.
 - **SFX:** on graphics, chapter cards and reveals only.
-- **Loudness:** −14 to −16 LUFS integrated, true peak at or below −1.5 dBTP, LRA 5 to 9 LU.
-- **Licence:** Epidemic Sound; register (safelist) the business's channel with Epidemic before upload. YouTube Audio Library tracks are YouTube-only until verified.
+- **Loudness:** −14 LUFS integrated, true peak at or below −1.5 dBTP, LRA 5 to 9 LU (targets: `sound.md` 4.1).
+- **Licence:** Epidemic Sound (direct connector); the business's channel is safelisted with Epidemic at the one-time setup (check it is listed before upload). YouTube Audio Library tracks are YouTube-only until verified.
 
 ## 8. Colour look
 
@@ -109,7 +109,7 @@ Rules:
 | Captions | Burned-in optional; **always upload an SRT** |
 | Caption style if burned | Subtitle line ≤ 42 characters, ≤ 2 lines; regular or medium weight; 2 to 3 px outline or box; about 45 to 55 px; no animation; bottom centre inside 90% title-safe |
 | Reading speed | English and Roman Hinglish ≤ 17 cps; Devanagari ≤ 22 cps |
-| Script | From the ICP at V0; mixed Devanagari and Roman (Sarvam `codemix`) is acceptable here because it is subtitle-style |
+| Script | Set once in `settings.md` (`languages`) from the ICP at the one-time setup; mixed Devanagari and Roman (Sarvam `codemix`) is acceptable here because it is subtitle-style |
 | Lower thirds | Name bold, role regular at 60 to 70% size; enter 10 to 15 frames after the speaker starts; stay 4 to 6 s; consent for any customer or staff name |
 | Chapter cards | Readable at least 2 s plus 0.3 s per word; brand font; titles match the description chapters; the same short sting from the kit's SFX library on every card, below speech; one card per chapter, no more |
 | Logo | Sting of 1.5 to 3 s at the end, not the start |
@@ -130,11 +130,11 @@ Progress bars only for list and tutorial videos, thin and away from YouTube's ow
 | Thumbnail frame options | 3 to 5 frames with open eyes and clear expression (1280×720 design is A10's) | — |
 | Review copy | 1280×720, CRF 26, burned timecode and version label | `_RC`, `_FC` |
 
-Length follows the content: 5 to 20 minutes; do not pad to a target. In the V2 plan, state the expected length from the paper edit's running time.
+Length follows the content: 5 to 20 minutes; do not pad to a target. In the finishing plan, state the expected length from the rough cut's running time.
 
 ## 11. Cut-downs
 
-- Plan them at V0 (for example one long video plus 3 Shorts), so the shoot and the plan allow for them.
+- Shorts cut-downs only if `settings.md` (`versions`), A10's plan or a request asks for them (for example one long video plus 3 Shorts); otherwise at most one of the suggestions at Approval 1.
 - Pull Shorts from the **best-retention moments** and self-contained chapter payoffs; re-edit natively: 9:16 reframe following the face, new hook, burned captions (never a letterboxed 16:9). Each Short opens a loop the long video closes and names it as the Related video.
 - A 1080p horizontal source crops to a soft 608 px wide window; shoot 4K with room for a vertical crop when Shorts are planned (`filmmaking-broll.md` 7).
 - Reels from the same footage follow `playbook-reels-shorts.md`.
@@ -144,7 +144,7 @@ Length follows the content: 5 to 20 minutes; do not pad to a target. In the V2 p
 | Problem | Fix |
 |---|---|
 | Long greeting and channel intro | Cut to the cold open; the name goes in a lower third |
-| Owner repeats the same point in three chapters | Keep the best take (often the later one); cut the rest; tell the owner in V2 |
+| Owner repeats the same point in three chapters | Keep the best take (often the later one); cut the rest; say so in the cut summary at Approval 1 |
 | One static shot for 15 minutes | Punch-in plan, B-roll map, screen recordings; next time a second angle at 30+ degrees |
 | Rambling with no structure | Paper edit by chapter with one ABT each; gap questions or a pickup recording for missing steps |
 | Audio level drifts over a long take, phone gain pumping | `dynaudnorm` carefully, then compression; check short-term loudness per section |
@@ -152,7 +152,9 @@ Length follows the content: 5 to 20 minutes; do not pad to a target. In the V2 p
 | "And then" chapters that list rather than build | Reorder by but/therefore; add a question card or contrasting B-roll as a bridge |
 | Ends with "bas itna hi" and a long goodbye | End on the payoff and one CTA |
 
-## 13. What the owner approves at V2
+## 13. Plan mode only: the V2 screen
+
+On autopilot the same items appear in Approval 1 (SKILL.md), and the rough cut is the full-length structure check. This screen runs only when the owner says "plan dikhao" or `autopilot: off`.
 
 **What the owner sees.** The owner gets **one screen**, not the plan file: the hook frames, the style frame, the joins-and-numbers list (every flagged join with its original words, every number, price, name and claim to confirm), and **at most 3 yes/no decisions**, each with A21's recommendation. The full plan below stays in `edit-plan-V<n>.md` for A21 and anyone who wants the detail; the owner's reply to the one screen is the approval.
 
@@ -161,17 +163,16 @@ Length follows the content: 5 to 20 minutes; do not pad to a target. In the V2 p
 3. The retention map: hooks, re-hooks, payoffs with timestamps.
 4. The paper edit with timecodes, the **flagged joins**, and the confirm-with-owner list.
 5. The B-roll map, screen recordings needed, and any shoot or pickup list.
-6. The sound plan: music per chapter, licence route, channel registered with Epidemic.
+6. The sound plan: music per chapter, licence route (channel safelisted at setup).
 7. The style frame: lower third, chapter card, caption style if burned, end screen layout.
-8. The expected length, the cut-downs (how many Shorts), and what goes to A10.
-9. V3 stays separate from V4 for long videos: structure problems only show at full length.
+8. The expected length, the cut-downs (Shorts only if settings, A10 or a request ask), and what goes to A10.
 
 ## 14. Results at V6 (48 hours and 7 days)
 
 1. Share still watching at 0:30; average percentage viewed; average view duration, against the channel's own similar videos.
 2. The retention graph: map each dip and spike to its transcript line and frame (`attention-emotion.md` 5). A dip at an "and then" transition confirms that diagnosis.
 3. Related video clicks from Shorts, subscribers gained, questions in comments (next topics), enquiries naming the video.
-4. Three lessons in `results.md`, applied in the next V2 plan.
+4. Three lessons in `results.md`, applied in the next video.
 
 ## Sources
 1. YouTube Help, measure key moments for audience retention — https://support.google.com/youtube/answer/9314415

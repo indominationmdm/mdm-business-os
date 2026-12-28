@@ -4,7 +4,7 @@ State as of 23 Dec 2026. Re-check facts marked [reported] or [to verify] online 
 
 Marks: [established] = agreed craft or official docs; [research] = studies; [reported, date] = trade or creator reports; [to verify] = test or confirm before use. **[calibrate]** = a number that must be checked on real owner footage before A21 treats it as a hard threshold.
 
-Used in: V1 (metadata, HDR, range), V3 (basic correction), V4 (matching, look, skin), V5 (tags, final measurement, phone check). Claude works from `ffprobe` metadata, still frames, `signalstats` numbers and rendered scope images.
+Used in: V1 (metadata, HDR, range), V3 (basic correction), V4 (matching, look, skin), V5 (tags, final measurement); the owner's phone check is part of the Approval 2 review sheet. Claude works from `ffprobe` metadata, still frames, `signalstats` numbers and rendered scope images.
 
 ---
 
@@ -164,20 +164,13 @@ Since iPhone 12, iPhones record HDR by default (Dolby Vision 8.4 on HLG, BT.2020
 
 Needs an FFmpeg build with `zscale` (libzimg); check the installed `ffmpeg-full` with `ffmpeg -filters | grep zscale` [to verify].
 
-CPU chain, HLG and PQ:
-```
-ffmpeg -i in.mov -vf "zscale=t=linear:npl=100,format=gbrpf32le,zscale=p=bt709,tonemap=tonemap=hable:desat=0,zscale=t=bt709:m=bt709:r=tv,format=yuv420p" -c:v libx264 -crf 18 -preset slow -c:a copy out_sdr.mp4
-```
+CPU chain, HLG and PQ: the command (with scaling in the same pass) is in `ffmpeg-cookbook.md` 4.3, its single home. Notes on its settings:
 - `npl` starts at 100; if the face comes out dark, test 200 and 400 on a 5 s sample and pick by face luma **[calibrate]**.
 - `hable` = filmic, keeps highlight detail, a bit darker (Meta's choice); `mobius` = keeps in-range contrast, often kind to faces; `reinhard` = brighter, flatter.
 - `desat` defaults to 2.0; `desat=0` stops highlight desaturation and is usually better for skin.
 - After conversion faces are often slightly dark and flat. Expected: follow with normal primary correction.
 
-Quality chain if the build has libplacebo with Vulkan [reported, 2026; to verify]:
-```
-ffmpeg -i in.mov -vf "libplacebo=tonemapping=bt.2390:colorspace=bt709:color_primaries=bt709:color_trc=bt709:format=yuv420p" -c:v libx264 -crf 18 out_sdr.mp4
-```
-It can use Dolby Vision metadata for a better per-scene map. One version was reported to make HDR10 too dark; compare with the zscale result.
+Quality chain if the build has libplacebo with Vulkan [reported, 2026; to verify]: the filter is in `ffmpeg-cookbook.md` 4.3. It can use Dolby Vision metadata for a better per-scene map. One version was reported to make HDR10 too dark; compare with the zscale result.
 
 Apple's own HDR rendering may not match a plain zscale conversion; accept a natural SDR look and correct it rather than chase the Photos-app look [reported, 2025].
 
@@ -205,7 +198,7 @@ Method:
 
 How Claude does it: measure face and neutral patches on each clip; compute differences to the hero in Y, Cb, Cr and chroma; correct with `eq`/`colorlevels` (levels), `colorbalance`/`colortemperature` (balance), `eq=saturation`/`vibrance` (chroma); re-measure until face ΔE < 3 and luma within about 5 code values **[calibrate]**.
 
-Advanced [to verify]: a per-clip 3D LUT that maps the clip's colour distribution to the hero's (colour-transfer method, Reinhard et al. 2001), saved as `.cube` and applied with `lut3d` at limited strength, then re-check skin. Paid fallback: Magnific `video_color_transfer` only with the owner's yes and only if FFmpeg matching fails.
+Advanced [to verify]: a per-clip 3D LUT that maps the clip's colour distribution to the hero's (colour-transfer method, Reinhard et al. 2001), saved as `.cube` and applied with `lut3d` at limited strength, then re-check skin. Paid fallback: Magnific `video_color_transfer` only if FFmpeg matching fails, listed with its cost in the Approval 1 finishing plan and inside `ai_budget_per_video`; it runs only after "Approved: rough cut".
 
 Mistakes: matching saturation before balance; making every phone look like the worst one; expecting detail from a WhatsApp forward (match its colour, accept its softness).
 
@@ -238,7 +231,7 @@ Mistakes: matching saturation before balance; making every phone look like the w
 split[a][b];[b]lut3d=file=look.cube[l];[a][l]blend=all_mode=normal:all_opacity=0.4
 ```
 (both inputs in the same pixel format; syntax to test on first use).
-- **Generate a LUT per business:** render a Hald identity (`haldclutsrc`), run it through the approved correction-and-look chain, save it, and apply with `haldclut` (or write a `.cube`). Save it as `look.cube` in that business's MDM Video Studio (`07 Graphics & Assets/LUTs & Looks/look.cube`, its one home, `workflow-tools.md` 4) so every future video uses the same look; copy it into the video's `work/assets/` for each render.
+- **Generate a LUT per business** (once, at the setup test video, from the business theme; `one-time-setup.md` step 6): render a Hald identity (`haldclutsrc`), run it through the correction-and-look chain, save it, and apply with `haldclut` (or write a `.cube`). Save it as `look.cube` in that business's MDM Video Studio (`07 Graphics & Assets/LUTs & Looks/look.cube`, its one home, `workflow-tools.md` 4) so every future video uses the same look; copy it into the video's `work/assets/` for each render.
 
 ### 7.3 LUT licensing
 
@@ -282,7 +275,7 @@ A brand's colour lives mostly in wardrobe, backdrop, props and graphics, and onl
 2. Turn mood into tone first: contrast (soft or crisp), black level (deep or slightly matte), saturation (restrained or vivid), white temperature (warm or neutral-cool).
 3. Turn brand colour into a small nudge: teal/blue brand → slightly cooler shadows; saffron/gold brand → slightly warmer highlights. `colorbalance` ±0.02–0.04.
 4. Protect skin: re-measure the face after the look. Skin hue may move no more than about 3–5°, chroma no more than about 10–15% **[calibrate]**. If more, lower the strength or restore reds/yellows with `selectivecolor`/`huesaturation`.
-5. Save the look as the business's LUT, `<studio_path>/07 Graphics & Assets/LUTs & Looks/look.cube` (section 7.2), and note its strength and source chain in the HQ kit's `settings.md`.
+5. Save the look as the business's LUT, `<studio_path>/07 Graphics & Assets/LUTs & Looks/look.cube` (section 7.2), built once at the setup test video from the business theme, and note its strength and source chain in the HQ kit's `settings.md`. Per video it is reused; a changed look is named in the Approval 1 finishing plan.
 6. Composite graphics **after** the grade with exact brand hex values, so the logo colour stays true.
 
 By type: Reels and YouTube series need the strongest consistency (the feed is a wall of videos); brand films may carry a slightly stronger look; founder stories lean natural-warm whatever the brand colour.
@@ -317,7 +310,7 @@ Viewers watch on small, bright, auto-brightness screens, often outdoors or under
 6. White text on bright footage needs a shadow or box. On HDR iPhones, SDR white text can look grey next to HDR video: one more reason to deliver SDR.
 7. By type: Reels brightest and cleanest, first frame readable at once; YouTube long slightly gentler and checked for over-saturated skin on a TV; founder story and brand film a little more cinematic, still phone-safe.
 
-**Owner's phone check (V4/V5).** Claude cannot see the result on a real phone. Export a 10 s sample; the owner or editor views it on their phone (ideally also a mid-range Android) at 50% and 100% brightness, indoors and in daylight, and answers:
+**Owner's phone check (part of the Approval 2 review sheet).** Claude cannot see the result on a real phone. The owner watches the finished review copy (or a 10 s sample) on their phone (ideally also a mid-range Android) at 50% and 100% brightness, indoors and in daylight, and answers:
 1. Does the face look natural, like the person?
 2. Is anything too dark?
 3. Is anything too orange, pink or grey?
@@ -349,7 +342,7 @@ Viewers watch on small, bright, auto-brightness screens, often outdoors or under
 **V1 ingest:** `ffprobe` every clip; flag HDR, DOVI, full range, log; tone-map HDR to SDR (verify bt709 tags); fix range; unify frame rate; shoot guide says HDR off.
 **V3 rough cut:** basic primaries so the owner reviews story, not colour problems.
 **V4 fine cut:** per-second `signalstats`; hero shot; face and neutral patches; correct in order; match (ΔE, luma); look at 20–50%; skin re-check; no lightening; grading sheet for the owner.
-**V5 delivery:** graphics after the grade with brand hex; output yuv420p tagged bt709/bt709/bt709/tv; re-measure the final file (compression shifts saturation); owner's phone check done.
+**V5 delivery:** graphics after the grade with brand hex; output yuv420p tagged bt709/bt709/bt709/tv; re-measure the final file (compression shifts saturation); owner's phone check answered on the Approval 2 review sheet.
 
 ---
 

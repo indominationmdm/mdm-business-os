@@ -1,15 +1,17 @@
 # Versions and formats: one edit, many uses
 
-Version 1.0, 2026-12-28. Added in skill 1.9. Agreed at V0 (target length and versions), planned in V2, made in V5 after the master is approved. Each version is a new export from the locked master's parts, never a re-edit of the story.
+Version 1.0, 2026-12-28.
 
-## 1. Hook variants (ads and Trial Reels)
+**The default is one version.** A21 makes exactly what the `versions` line in the kit's `settings.md` lists (written at one-time setup, step 4): a Reel = the master + its cover; an ad = the master in the ratios A18 asks for; YouTube = the master (+ Shorts only if A10 planned them). An ad variant, a WhatsApp Status cut (`_WA`, platform `whatsapp`), hook variants, Trial Reels and cut-downs are made only when `settings.md` or the owner asks for them for this video. Versions are made in V5, after "Approved: final <video-id>". Each version is a new export from the approved master's parts, never a re-edit of the story.
 
-- 2 or 3 openings for the same body, each changing **one thing**: the first line, the first picture, or the on-screen text. Named `H1`, `H2`, `H3` in the file name.
+## 1. Hook variants (ads and Trial Reels, only when switched on)
+
+- Only when hook variants are switched on in `settings.md` or the owner asks: A21 writes 2 or 3 openings for the same body, each changing **one thing**: the first line, the first picture, or the on-screen text. Named `H1`, `H2`, `H3` in the file name.
 - The body after the hook is identical, so the test measures only the hook.
-- Hooks come from the V2 hook variants the owner did not pick. No new claims.
+- Hooks come from the hook options A21 weighed for the finishing plan and did not pick. No new claims.
 - Organic: A3 posts them as Trial Reels (`playbook-reels-shorts.md` 11). Ads: A18 judges them and A2 runs them.
 
-## 2. Cut-downs
+## 2. Cut-downs (only when switched on)
 
 | Length | Use | What stays |
 |---|---|---|
@@ -37,19 +39,19 @@ Version 1.0, 2026-12-28. Added in skill 1.9. Agreed at V0 (target length and ver
 
 ## 4. Music for ads
 
-The Epidemic Sound **Creator** plan covers the owner's own channels only: no ads, no boosted posts, no client work. Any ad version needs the Pro plan or a track licensed for ads, recorded in `licences.csv` (`sound.md` 9.5). Otherwise the ad version gets a different, properly licensed track.
+Which plan covers ads, boosting and client work: `qc-checks.md` 7.2 (the plan name is in the kit's `settings.md`). If the plan does not cover an ad version, the ad version gets a different, properly licensed track.
 
 ## 5. Naming and hand-off
 
-- `<video-id>_<platform>_<ratio>_<length>[_H<n>]_V<v>.mp4`, for example `V02_meta_4x5_15s_H2_V1.mp4`.
+- File names follow `workflow-tools.md` 3.4: `<video-id>_<platform>_V<n>.mp4`. An extra version adds its length and hook before the version number: `<video-id>_<platform>_<length>_H<n>_V<n>.mp4`, for example `V02-founder-story_ad-4x5_15s_H2_V1.mp4`.
 - Ads go to A18 with frames at 0, 1, 2 and 3 s (SKILL.md V5 hand-offs).
-- Every version passes the technical and caption QC for its ratio, and gets its own review copy before "Approved: final".
+- Every version passes the technical and caption QC for its ratio (`qc-checks.md` 6.8).
 
-## 6. Cover and thumbnail (every Reel, not optional)
+## 6. Cover and thumbnail (every Reel, not optional; the single home for cover rules)
 
-V5 makes the cover (`platforms-now.md` 1):
-- 3 to 5 frame options, shown in the 3:4 grid crop next to the owner's last covers;
+V4 makes the cover (`platforms-now.md` 1), and A21 picks it:
+- 3 to 5 frame options, judged in the 3:4 grid crop next to the owner's last covers;
 - text on the cover only in the central 3:4 area, in the brand's font and theme;
-- the owner picks one.
+- A21 picks one and says why in one line; the 2 best alternatives are shown at Approval 2, and the owner may swap to one of them there.
 
-For YouTube, frame options go to A10, which owns thumbnails. The cover is listed in the V5 QC record; a review copy without cover options is not a finished V5.
+For YouTube, frame options go to A10, which owns thumbnails. The cover is listed in the V5 QC record (`qc-checks.md` 6.7); a Reel without a cover is not delivered.

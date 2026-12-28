@@ -1,8 +1,8 @@
 # Graphics Kit source (written to the computer at setup)
 
-Version 1.0, 2026-12-28 (the kit tested on V02). Added in skill 1.11.
+Version 1.0, 2026-12-28 (tested on the author's test video, V02).
 
-This plugin ships Markdown only, so the Graphics Kit's code travels here, as text. At the one-time setup (`one-time-setup.md` step 5) A21 writes the block in section 1 to `~/Movies/MDM Video Studio/00 Common/Graphics Kit/hf_kit.py` (Windows `%USERPROFILE%\Videos\MDM Video Studio\00 Common\Graphics Kit\hf_kit.py`) exactly as it is, writes the theme from section 2, and runs the smoke test in section 3. If the computer already has a kit with a higher version in its first line, keep that one.
+This plugin ships Markdown only, so the Graphics Kit's code travels here, as text. At the one-time setup (`one-time-setup.md` step 5.2) A21 writes the block in section 1 to `~/Movies/MDM Video Studio/00 Common/Graphics Kit/hf_kit.py` (Windows `%USERPROFILE%\Videos\MDM Video Studio\00 Common\Graphics Kit\hf_kit.py`) exactly as it is, writes the theme from section 2, and runs the smoke test in section 3. If the computer already has a kit with a higher version in its first line, keep that one.
 
 Rules for using the components are in `graphics-kit.md`. A component improved in a real video is copied back here in the next skill release, with a line in the Changes list of `SKILL.md`, so every participant gets it.
 
@@ -11,7 +11,7 @@ Rules for using the components are in `graphics-kit.md`. A component improved in
 ```python
 """MDM Graphics Kit for HyperFrames (HTML + GSAP), version 1.0 (2026-12-28).
 
-Tested on V02 (IN Domination, Style L). Every business looks different because the colours and fonts come from a
+Tested on the author's test video V02 (Style L). Every business looks different because the colours and fonts come from a
 theme file (themes/<business>.json), built from that business's 04 Brand Kit/design-system. The components and
 timings stay the same, so quality stays the same.
 

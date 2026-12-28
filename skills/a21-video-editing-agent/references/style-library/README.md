@@ -4,6 +4,8 @@ The editing styles A21 chooses from, for every business it edits. It is a **map,
 
 Built 2026-12-25 with Hemant Vyas from six public sources, five YouTube editors' lessons and an Apify trend scan of Hindi self-improvement and business reels (sources at the end). Hemant approved the structure: 12 families plus 1 open folder, and tags.
 
+**Author's defaults (Hemant) vs this business's taste.** The cards, the style codes A to M (`owner-styles.md`) and the Craft Pulse seed are Hemant's defaults as the plugin author; they ship to every participant. The order of authority is: the brand kit and ICP → this business's `taste.md`, `benchmark.md` and `lessons.md` → Trend Watch scans and `what-worked.md` → the presets (`niche-presets.md`, Hemant's codes in `owner-styles.md`).
+
 ## Two parts
 
 **1. The cards (here, in the skill).** These are the master copy, updated only with plugin releases:
@@ -17,8 +19,8 @@ Built 2026-12-25 with Hemant Vyas from six public sources, five YouTube editors'
 | `niche-presets.md` | Where to start by niche and goal, and the talking-head ladder. A starting point only |
 | `decision-process.md` | The seven steps from raw video to final, with the scored style decision and the three-layer self-check |
 | `reel-note-template.md` | One note per reference reel |
-| `owner-styles.md` | Style codes A to M from Hemant's study of 19 reels he likes: the shared DNA, the premium agency layer, what each code needs from the footage, build notes. The owner can order "Style A mein edit karo" |
-| `craft-pulse.md` | The monthly Craft Pulse: the agency and creator watchlist, outlier scan, three-layer study, pulse note, proposed library changes after the owner's yes, quarterly agency check |
+| `owner-styles.md` | Hemant's default style codes A to M, from his study of 19 reels he likes: the shared DNA, the premium agency layer, what each code needs from the footage, build notes. Any owner can order "Style A mein edit karo"; this business's own taste comes first |
+| `craft-pulse.md` | The monthly Craft Pulse: the agency and creator watchlist, outlier scan, three-layer study, pulse note, lessons filed to this business's kit and the common library; changes to the plugin as proposals to the author (Hemant); quarterly agency check |
 
 **2. The growing part (on the owner's computer, shared by all their businesses):** `~/Movies/MDM Video Studio/00 Common/` (Windows `%USERPROFILE%\Videos\MDM Video Studio\00 Common\`), next to the per-business Studios:
 - `Reel Style Library/<NN Family>/`: reference reel notes, one per reel (from `reel-note-template.md`), filed by family. `00 Hybrid - New/` holds mixes and new styles A21 or the owner write up.
@@ -27,8 +29,10 @@ Built 2026-12-25 with Hemant Vyas from six public sources, five YouTube editors'
 - `Trend Watch/owner-favourite-creators.md`: creators the owner rates highest, scanned first in a niche scan.
 - `Trend Watch/agency-watchlist.md` and `Trend Watch/pulse/<YYYY-MM> craft pulse.md`: the Craft Pulse watchlist and its monthly notes (`craft-pulse.md`).
 - `Trend Watch/trend-log.md`: short-lived formats (Stomp to Reveal, World Stop, Color Walk…) with the date first seen and the date last checked alive.
+- `Trend Watch/what-worked.md`: one row per posted video (industry, video type, style code or family, length, holds, saves and sends), so every business on this computer learns which style works in which industry (`../stages.md` V6).
+- Per business, in its kit `07 Projects/A21 Video kit/` (not here): `taste.md` (the owner's favourite reels, style frame and motion pick, given once at setup), `benchmark.md` and `lessons.md`. These outrank the common library for that business.
 
-A21 creates these empty folders at its first video on a computer, with the owner's yes, never moving the owner's files. A business's own references for its ICP stay where they were (`platforms-now.md` 7.1); the common library is across businesses.
+These empty folders are created at the one-time setup (`../one-time-setup.md`), never moving the owner's files. A business's own references for its ICP stay where they were (`platforms-now.md` 7.1); the common library is across businesses.
 
 ## Folders = families, tags = mood
 
@@ -50,7 +54,7 @@ A21 creates these empty folders at its first video on a computer, with the owner
 
 A plan names one family (or a mix) and a tag line, for example `05 Visual Explainer · funny · voice-plus-music-bed · bold-word-by-word · heavy · hinglish · 30-60s · hook: bold-claim`. The owner may name a family or tags; that is the starting point, and A21 owns every other decision.
 
-Every card has a **Look spec** (font character, colours, animation feel). The business's brand kit fonts and colours always win; the card says which character of font and colour to pick from the brand kit.
+Every card has a **Look spec** (font character, colours, animation feel). **Brand kit always wins:** the business's brand kit fonts and colours beat any card; the card says which character of font and colour to pick from the brand kit, and its named fonts are used only when the brand has none (this rule holds for every card). **Cost first** in a card's build recipe means within the settings.md budget, listed in the finishing plan; no per-job ask.
 
 ## What the editor controls
 

@@ -6,14 +6,14 @@ Claude cannot watch or hear the video, so QC works from the edit list (EDL), the
 
 ## How to run it
 
-1. **When.** Lines marked **V3** run before the rough-cut review copy (story only). Lines marked V4 run on the fine-cut review copy; V5 lines on every exported final, after compression.
+1. **When.** Lines marked **V3** run before the rough-cut copy sent at Approval 1 (story, plus 5.1 spelling, 5.6 safe zones and 3.8 sync when the rough cut has captions). Lines marked V4 run on the finished copy sent at Approval 2; V5 lines on every exported final, after compression.
 2. **On what.** The rendered file being sent, not the edit list alone.
 3. **Record.** `review/qc-v<nn>.md` per version: line, measured value, pass or fail, fix. No version goes out with an open fail, unless the owner knowingly accepted it (their words recorded in `video-status.md`).
 4. **Re-run** a group after any fix in it; re-run sound if the timeline changed.
 5. **Tell the owner** only what matters, in plain words, with the timecode.
-6. **Edit critic** (section 10): after each review-copy render, a separate review pass checks the render against the approved plan and this file, at most 3 fix passes.
+6. **Edit critic** (section 10): after each review-copy render, a separate review pass checks the render against the plan (A21's own on autopilot; approved in plan mode) and this file, at most 3 fix passes.
 7. **Rules first:** before QC at V3 and V4, read the "Rules" section of the kit's `lessons.md` (`workflow-tools.md` 3.6). A fail that breaks a written rule is fixed first.
-8. **Stop / Stay / Act** (`attention-emotion.md` 4): the three plain tests the owner understands are lines in this file: mute by 2 s (5.15), pause (2.14), act (1.14). At the first video they also run on the owner's last 3 to 5 reels (SKILL V1).
+8. **Stop / Stay / Act** (`attention-emotion.md` 4): the three plain tests the owner understands are lines in this file: mute by 2 s (5.15), pause (2.14), act (1.14). At one-time setup they also ran on the owner's last 3 to 5 reels (`one-time-setup.md` step 5.4).
 
 ---
 
@@ -21,9 +21,9 @@ Claude cannot watch or hear the video, so QC works from the edit list (EDL), the
 
 | # | Check | How Claude checks | Pass rule | When |
 |---|---|---|---|---|
-| 1.1 | Order as approved | EDL order and render transcript vs the paper edit in the approved `edit-plan-V<n>.md` | Same order, or each change traced to a numbered review note | V3, V4, V5 |
-| 1.2 | Joined sentences approved | Every sentence built from 2+ clips (one sentence spanning separate source ranges) vs the flagged-joins list approved in V2 or V4 | Every join approved with its original words; none changes meaning (no dropped "not", condition or qualifier) | V3, V4, V5 |
-| 1.3 | Claims confirmed | Every number, price, name, date, place, award and superlative in the transcript and on screen vs the confirm-with-owner list and `[Verified]` facts in `products.md`, `proof.md`, `brand-building.md` | All confirmed; nothing unconfirmed reaches V5 | V3, V4, V5 |
+| 1.1 | Order as approved | EDL order and render transcript vs the paper edit in `edit-plan-V<n>.md`, the plan (A21's own on autopilot; approved in plan mode) | Same order, or each change traced to a numbered review note | V3, V4, V5 |
+| 1.2 | Joined sentences confirmed | Every sentence built from 2+ clips (one sentence spanning separate source ranges) vs the flagged-joins list | V3: every join is listed for the owner at Approval 1 with its original words; from V4: every join confirmed ("Approved: rough cut" or a numbered note; plan mode: the approved plan); none changes meaning (no dropped "not", condition or qualifier) | V3, V4, V5 |
+| 1.3 | Claims confirmed | Every number, price, name, date, place, award and superlative in the transcript and on screen vs the confirm-with-owner list and `[Verified]` facts in `products.md`, `proof.md`, `brand-building.md` | All confirmed: at V3 the list goes to the owner with the rough cut at Approval 1; nothing unconfirmed reaches V5 | V3, V4, V5 |
 | 1.4 | Hook paid off | Hook promise (and any A10 title or thumbnail promise) and payoff line, with timestamps | Payoff present; Reels in the final 20%; long video's promise confirmed within 5 to 10 s | V3, V4, V5 |
 | 1.5 | Beat positions | Beat times vs the playbook grid | Inciting moment by about 20%; midpoint present; payoff where the playbook puts it | V3, V4 |
 | 1.6 | No "and then" runs | Each bite-to-bite link labelled but, therefore or and then (`story-for-edit.md` 3.2) | No run of 2+ "and then"; no 3 same-charge bites in a row | V3, V4 |
@@ -33,8 +33,9 @@ Claude cannot watch or hear the video, so QC works from the edit list (EDL), the
 | 1.10 | No fakes, no false urgency | Urgency and scarcity words; stock or AI shots that could pass as real | Urgency confirmed true; no AI or stock shown as the business's real people, place or results | V3, V4, V5 |
 | 1.11 | Health and other regulated businesses | The regulated-claims checker run again on the **final** transcript and every on-screen text (not only the plan) | No result, cure or guarantee claims; for physiotherapy, ASCI healthcare rules and the NCAHP Act 2021 respected (no claim beyond the profession's scope); no patient shown without written consent in `proof.md` | V3, V4, **V5** |
 | 1.12 | No stalled stretch | P/N tag on the render's transcript (`editing-craft.md` 5.5) | No run without new information over about 20 to 30 s (YouTube long), 5 s (Reels, Shorts), 30 s (founder and business stories; planned emotion holds and the stillness bite excluded), unless kept on purpose with a reason in the plan [calibrate] | V3, V4 |
-| 1.13 | Word-level match | The render's own local transcript diffed word by word against the approved paper edit, both normalised the same way (`ffmpeg-cookbook.md` 5.10.1) | No dropped, doubled or extra word, and no clipped first or last word of a line, unless the approved plan or a numbered review note explains it. A word Whisper only misheard (checked on the waveform and frames) is noted, not failed. Every other difference is fixed, re-rendered and re-checked before the copy is called done | V3, V4 |
+| 1.13 | Word-level match | The render's own local transcript diffed word by word against the paper edit in the plan (A21's own on autopilot; approved in plan mode), both normalised the same way (`ffmpeg-cookbook.md` 5.10.1) | No dropped, doubled or extra word, and no clipped first or last word of a line, unless the plan or a numbered review note explains it. A word Whisper only misheard (checked on the waveform and frames) is noted, not failed. Every other difference is fixed, re-rendered and re-checked before the copy is called done | V3, V4 |
 | 1.14 | Act test | The last 15 s of the transcript and on-screen text; the end card | One ask only. On Reels and Shorts nothing comes after the ask except the planned end hold or end card. Two or more different asks fail | V3, V4, V5 |
+| 1.15 | Industry rules line | Everything on screen and in the transcript vs the business's row in `industry-playbooks.md` | Everything the row requires is on screen where required (for example the RERA number, the mutual fund warning); nothing it forbids appears | V4, V5 |
 
 ## 2. Picture
 
@@ -67,7 +68,7 @@ Claude cannot watch or hear the video, so QC works from the edit list (EDL), the
 | 3.5 | Noise floor | `silencedetect` pauses, `astats` on them | Target −55 to −60 dBFS; fail above −50 | V4, V5 |
 | 3.6 | Clipping | `astats` samples at peak, flat factor; waveform | No runs at 0 dBFS, no flat tops | V4, V5 |
 | 3.7 | Over-cleaning, hum | `afftdn ... om=noise` during speech; spectrogram | Removed signal holds no speech; energy above 3 to 4 kHz present; no lines at 50/100/150 Hz | V4, V5 |
-| 3.8 | Sync | Stream durations; a hard "p" or "b" frame vs its audio peak at start, middle, end of the longest clip | Durations within one frame; no visible offset | V3, V4, V5 |
+| 3.8 | Sync | Stream durations; a hard "p" or "b" frame vs its audio peak at start, middle, end of the longest clip | Durations within one frame; no visible offset. Checked at start, middle and end of **every** new render, not only the first; after a cut inside the timeline (a removed pause) also 2 s after the cut; picture and sound cut together in one command | V3, V4, V5 |
 | 3.9 | Joins | 10 to 20 ms fades on every audio cut (EDL); peaks at joins; `astats` in gaps | No clicks; no digital silence (room tone under gaps), except under the approved black-and-silence beat, whose silence span matches its black span (`silencedetect` vs `blackdetect`) | V4, V5 |
 | 3.10 | Ducking | Music vs voice short-term loudness; swell times vs emotional lines | Music 15 to 20 LU below voice (founder emotional passages 10 to 12); no lyrics under speech; no pumping; swells after the line | V4, V5 |
 | 3.11 | Music ending | Last 5 s: waveform, the track's ending | Real ending on the last frame; a 2 to 4 s fade only if none exists, never over a word | V4, V5 |
@@ -101,7 +102,7 @@ Claude cannot watch or hear the video, so QC works from the edit list (EDL), the
 | 5.5 | Line breaks | ASS text and word timings | At real pauses first (no caption spans a pause over about 0.3 s), then on meaning; ≤ 42 characters, ≤ 2 lines; words per screen per playbook; one script | V4 |
 | 5.6 | Safe zones | Every `\pos`, margin and overlay x/y vs the box; overlay frames | 9:16 inside x 65 to 888, y 288 to 1248 (organic captions down to about y 1500, right 192 px clear); 16:9 inside 90% title-safe; YouTube end-screen areas clear in the last 20 s | V4, V5 |
 | 5.7 | Legibility | Frames at 360 and 270 px wide; brightest shots | Readable; contrast about 4.5:1; never over mouth or eyes | V4, V5 |
-| 5.8 | Brand | Fonts, sampled hex, logo ratio | At most two families; exact logo colour, not stretched; graphics after the grade | V4, V5 |
+| 5.8 | Brand | Fonts, sampled hex, logo ratio | At most two families; exact logo colour, not stretched; graphics after the grade; every colour and font on screen is from the business theme (`graphics-kit.md` 1). A colour outside the theme is removed (there is no approval route; a new colour needs an A12 brand-kit update) | V4, V5 |
 | 5.9 | Motion | About 10 frames across each entry and exit (`motion-captions.md` 1.1) | Moves of about 10 frames; ease-out to land, ease-in to leave, no jump; nothing grows from zero size; no reading while moving; on Reels and Shorts a final hold after the ask of about 0.6 to 1.4 s, text cards keeping their reading time (`motion-captions.md` 6) [calibrate] | V4 |
 | 5.10 | Names on screen | Lower thirds vs consent list | Every customer or staff name consented | V4, V5 |
 | 5.11 | Claude's mute read | On-screen text only, in order | Carries the message and the next step | V4 |
@@ -109,7 +110,8 @@ Claude cannot watch or hear the video, so QC works from the edit list (EDL), the
 | 5.13 | Script words, spoken differences | Caption words vs the approved script (A3, A10, A18 or the founder story) and the render transcript (`motion-captions.md` 9.1) | Names, brand terms and spellings from the script; timings from Whisper; every line said differently on camera is listed, captioned as said, and shown to the owner | V4, V5 |
 | 5.14 | Glyph coverage | Every character in the caption and graphics text vs the chosen fonts (`fc-query` or `fc-list`, `motion-captions.md` 9.1) | Every character covered (Devanagari letters, matras and virama, ₹, emoji if used); no fallback font in the render log | V4, V5 |
 | 5.15 | Mute test by 2 s | Frames at 0, 1 and 2 s, on-screen text and picture only | Reels, Shorts and social cuts: the promise is readable with no sound by 2 s. The whole-video mute read stays 5.11 and 9.1 | V4, V5 |
-| 5.16 | No unplanned screen furniture | One frame per second, all corners and edges | No corner labels, counters, timecodes, progress bars or fixed side boxes unless the approved plan lists them. The list-Reel "2/3" counter is planned signposting (`motion-captions.md` 6); the review-copy timecode is absent on finals (2.12) | V4, V5 |
+| 5.16 | No unplanned screen furniture | One frame per second, all corners and edges | No corner labels, counters, timecodes, progress bars or fixed side boxes unless the plan lists them. The list-Reel "2/3" counter is planned signposting (`motion-captions.md` 6); the review-copy timecode is absent on finals (2.12) | V4, V5 |
+| 5.17 | Graphics Kit rules | Frame sheet plus zoomed frames of small graphic details (rings, labels), not only the frame sheet | The rules in `graphics-kit.md` 3: nothing above 170 px; no card empty for more than 0.5 s; no caption repeating a heading on screen | V4 |
 
 ## 6. Technical
 
@@ -119,16 +121,18 @@ Claude cannot watch or hear the video, so QC works from the edit list (EDL), the
 | 6.2 | Constant frame rate | `r_frame_rate` = `avg_frame_rate`; `vfrdet` | Constant at the source's rate; never 25 converted to 30 | V3, V4, V5 |
 | 6.3 | Codec, bitrate | `ffprobe` | H.264 High, yuv420p, faststart (HEVC only if chosen, `hvc1`); YouTube ≥ 8 Mbps 1080p30, 12 at 1080p60, 35 to 45 at 4K; Reels CRF 17 to 19, maxrate 15M | V5 |
 | 6.4 | Review copy size | File size | Sent as a WhatsApp **document** or Drive link, never a normal WhatsApp video; document size limit [to verify]; Drive link when large | V3, V4 |
-| 6.5 | File names | vs `BRAND_TYPE_SHORTTITLE_vNN_STAGE_DATE_PLATFORM.mp4` | New version number; right stage code (`FINAL` only after lock); no spaces or Devanagari; edit list beside it | V3, V4, V5 |
-| 6.6 | Deliverable set | Exports vs the V0 list; durations | Every agreed file (masters, cut-downs, ad variant without captions or music, WhatsApp Status cut `_WA`, product-page videos `_PDP` within the size limit A16 or A1 gave, SRT, frame options and chapter list for A10), each within its platform limit | V5 |
+| 6.5 | File names | vs `workflow-tools.md` 3.4 (`<video-id>_review_v<nn>_TC.mp4`, `<video-id>_<platform>_V<n>.mp4`) | New version number; nothing called final before "Approved: final <video-id>"; no spaces or Devanagari; edit list beside it | V3, V4, V5 |
+| 6.6 | Deliverable set | Exports vs the `versions` line in `settings.md` (`versions-and-formats.md`); durations | Every listed file and nothing unlisted: by default the master and its cover (plus SRT, frame options and chapter list for A10); ad ratios A18 asked for; an ad variant, WhatsApp Status cut, hook variants, Trial Reels or cut-downs only when settings or the owner ask; product-page videos within the size limit A16 or A1 gave; each within its platform limit | V5 |
+| 6.7 | Cover | Cover file vs `versions-and-formats.md` 6 (the single home for cover rules) | A21 picked the cover; the 2 alternatives were shown at Approval 2 and any swap the owner made is used. A Reel without a cover is not delivered | V5 |
+| 6.8 | Each version on its own | Technical and caption lines run on every version in its own ratio | Every version passes 5.6, 5.7, 6.1 to 6.3 in its own ratio | V5 |
 
 ## 7. Licences and consent
 
 | # | Check | How Claude checks | Pass rule | When |
 |---|---|---|---|---|
 | 7.1 | `licences.csv` complete | Every track, SFX, stock clip, font and AI shot in the EDL vs the rows | One row each, columns `item,type,source,url,licence_or_plan,ai_tool_model,date,where_used` (licence or plan with its ID; `ai_tool_model` filled for AI rows). **No row, no delivery** | V4, V5 |
-| 7.2 | Use allowed | Each where_used vs its licence | Epidemic plan name recorded in `video-status.md`; Creator = own channels only, no ad variant, no boosting, no client businesses; ads and client work only on Pro (or a plan confirmed to cover them) [checked 23 Dec 2026, epidemicsound.com/our-plans]; Meta in-app audio only from the Meta Sound Collection, added by the owner inside the Instagram app, never burned in; Meta Sound Collection on Meta only; YouTube Audio Library on YouTube only; no Pixabay items with logos; no film or label songs | V5 |
-| 7.3 | Channels registered | Owner confirms | Every destination channel registered with the music library | V5 |
+| 7.2 | Use allowed | Each where_used vs its licence | Epidemic plan name as recorded in the kit's `settings.md` (its single home); Creator = own channels only, no ad variant, no boosting, no client businesses; ads and client work only on Pro (or a plan confirmed to cover them) [checked 23 Dec 2026, epidemicsound.com/our-plans]; Meta in-app audio only from the Meta Sound Collection, added by the owner inside the Instagram app, never burned in; Meta Sound Collection on Meta only; YouTube Audio Library on YouTube only; no Pixabay items with logos; no film or label songs | V5 |
+| 7.3 | Channels registered | Destination channels vs the channels recorded at setup in `settings.md` | Every destination channel is on the list (registered with the music library at setup); a new channel is a hard stop until it is registered | V5 |
 | 7.4 | Consent | Each identifiable face, voice, name vs the consent lines in `05 Founder & Trust/proof.md` ("Consent: video, <written/verbal>, <uses: organic/ads/website>, <date>, signed form kept at <owner's place>") | Recorded, and its uses cover where this file goes (organic, ads, website); patients and children with written consent (a child's from a parent). A person without consent who moves in the shot: drop or crop the shot; tracked blur goes to the human editor (Resolve); such footage is never uploaded to any online tool | V3, V4, V5 |
 | 7.5 | Private data | Frames of screens, invoices, phones, chats, and every document or archive shot (`filmmaking-broll.md` 4.4) | No customer names, phone or account numbers, addresses, patient data or other personal data readable at full size; blur is on the still before any motion | V4, V5 |
 | 7.6 | AI label | AI shots, voice or face; C2PA or AI tags in AI-tool files (`exiftool`, `ffprobe`) | "Declare AI use: yes or no, because..." in the hand-off checklist; recreations labelled on screen | V5 |
@@ -137,14 +141,14 @@ Claude cannot watch or hear the video, so QC works from the edit list (EDL), the
 
 ## 8. Gate before sending
 
-- **V3 copy:** all V3 lines pass (story, plus sync, HDR, basic colour, format, review-copy size and name, consent, no location metadata).
-- **V4 copy:** all V4 lines pass; the owner gets the review sheet and the phone checks.
+- **V3 copy (Approval 1):** all V3 lines pass (story, plus sync, HDR, basic colour, format, review-copy size and name, consent, no location metadata).
+- **V4 copy (Approval 2):** all V4 lines pass; the owner gets the review sheet, the 2 alternative covers and the phone checks.
 - **V5 finals:** all V5 lines pass on every file; phone checks answered; "Approved: final" recorded.
 - **Every review copy:** the edit-critic list (section 10) is closed, or its open items are told to the owner with the review copy; the "Decisions I took without asking" list goes with it (`workflow-tools.md` 3.3).
 
-## 9. The owner's phone checks (V4 review copy and a V5 sample)
+## 9. The owner's phone checks (on the Approval 2 copy only)
 
-The owner (or their editor) does these on their own phone and answers in one numbered message, in their language. Any problem comes back with a timecode and is fixed before V5.
+The owner (or their editor) does these once, on their own phone, on the finished copy sent at Approval 2, and answers in the same message as their round 2 notes, in their language. Any problem comes back with a timecode and is fixed before V5.
 
 | # | Check | How the owner does it | Pass |
 |---|---|---|---|
@@ -155,25 +159,16 @@ The owner (or their editor) does these on their own phone and answers in one num
 | 9.5 | Colour | 50% and 100% brightness, indoors and daylight (ideally also a mid-range Android) | Faces natural; nothing too dark, orange, pink or grey. Never approved on a MacBook screen |
 | 9.6 | Words and numbers | Read every name, price and number on screen | All correct |
 
-## 9a. Checks added in 1.9 (from V01 and V02)
-
-- **Sync after every re-render (V4, V5).** Lip sync is checked at the start, middle and end of every new render, not only the first one. After a cut inside the timeline (a removed pause), also check 2 s after the cut. Picture and sound are cut together in one command.
-- **Brand theme (V4).** Colours and fonts on screen match the business theme (`graphics-kit.md` 1). Any colour not in the theme is either approved by the owner or removed.
-- **Graphics kit rules (V4).** Nothing above 170 px; no card empty for more than 0.5 s; no caption repeating a heading on screen; zoomed frames of small graphic details (rings, labels) checked, not only the frame sheet.
-- **Industry rules line (V4, V5).** Everything on the business's row in `industry-playbooks.md` is on screen where required (for example the RERA number, the mutual fund warning) and nothing it forbids appears.
-- **Cover (V5).** 3 to 5 cover options made and one picked (`versions-and-formats.md` 6). A Reel without a cover pick is not delivered.
-- **Versions (V5).** Each version passes the technical and caption checks in its own ratio.
-
 ## 10. The edit-critic pass (after each review-copy render, V3 and V4)
 
 The checker sub-agent checks claims, consent and policy. The edit critic is a **second, separate** check of the cut itself, so Claude does not mark its own work. Method from the open-source video-use skill, in our words.
 
 1. **Who:** a sub-agent with fresh context, or, where sub-agents are not available, a separate review pass that starts by re-reading only the inputs below, not Claude's own reasoning about the cut.
-2. **Inputs** (`ffmpeg-cookbook.md` 5.10): the approved `edit-plan-V<n>.md` (breakdown, picks, joins), the render's own transcript, the edit list with gap grades, frames at every cut ±1.5 s and the first and last 2 s, the loudness numbers, the variety-audit sheets, and this file's lines for the round (V3 or V4).
+2. **Inputs** (`ffmpeg-cookbook.md` 5.10): `edit-plan-V<n>.md`, the plan (A21's own on autopilot; approved in plan mode), (breakdown, picks, joins), the render's own transcript, the edit list with gap grades, frames at every cut ±1.5 s and the first and last 2 s, the loudness numbers, the variety-audit sheets, and this file's lines for the round (V3 or V4).
 3. **What it returns:** a list of issues, ranked by how much each hurts the goal, each with a **timecode**, what is wrong, which plan line or QC line it breaks, and the suggested fix. It also asks of every stretch: does every second earn its place? Saved as `review/critic-v<nn>.md`.
 4. **Fix loop:** Claude fixes, re-renders and re-runs the critic **at most 3 times**. After the third pass, the remaining items go to the owner in plain words with timecodes, with the review copy; nothing is hidden.
 5. **Timeline strip** (`ffmpeg-cookbook.md` 5.10) only for an item the critic marks unclear; never for the whole video.
-6. The critic judges against the approved plan, not its own taste; a change of story is a note for the owner, not a fix.
+6. The critic judges against the plan (A21's own on autopilot; approved in plan mode), not its own taste; a change of story is a note for the owner, not a fix.
 7. **Seen twice, written once:** an issue the critic finds in two versions, or in two videos, becomes a dated rule in the "Rules" section of the kit's `lessons.md` (`workflow-tools.md` 3.6). The same mistake twice in one sitting means stop, write the rule, then continue (in a fresh chat if the sitting is long).
 
 ## Sources

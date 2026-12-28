@@ -1,10 +1,8 @@
 # Craft Pulse: learning every month from the best agencies and creators
 
-Version 1.0, 2026-12-28. Added in skill 1.10 at Hemant's request:
+Hemant's idea: the best agencies and creators research and edit with great care, so A21 learns from them every month (history in `../changelog.md`).
 
-> "top class agencies and creators put intensive time into content research and editing; we should leverage that through AI"
-
-**What it is.** A monthly study of a fixed watchlist of top agencies, the creators they build, and the owner's favourite creators. It finds what their best recent videos do differently and feeds it into the style library. So A21's craft keeps pace with the best editors, not with what it learned once.
+**What it is.** A monthly study of a fixed watchlist: this owner's favourite creators first, then top agencies and the creators they build. It finds what their best recent videos do differently and feeds it into the style library. So A21's craft keeps pace with the best editors, not with what it learned once.
 
 **How it differs from the other two pulses:**
 - the **Trend Pulse** (`platforms-now.md` 7) reads what works now in one business's niche, for one series;
@@ -18,10 +16,10 @@ It lives in the common library: `~/Movies/MDM Video Studio/00 Common/Trend Watch
 - **Agencies:** the agency, its founders, what it does, and its public client list and work, with the page and date it came from.
 - **Accounts to study:** each account with why it is on the list (whose client, which result was claimed), platform, handle, and status.
 - **Handles are confirmed** before the first scrape: by the owner, or from the account's own linked profile on the agency's page. A guessed handle is never scraped.
-- **Agency sources:** the agency's own website (home, work, clients and case-study pages), its press, and its own podcasts or YouTube. Case-study decks on Google Drive or other links are read in place when possible. A download (for example a large image PDF) needs the owner's yes with the file name, source and size.
+- **Agency sources:** the agency's own website (home, work, clients and case-study pages), its press, and its own podcasts or YouTube. Case-study decks on Google Drive or other links are read in place when possible. A download (for example a large image PDF) goes ahead within the settings.md downloads permission, with the file name, source and size in the pulse note; beyond it, a hard stop.
 - **New names** come from the owner, or from the quarterly agency check (section 4).
 
-**Seed for a new computer** (written at the one-time setup if the file is missing; dated 2026-12-28, claims are the agencies' own):
+**Hemant's seed (the plugin author's picks)** (dated 2026-12-28, claims are the agencies' own). At the one-time setup A21 shows it to the owner as optional: the owner's own favourite creators go in first, and the seed is added only if the owner wants it:
 - Agencies: Binge Labs (bingelabs.in; Aryan Anurag, Divye Agarwal), OWLED Media (owledmedia.com; Ayush Wadhwa).
 - Accounts with handles seen on the agency's own case-study slides: @abvaidya (Arjun Vaidya), @itsprashantdesai (Prashant Desai), @wowxmanish (Manish Chowdhary).
 - Hemant's picks (handles found online, confirm before the first scrape): @ayushwadhwa, @thevarunmayya; Ansh Mehra on YouTube @cuttingedgeschool.
@@ -31,10 +29,10 @@ It lives in the common library: `~/Movies/MDM Video Studio/00 Common/Trend Watch
 
 1. **Scan.** For every confirmed account, pull the last 30 days of reels or Shorts with views, likes, comments, duration, caption and date (`apify/instagram-reel-scraper`, YouTube actors in `platforms-now.md` 7). The run stays inside the owner's free monthly Apify credit with a spend cap and goes ahead unasked, with the cost reported. A run beyond the free credit needs a yes on the estimate.
 2. **Outliers.** Per account, take the median views of its recent posts. An outlier has views of 3 times that median or more, with likes ÷ views and comments ÷ views checked to drop empty views. Keep the top 3 to 5 per account, at most 20 in all.
-3. **Study each outlier** in three layers, the same way as the owner's 2026-12-26 study:
+3. **Study each outlier** in three layers, the same way as Hemant's 2026-12-26 study (`owner-styles.md`):
    - **Measure** with FFmpeg: length, cuts (scene detection), first cut, average shot, caption reading speed, loudness.
    - **See:** frame sheets at the hook, each section turn and the end; the transcript and its structure.
-   - **AI viewer:** Magnific `video_analyze` on the top 2 of the month only, about 40 credits each (cost checked first). The month's total goes in the pulse note.
+   - **AI viewer:** Magnific `video_analyze` on the top 2 of the month only, about 40 credits each (cost checked first), within the settings.md monthly AI budget; beyond it, a hard stop. The month's total goes in the pulse note.
 
    Video files are fetched only for this analysis. They are kept in `Trend Watch/pulse/<YYYY-MM>/` for the study, never used in any edit, and moved to the Bin as one listed batch after the note is written (frame sheets and notes are kept).
 4. **Write** `Trend Watch/pulse/<YYYY-MM> craft pulse.md`:
@@ -45,7 +43,7 @@ It lives in the common library: `~/Movies/MDM Video Studio/00 Common/Trend Watch
    - strong outliers get reel notes in the right family folder of the Reel Style Library (`reel-note-template.md`);
    - short-lived formats go to `trend-log.md`;
    - the agency's podcast or YouTube lessons go to the knowledge base as dated method notes, in our own words.
-6. **Propose, then update.** A technique seen in **two or more** watchlist accounts in the same month, or in one account for two months running, becomes a **proposed change**: to a family card, to `owner-styles.md`, to `craft-principles.md`, or to the Graphics Kit. The proposals go to the owner in one short message with examples. Skill files change only after the owner's yes, in the next plugin release; the common library notes are updated at once.
+6. **Propose, then update.** A technique seen in **two or more** watchlist accounts in the same month, or in one account for two months running, becomes a **proposed change**: to a family card, to `owner-styles.md`, to `craft-principles.md`, or to the Graphics Kit. The proposals go to the owner in one short message with examples. On a participant's computer the lessons go to the kit's `lessons.md` and `taste.md` (after the owner's yes) and to the common library notes (at once); a change to the plugin's own files is a proposal to the author (Hemant), made in a plugin release, never edited locally.
 
 ## 3. Rules
 

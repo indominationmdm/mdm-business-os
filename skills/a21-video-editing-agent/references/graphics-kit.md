@@ -1,6 +1,6 @@
 # The Graphics Kit and brand themes
 
-Version 1.0, 2026-12-28. Added in skill 1.9.
+Version 1.0, 2026-12-28.
 
 **What it is.** One tested set of motion components, the same for every business, and one theme per business taken from its brand kit. Each video then starts from proven parts in the client's own colours and fonts, not from a blank page. Its aims:
 - **quality:** every part already passed the HyperFrames check and a frame review;
@@ -14,24 +14,24 @@ Version 1.0, 2026-12-28. Added in skill 1.9.
 
 If the folder is missing on a computer, the one-time setup writes it from `graphics-kit-source.md` (the code travels in the plugin as text) and runs its smoke test.
 
-## 1. The theme: brand kit to tokens (first video of a business)
+## 1. The theme: brand kit to tokens (one-time setup)
 
-At the one-time setup (or the first video, if the theme is missing), A21 reads `04 Brand Kit/design-system/design-system.md` (else `brand-kit.md`) and writes `themes/<business>.json`.
+At the one-time setup (`one-time-setup.md` step 5.2), A21 reads `04 Brand Kit/design-system/design-system.md` (else `brand-kit.md`) and writes `themes/<business>.json`.
 
 | Token | From the brand kit | Note |
 |---|---|---|
-| `accent` | the brand's accent or highlight colour | If the brand has none (for example black and white only), use the text colour and say so; a style's accent (such as lime for Style L) is used only with the owner's yes, recorded in the theme's `_source` |
+| `accent` | the brand's accent or highlight colour | If the brand has none (for example black and white only), use the text colour and note it in the theme's `_source`. A style's accent is used only if that colour is in the brand kit; there is no owner-approval route for a colour outside the theme: a new colour needs an A12 brand-kit update first |
 | `on_accent` | text colour that reads on the accent | Contrast 4.5:1 or more |
 | `danger` | a red for "wrong", strike-throughs, stamps | Neutral red unless the brand defines one |
 | `card_bg` | the brand's dark or light background, 85–90% opaque | Cards must read over any footage |
 | `text` | main text colour | |
-| `font_family`, `caption_font`, `fonts[]` | the brand's headline and body fonts, licensed and glyph-checked | A paid font without a confirmed licence is not used: the free stand-in is named and the gap logged in `missing-info.md`. Devanagari needs its own checked font |
-| `caption_highlight`, `caption_upper`, `caption_size` | the caption style approved at the first video | |
+| `font_family`, `caption_font`, `fonts[]` | the brand's headline and body fonts, licensed and glyph-checked | A paid font without a confirmed licence is not used: the free stand-in is named and the gap logged in `00 Start Here/missing-info.md`. Devanagari needs its own checked font |
+| `caption_highlight`, `caption_upper`, `caption_size` | the caption style picked at the one-time setup (taste step) | |
 | `safe_top` | 170 px | Instagram's Reels header covers the top |
 
-Show the owner one style frame made with the theme, once, at the setup's taste step. The owner's yes is recorded in the theme's `_source` line and in the kit's `settings.md`; after that every video uses the theme without asking.
+Show the owner one style frame made with the theme, once, at the setup's taste step (`one-time-setup.md` step 5.4). The owner's yes is recorded in the theme's `_source` line and in the kit's `settings.md`; after that every video uses the theme without asking.
 
-**Never pick a brand's colour yourself.** In V02 (2026-12-26), A21 put a style accent (lime) on a black-and-white brand. The owner approved the style frame, but was never told that the brand guideline allows only black and white. Since 1.9 the theme comes from the brand kit, and any change is an owner decision shown on the style frame.
+**Never pick a brand's colour yourself.** In the author's test video (V02, 2026-12-26), A21 put a style accent on a black-and-white brand; the style frame was approved without anyone noticing that the brand guideline allows only black and white. So the theme comes only from the brand kit, and a colour outside it is never used, whoever approves a frame; a new colour needs an A12 brand-kit update.
 
 ## 2. The components
 
@@ -70,4 +70,4 @@ Components are placed for 1080×1920. For other ratios (`versions-and-formats.md
 
 ## 5. Tool rule
 
-HyperFrames with the kit is the default for graphics. FFmpeg with ASS stays the default for plain captions when no graphics are needed. Remotion only by `motion-captions.md` 10.
+HyperFrames 0.10.6 (pinned, installed at setup with Node 22 and Python) with the kit is the core default for motion graphics. FFmpeg with ASS stays the default for plain captions when no graphics are needed. Remotion is not used. Render and check commands: `ffmpeg-cookbook.md`, "HyperFrames (graphics)".
