@@ -112,6 +112,7 @@ Claude cannot watch or hear the video, so QC works from the edit list (EDL), the
 | 5.15 | Mute test by 2 s | Frames at 0, 1 and 2 s, on-screen text and picture only | Reels, Shorts and social cuts: the promise is readable with no sound by 2 s. The whole-video mute read stays 5.11 and 9.1 | V4, V5 |
 | 5.16 | No unplanned screen furniture | One frame per second, all corners and edges | No corner labels, counters, timecodes, progress bars or fixed side boxes unless the plan lists them. The list-Reel "2/3" counter is planned signposting (`motion-captions.md` 6); the review-copy timecode is absent on finals (2.12) | V4, V5 |
 | 5.17 | Graphics Kit rules | Frame sheet plus zoomed frames of small graphic details (rings, labels), not only the frame sheet | The rules in `graphics-kit.md` 3: nothing above 170 px; no card empty for more than 0.5 s; no caption repeating a heading on screen | V4 |
+| 5.18 | Graphics draw the words | The V2 graphics list, frames at the start, middle and end of every graphic scene and join, and two frames 12 apart mid-scene (`motion-captions.md` 1.3) | Every graphic draws its phrase (the sound-off test) or is cut. Every join has its written reason, with no repeated wipe twice in a row. No held scene stands still. No 2 to 4 stray frames of a neighbouring shot at a cut. Nothing on screen is invented | V4 |
 
 ## 6. Technical
 

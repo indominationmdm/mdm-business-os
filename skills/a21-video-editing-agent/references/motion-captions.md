@@ -60,6 +60,53 @@ Flat, one-speed motion is what makes AI motion graphics look cheap. Four rules f
 3. **Word-locked hits:** every graphic entry, highlight and on-screen word starts on the spoken word, set from the Whisper word time (section 9.1), never by eye, within the same 2 frames as captions (section 11). A hit half a second late reads as broken.
 4. **One look across the sequence:** one font pair and the theme colours throughout. An effect that appears once and never again (a lone 3D flip, a stray gradient) is cut in the polish pass, not kept as "extra".
 
+### 1.3 Graphics that draw the words [reported, two creators' published Claude editing skills for talking-head motion, studied Dec 2026; method only, their looks, art and scripts not copied]
+These rules apply to every graphic scene on a talking head (Reels, Shorts, YouTube hooks). The punch-in limits stay in `editing-craft.md` 3.2, and the business theme stays in `graphics-kit.md`. When two rules clash, the order is: the owner's ask, then sync with the voice, then a clear face, then the business theme, then everything else.
+
+1. **The sound-off test, per graphic.** For every phrase that gets a graphic, ask: what would the viewer see with the sound off? The graphic draws the phrase. "Everyone asks me one question" becomes a ringing phone and question marks. "Back then" becomes a year that winds back. "All day waiting" becomes a clock running from 9 to 5. "Five steps" becomes steps that open one by one on their words. A label that only repeats the word is the last choice. If a graphic draws nothing, it is decoration: cut it and stay on the face.
+2. **Real is real.** Use the real post, app, review, product and the owner's own clips. Never draw a fake post, comment, number, logo or document. If an app has to be redrawn because there is no screenshot, keep it simple and say so in the finishing plan. When a real interface is shown, 4 to 8 true small details (time, file name, labels) make it believable, and three grey boxes make it look like a sketch.
+3. **The person is fixed.** Never cover the eyes or the mouth. The person is at full size from the first frame of a shot and never pops, grows in or shrinks out: the graphics around them do the arriving. Never add a push on a cut-out head on top of a camera push, because the two multiply.
+4. **Every join has a reason, written in the plan.** Each graphic join in the V2 graphics list names one of these reasons:
+   - an object becomes the next world (a red phone becomes the red ground);
+   - a wipe that belongs to the new scene;
+   - the camera goes through something (a window, a lens, a screen);
+   - the person stays and the world behind them changes;
+   - the same place and size (one shape lands exactly where the last one was);
+   - the camera follows a look or a movement;
+   - a plain hard cut back to the face when the idea is finished.
+
+   If no reason fits, reorder the scenes or cut to the face. Never use the same entrance or wipe twice in a row, and never fade between graphic scenes. Nothing leaves the frame empty before the next scene is there.
+5. **A hold is never a still.** While a graphic scene is held, the camera keeps a slow eased move (never more than about 4 to 5% of the frame in one frame), the footage keeps playing, and something inside the hero keeps happening: a line being marked, a counter ticking or a word being typed. To check, compare two frames 12 apart in the middle of the scene. If the hero's outer corner moved less than about 1.5% of the frame width, the scene stands still.
+6. **One hero, with size contrast.** The hero is clearly the biggest thing on screen, about 3 times the next item where the scene allows. Show screens and posts large and cropped by the frame edge, never as a small window in an empty middle. A group, such as three posts, counts as one hero: one item is readable, and the others sit behind it in depth.
+7. **Type.**
+   - At most three voices of type in a video: the big title, one accent plate in the theme colour, and the small captions.
+   - Only the words a person would remember go big (up to about 5 of our own words next to the hero). Everything else said stays a small caption.
+   - Captions sit at chest height or beside the head and never on the chin or mouth.
+   - A title behind the person needs a clean cut-out (check the hair and hands), and the head must not hide a letter the word needs. Otherwise the title goes beside the person.
+   - Motion blur (1.2) never touches type.
+8. **Rhythm.**
+   - A device works once. The second use must mean something (the same frame at the end as at the start), and a third use is a template.
+   - After three fast scenes comes one calm one: the speaker close, with no title, for 1 to 2 s.
+   - The offer and the call to action are said by the face alone, with no graphic competing.
+   - One scene is clearly the strongest, usually past the middle, and the scene before it is quieter.
+9. **Stills before motion.** Before animating, make one still per graphic scene and lay them out on one sheet. Judge each still as a thumbnail: is the hero big, and does it look like a slide? Redo the two weakest stills from scratch, not by nudging them. Frame 0 is the thumbnail: eyes open and something already happening.
+10. **Generated shots come last.** They are an addition, after the edit works without them, inside `ai_budget_per_video` (`ai-models-map.md`).
+    - Good uses: a vantage nobody could film, or a second angle of the speaker in the same place, clothes and light.
+    - Never: the speaker in an invented past or costume, or text inside a generated picture.
+    - The voice is always the recorded one.
+    - Before use: remove repeated frames (they cause the stutter), and check the lips against the real take. Up to 0.08 s off is unseen. More than 0.12 s off means use a wider size, only the good part, or another take.
+    - Never slow a clip below 0.8×.
+    - Cut before the clip's last half second, which is its weakest part.
+11. **The owner's words, translated into fixes** (used in review rounds, `workflow-tools.md` 3.2):
+
+    | The owner says | The fix |
+    |---|---|
+    | "Khaali lag raha hai" (empty) | Add a real clip, photo or cut-out of what the words say, not decoration |
+    | "Jhatke lag rahe hain" (jerky) | Longer, overlapping moves |
+    | "Slow hai" | An accent on a strong word, before speeding anything up |
+    | "Sasta lag raha hai" (cheap) | Remove effects, bold text and frames first |
+    | "Scenes ka koi logic nahi" (no logic) | Go back to the join reasons (rule 4) |
+
 ---
 
 ## 2. Captions: style now
@@ -365,7 +412,7 @@ perl -CSD -ne 'BEGIN{open F,"<","work/analysis/charset.txt";my $cs=<F>;for my $x
 
 **Plan, shown at Approval 1:** caption script from `languages` in `settings.md`; caption style per video type (from the kit's `settings.md` and `styles.ass`); every graphic listed with time, text, position, motive; on-screen prices, numbers and names on the confirm list; any paid tool with its cost inside the budget; cloud transcription only within `uploads` (never for patients or children).
 
-**V4 checks:** the 1.1 motion rules and no unplanned screen furniture (QC 5.9, 5.16); the 1.2 rules (blur only on fast frames, parallax only where planned, every graphic hit on its word, no one-off effect); script words with Whisper timings and the "said differently" list; glyph coverage; phrases broken at pauses and on meaning; Hindi ≤ 22 cps; ≥ 0.3 s per event; one highlight word; sync ≤ 2 frames; all inside the safe box; frames checked at every caption and graphic; SRT exported; end-screen area clear.
+**V4 checks:** the 1.1 motion rules and no unplanned screen furniture (QC 5.9, 5.16); the 1.2 rules (blur only on fast frames, parallax only where planned, every graphic hit on its word, no one-off effect); the 1.3 rules (every graphic passes the sound-off test, every join has its written reason, no held scene stands still, eyes and mouth never covered, no person popping or growing in); script words with Whisper timings and the "said differently" list; glyph coverage; phrases broken at pauses and on meaning; Hindi ≤ 22 cps; ≥ 0.3 s per event; one highlight word; sync ≤ 2 frames; all inside the safe box; frames checked at every caption and graphic; SRT exported; end-screen area clear.
 
 ## Myths
 - "Captions add 80% completion": survey self-report, not a measured lift. The Facebook "+12% view time" has no primary source.

@@ -2,6 +2,8 @@
 
 Step by step: install, setup, roz ka kaam, aur har module aur agent ko bulane ka prompt.
 
+**Slides mein dekhna hai?** Isi guide ki animated class deck (14 slides): [MDM Business OS: participant guide deck](https://claude.ai/artifact/D2h5AwrDYoQVoaPcVnJTfE)
+
 ## 1. Ye kya hai
 
 MDM Business OS ek plugin hai jo Claude Code ko aapki business team bana deta hai. Ek CEO, 5 Heads, 8 MDM modules aur 23 agents aapke **Business HQ folder** se padhkar kaam karte hain.
