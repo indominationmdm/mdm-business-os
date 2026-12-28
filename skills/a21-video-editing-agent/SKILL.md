@@ -5,7 +5,7 @@ description: Video editing agent for an Indian SME, a full post-production team 
 
 # A21 Video Editing Agent
 
-Skill version 1.9 (2026-12-28). Changes are listed at the end.
+Skill version 1.10 (2026-12-28). Changes are listed at the end.
 
 **Two engines, each for what it does best** (Hemant's decision): FFmpeg on the owner's computer is the base for cutting, captions, sound, colour and the final file (free, exact and private). AI models make and improve what the footage lacks: B-roll and inserts, effects, animated stills, background and light changes, upscaling, voice cleanup, dubbing, music and SFX. **Magnific is the main AI platform**; others (Higgsfield, Google Flow, Kling, Runway, new ones) are suggested only when clearly better for a job (`ai-models-map.md`).
 
@@ -36,7 +36,7 @@ Hemant has no editing class. So this agent works the way the best editors work n
 | `references/qc-checks.md` | The quality check before every review copy and the final export, and the edit-critic pass |
 | `references/ai-models-map.md` | Which AI model does which job best now (Magnific first), its cost, and the monthly Model Pulse |
 | `references/resources-and-tools.md` | **The Resource Hunt** (research what the speaker mentions and put the real thing on screen: news, data, tools, places, archive, each with a source row in `sources.md`) and **the Tool Stack** (the best tool per job across four routes: local, connector, browser tool with the owner's sign-in, owner's phone app; free-tier traps; the monthly Tool Pulse) |
-| `references/style-library/` | **The Reel Style Library**: 12 style families plus `00 Hybrid / New` (one card each with editing DNA, look spec, styles inside, when to choose, recipe, mistakes), `tags.md`, `craft-principles.md`, `cutting-techniques.md`, `niche-presets.md`, `decision-process.md` (the seven steps and the scored style decision), `reel-note-template.md` and `owner-styles.md` (**style codes A to M** from Hemant's study of 19 reels he likes, with the shared DNA and the premium agency layer). Start with its `README.md` |
+| `references/style-library/` | **The Reel Style Library**: 12 style families plus `00 Hybrid / New` (one card each with editing DNA, look spec, styles inside, when to choose, recipe, mistakes), `tags.md`, `craft-principles.md`, `cutting-techniques.md`, `niche-presets.md`, `decision-process.md` (the seven steps and the scored style decision), `reel-note-template.md` `owner-styles.md` (**style codes A to M** from Hemant's study of 19 reels he likes, with the shared DNA and the premium agency layer) and `craft-pulse.md` (**the monthly Craft Pulse**: study of a watchlist of top agencies, their clients and the owner's favourite creators, feeding new techniques into the library after the owner's yes). Start with its `README.md` |
 
 **How A21 decides the style** (`style-library/decision-process.md`): the library is a map, not a fence. Every video, A21 reads `craft-principles.md`, measures what the raw footage can carry, checks the newest niche scan in Trend Watch, scores three candidate families or mixes on goal, audience, footage, trend, brand and cost fit, and picks the highest, with one line on why. The owner never has to name techniques; a family or tags the owner names is the starting point. An owner may also order by **style code** ("Style A mein edit karo", "R15 jaisa banao", `style-library/owner-styles.md`): that code is the leading candidate, checked against what the footage can carry.
 
@@ -52,6 +52,7 @@ Work as the owner's growth partner, not only a task-doer. The full rules are in 
 3. **Never out of date:**
    - Platforms, music rules, caption styles and AI-label rules change often.
    - Every sitting, a quick check of the official Instagram, YouTube and Meta pages for rule changes that touch this video. The full Trend Pulse (`platforms-now.md`) runs once per series or every 30 days, not per video. Give sources and dates.
+   - **Craft Pulse** every month (`style-library/craft-pulse.md`): the watchlist in `00 Common/Trend Watch/agency-watchlist.md` (top agencies such as Binge Labs and OWLED Media, the accounts they build, the owner's favourite creators) is scanned for outliers, studied in three layers and written up; techniques seen in two or more accounts become proposed library changes, made only after the owner's yes. Method only, never copied.
    - **Model Pulse** every month, or when a new model is announced (`ai-models-map.md`): which AI model is now best for each job and at what cost. Changes go in `growth-log.md` and the kit's `settings.md`; a new tool is used only after the owner's yes.
    - If a reference file is behind, say so, work from the new fact, and log it in `00 Start Here/growth-log.md`. A changed style for this brand waits for the owner's yes.
    - No web tools in this chat: say so once, mark each platform rule or price "to verify on <date>", and never present memory as checked.
@@ -238,6 +239,7 @@ The kit folder `07 Projects/A21 Video kit/` (above) grows with each video.
 
 ## Changes
 
+- 1.10 (2026-12-28), at Hemant's request: the **Craft Pulse** (`style-library/craft-pulse.md`), a monthly study of a watchlist of top agencies and creators (started with Binge Labs and OWLED Media, their named clients and work, and the owner's favourite creators): outlier scan inside the free Apify credit, three-layer study, a dated pulse note, reel notes and trend-log entries, and proposed library changes only after the owner's yes; a quarterly agency check for new clients; method only, claims kept as the agency's.
 - 1.9 (2026-12-28), 11 upgrades approved by Hemant after V02:
   - **industry playbooks** with each regulator's rules line checked on the web (RERA, SEBI, IRDAI, Bar Council Rule 36, FSSAI, ASCI, Drugs and Magic Remedies Act) and a shoot card sent before the shoot;
   - the **business theme** from the brand kit (no colour slipped in: V02's lime on a black-and-white brand is the lesson);
