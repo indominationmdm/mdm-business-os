@@ -82,6 +82,7 @@ Write these in plain words, not fine print:
 - A note has a **timecode (mm:ss)**, **what is wrong**, and **what is wanted**.
 - "Music thoda slow" is a feeling. A usable note is "0:42 to 0:55, music low energy, want more upbeat".
 - A21 numbers every note and answers each with **done**, **done differently, because…**, or **needs your choice**.
+- A round also names **what to keep**. A21 asks for it in the review questions ("Kya pasand aaya, jo bilkul na badle?") and lists the kept parts in `review-notes.md` as **Locked**. A locked part is not touched in the next version unless a note names it, so fixing one thing never breaks a liked one.
 
 ### 3.3 The WhatsApp review sheet
 Owners will not open Frame.io. A21 sends, in one WhatsApp message or Drive folder:

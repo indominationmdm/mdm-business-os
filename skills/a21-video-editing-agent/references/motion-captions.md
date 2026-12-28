@@ -53,6 +53,13 @@ From the measured rules of the Motionmaxxing project (Apache 2.0), rewritten in 
 8. No screen furniture by habit: no corner brand labels, item counters, timecodes, progress bars or fixed side panels unless the plan lists them for a reason (QC 5.16). The list-Reel "2/3" counter (section 6) is planned signposting and stays.
 9. One hero per frame: one element asks for attention at a time.
 
+### 1.2 Depth, speed and word hits [reported, one creator's test of chat-directed AI motion editing, Dec 2026; method only]
+Flat, one-speed motion is what makes AI motion graphics look cheap. Four rules for every Graphics Kit sequence:
+1. **Speed with weight:** a move starts sharp and slows as it lands (section 1). On the fastest frames of a big move, add a light motion blur in the direction of travel (about 2 to 6 px), back to zero before it lands, so text is never read blurred. Small moves and caption pops get none.
+2. **Depth by layers:** a hook, title or graphic sequence over a still or plate is built in 2 or 3 layers (background, graphic, foreground accent). A slow camera push-in (about 100 to 106% across the shot) with **parallax**: the background moves about half as much as the graphics in front, so the shot feels 3D. Never on a real person's face, and not on every shot: hooks, chapter openers and title cards only.
+3. **Word-locked hits:** every graphic entry, highlight and on-screen word starts on the spoken word, set from the Whisper word time (section 9.1), never by eye, within the same 2 frames as captions (section 11). A hit half a second late reads as broken.
+4. **One look across the sequence:** one font pair and the theme colours throughout. An effect that appears once and never again (a lone 3D flip, a stray gradient) is cut in the polish pass, not kept as "extra".
+
 ---
 
 ## 2. Captions: style now
@@ -358,7 +365,7 @@ perl -CSD -ne 'BEGIN{open F,"<","work/analysis/charset.txt";my $cs=<F>;for my $x
 
 **Plan, shown at Approval 1:** caption script from `languages` in `settings.md`; caption style per video type (from the kit's `settings.md` and `styles.ass`); every graphic listed with time, text, position, motive; on-screen prices, numbers and names on the confirm list; any paid tool with its cost inside the budget; cloud transcription only within `uploads` (never for patients or children).
 
-**V4 checks:** the 1.1 motion rules and no unplanned screen furniture (QC 5.9, 5.16); script words with Whisper timings and the "said differently" list; glyph coverage; phrases broken at pauses and on meaning; Hindi ≤ 22 cps; ≥ 0.3 s per event; one highlight word; sync ≤ 2 frames; all inside the safe box; frames checked at every caption and graphic; SRT exported; end-screen area clear.
+**V4 checks:** the 1.1 motion rules and no unplanned screen furniture (QC 5.9, 5.16); the 1.2 rules (blur only on fast frames, parallax only where planned, every graphic hit on its word, no one-off effect); script words with Whisper timings and the "said differently" list; glyph coverage; phrases broken at pauses and on meaning; Hindi ≤ 22 cps; ≥ 0.3 s per event; one highlight word; sync ≤ 2 frames; all inside the safe box; frames checked at every caption and graphic; SRT exported; end-screen area clear.
 
 ## Myths
 - "Captions add 80% completion": survey self-report, not a measured lift. The Facebook "+12% view time" has no primary source.

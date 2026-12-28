@@ -32,6 +32,16 @@ Updates: in `/plugin`, open Marketplaces, choose `in-domination` and turn on aut
 
 If you installed the MDM skills earlier from zip files, ask Claude to move the old folders in `~/.claude/skills/` (the ones named like `02-profit-market-discovery` or `a3-instagram-agent`) to the Bin after installing, so each skill exists only once.
 
+## How to use (participant guide)
+
+1. **Install** (above), once.
+2. **Day one:** type **mera business setup karo**. It builds your Business HQ folder in five short sittings.
+3. **Every day:** open the HQ folder in VS Code and type **shuru karo** or **aaj kya karna hai**. The CEO picks the next job and calls the right agent.
+4. **Unfinished work:** type **<work> continue karo**, for example "video continue karo".
+5. **Approvals:** nothing is posted, sent, paid or deleted without your yes, in the exact words the agent gives (for example "Approved: go live").
+
+The full step-by-step guide, with the prompt for every module and every agent (A1 to A23), is in [GUIDE.md](GUIDE.md).
+
 ## What it needs on the computer
 
 - Claude Code, signed in with your claude.ai account (for connectors and the online dashboard).
