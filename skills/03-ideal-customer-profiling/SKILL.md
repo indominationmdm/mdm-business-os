@@ -5,7 +5,7 @@ description: MDM Module 3, Ideal Customer Profiling. Builds the full ideal custo
 
 # 03 Ideal Customer Profiling
 
-Skill version 1.3 (2026-12-23). Changes are listed at the end.
+Skill version 1.4 (2026-12-29). Changes are listed at the end.
 
 The owner is usually a busy, non-technical Indian business owner who has done Module 3 of Hemant Vyas's Market Domination Mastery (MDM). This skill does the module's homework with them: one deep profile of the ideal customer that Module 2 locked, built the way Hemant teaches it.
 
@@ -159,7 +159,7 @@ A general "haan theek hai" approves only what was shown. Correct the draft from 
 
 Then hand over:
 5. **The client interviews.** Save `references/interview-kit.md`, with this business's words in place of the example's (Hinglish column for speaking), as `interview-kit.md` in the project folder. Put first the questions that would answer this profile's open questions and NOT READY sections. Tell the owner: pick 5 good clients of this segment, 15 minutes each, over chai or a call; the starred questions first, the rest if time allows; note their exact words, or record the call with permission; put the notes in `08 Inbox` and say "interview notes daal diye". The skill does not contact anyone.
-6. What comes next: Module 4, Pricing and Offer. Do not start it. Later profile work (refreshing the ICP with new evidence, another segment, a new market, a lead fit check) belongs to the A9 Market and ICP agent if it is installed; the home profile stays the master, and A9 keeps Hemant's version rule (2.0 only after 5 interviews). Say so once.
+6. What comes next, by the next-step rule in the `ceo` skill's `references/mdm-path.md` (find it with a file search under `~/.claude/plugins` if its path is not shown): Module 4, the price and the no-brainer offer for this customer, with why it matters for this business, and "Shuru karun?" [changed 1.4]. If interviews are still pending, say Module 4 can start on the current profile. Later profile work (refreshing the ICP with new evidence, another segment, a new market, a lead fit check) belongs to the A9 Market and ICP agent if it is installed; the home profile stays the master, and A9 keeps Hemant's version rule (2.0 only after 5 interviews). Say so once.
 
 **When interview notes arrive** (version 1.1, 1.2 ... for each batch; 2.0 when all 5 are in): read each note fully. Check every "My guess" line against what the clients said. Show the owner in chat, as a numbered list, what would change: new real sentences, guesses the clients confirmed, guesses they proved wrong. After the owner's yes, write the changes into the draft and the profile, add the sentences to `customer-words.md` and B3, move answered open questions into their pointers, and rerun the guess check. Money figures from the notes go to `goals-PRIVATE.md` (see "Private numbers"). Then move each note, without phone numbers or money figures, to `07 Projects/03 Ideal Customer Profiling <YYYY-MM>/interviews/`; a note that cannot be cleaned (an image, a voice note) stays in the Inbox, and the owner is told.
 
@@ -181,6 +181,7 @@ Never save passwords, OTPs, bank details or logins. This skill reads and writes 
 
 ## Changes
 
+- 1.4 (2026-12-29): the MDM Path (plugin 0.23.0, Hemant 2026-12-29): the hand-over no longer stops at "do not start it"; it suggests the next step on the road with why it matters for this business and asks "Shuru karun?", by the `ceo` skill's `references/mdm-path.md`.
 - 1.3 (2026-12-23): Growth Partner rules added (end goal first, clarity before work, never out of date, build tools that help, say what access is missing, think ahead), from the `ceo` skill's `references/growth-partner.md`.
 - 1.2 (2026-12-21): the hand-over names the A9 Market and ICP agent for later profile work.
 

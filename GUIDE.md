@@ -2,13 +2,13 @@
 
 Step by step: install, setup, roz ka kaam, aur har module aur agent ko bulane ka prompt.
 
-**Slides mein dekhna hai?** Isi guide ki animated class deck (14 slides): [MDM Business OS: participant guide deck](https://claude.ai/artifact/D2h5AwrDYoQVoaPcVnJTfE)
+**Animated mein samajhna hai?** Scroll karke poora raasta dekhiye: [The Path of Automation](https://claude.ai/artifact/88owZEUoFQMdXjtu5uts2U)
 
 ## 1. Ye kya hai
 
 MDM Business OS ek plugin hai jo Claude Code ko aapki business team bana deta hai. Ek CEO, 5 Heads, 8 MDM modules aur 23 agents aapke **Business HQ folder** se padhkar kaam karte hain.
 
-- **CEO** batata hai aaj kya karna hai aur sahi agent ko kaam deta hai.
+- **CEO** har chat mein pehle aata hai. Wo MDM ka raasta (MDM Path) chalata hai, har kaam ke baad khud batata hai ki agla kaam kya hai, aur sahi agent ko kaam deta hai. Aapko kisi agent ka naam ya command yaad nahi rakhni.
 - **Modules** (2 se 9) MDM class ka method hain: market, ICP, offer, goal, funnel, message, collateral, event.
 - **Agents** (A1 se A23) asli kaam karte hain: website, ads, Instagram, video, software, webinar funnel.
 - Aap sirf Hinglish mein likhte hain. Approval aap dete hain, kaam team karti hai.
@@ -16,38 +16,53 @@ MDM Business OS ek plugin hai jo Claude Code ko aapki business team bana deta ha
 ## 2. Shuru karne se pehle
 
 - Computer (Mac ya Windows) par **VS Code** install ho.
-- VS Code mein **Claude Code** extension install ho, aur aapke claude.ai account se sign-in ho.
+- VS Code mein **Claude Code** extension install ho, aur aapke claude.ai account se sign-in ho. VS Code aur Claude Code dono **updated** rakhein (naya version zaroori hai).
 - Business ki basic cheezein paas rakhein: website link, Instagram link, products aur prices, 2-3 best customers ke naam.
 - Logo, photos aur videos ek folder mein rakhein. Baad mein ye HQ folder ke `06 Assets` mein jayenge.
 
 ## 3. Install (sirf ek baar)
 
+**VS Code mein:**
+
 1. VS Code kholein, Claude Code chat kholein.
-2. Ye line type karke Enter dabayein: `/plugin marketplace add indominationmdm/mdm-business-os`
-3. Phir ye line: `/plugin install mdm-business-os@in-domination`
-4. Claude Code band karke dobara kholein.
-5. **Auto-update on karein:** `/plugin` → Marketplaces → `in-domination` → auto-update on. Ya naya version aane par: `/plugin marketplace update in-domination`
+2. Chat mein sirf ye likh kar Enter dabayein: `/plugin`
+3. Plugins wali window khulegi. **Marketplaces** tab → box mein likhein `indominationmdm/mdm-business-os` → **Add**.
+4. **Plugins** tab → **mdm-business-os** → **Install for you** (Available in all your projects). Peela warning har plugin par aata hai; is plugin mein sirf likhi hui instructions hain, koi program nahi.
+5. VS Code reload karein: `Cmd+Shift+P` (Windows: `Ctrl+Shift+P`) → **Developer: Reload Window**.
+6. **Updates:** `/plugin` → Marketplaces → `in-domination` ke saamne ↻ (refresh). Wahan auto-update ka option ho to on kar dein.
+
+**Terminal mein** (sirf jo terminal use karte hain): `/plugin marketplace add indominationmdm/mdm-business-os`, phir `/plugin install mdm-business-os@in-domination`. VS Code ki chat mein ye do lines nahi chalti; wahan upar wala tareeka.
 
 Pehle zip se MDM skills daale the? Claude ko likhein: "purane MDM skill folders Bin mein daal do", taaki har skill ek hi baar rahe.
 
 ## 4. Pehla din: Business setup
 
-Sabse pehle ye karein. Iske bina koi agent sahi kaam nahi karega.
+Install ke baad pehli chat mein kuch bhi likhiye ("shuru karo", "mera business setup karo", ya jo kaam chahiye). **CEO khud aayega** aur sabse pehle business setup karayega, kyunki iske bina koi agent sahi kaam nahi karega.
 
-1. Likhein: **"mera business setup karo"**
+1. Likhein: **"mera business setup karo"** (ya bas "shuru karo")
 2. Claude online research karega aur aapse 3-3 sawaal poochhega. Seedhe jawab dein, "pata nahi" bhi chalega.
 3. Ye 5 chhoti sittings mein hota hai. Har sitting nayi chat mein. Agli baar likhein: **"business setup continue karo"**
 4. Aakhir mein aapke computer par **"<Business Name> HQ"** folder banega. Saare agents isi se padhte hain.
+5. Setup ke baad CEO khud poochhega: "Ab sabse profitable market dhoondhein? Shuru karun?" Bas **haan** likhiye.
 
 | Kab | Kya likhein |
 | --- | --- |
 | Kuch badla (price, product) | business setup update karo |
 | Naye documents ya photos HQ ke Inbox mein daale | inbox check karo |
 
-## 5. Roz ka tareeka: CEO se shuru
+## 5. MDM Path: CEO aapko is raaste par chalata hai
+
+Business setup → Profit Market Discovery (pehle sahi business aur vertical, phir usme sabse achha customer segment) → Ideal Customer Profile → Pricing aur Offer → Goals → Marketing Funnel → Messages → Collaterals → Events → phir wo agents jo funnel ne chune (website, ads, Instagram, WhatsApp, CRM...).
+
+- Har kaam ke baad CEO batata hai kya poora hua, agla kaam kya hai aur kyun, aur poochta hai **"Shuru karun?"**. Aap bas **haan** ya **baad mein** likhiye.
+- Raaste se pehle koi kaam maangenge (jaise ICP se pehle Instagram), to CEO ek baar batayega ki kya kamzor rahega. Aap phir bhi kahenge to wo kaam karega.
+- Drive, Gmail, Canva jaise tools CEO tabhi jodne ko kahega jab kisi kaam ko unki zaroorat hogi.
+- Kai kaam ek saath (jaise hafte ke Instagram, LinkedIn aur design) CEO background mein karwa ke ek jagah report deta hai. Post karna, bhejna aur paisa hamesha aapki "haan" ke baad.
+
+## 6. Roz ka tareeka: CEO se shuru
 
 1. VS Code mein apna **HQ folder** kholein (File → Open Folder), nayi chat kholein aur likhein: **"shuru karo"** ya **"aaj kya karna hai"**
-2. CEO batayega aaj ka ek sabse zaroori kaam, aur sahi agent ko bulayega.
+2. CEO batayega aaj ka ek sabse zaroori kaam (ya raaste ka agla step), aur sahi agent ko bulayega. Aap bas "haan" likhiye.
 3. Adhoora kaam aage badhane ke liye: **"<kaam ka naam> continue karo"** (jaise "video continue karo", "website continue karo").
 4. Kaam khatam hone par Claude HQ folder aur dashboard update karta hai.
 
@@ -63,9 +78,9 @@ Sabse pehle ye karein. Iske bina koi agent sahi kaam nahi karega.
 | Tools jodne hain (Drive, Gmail, Canva) | connect karo |
 | Samajh na aaye | help |
 
-## 6. MDM Modules: kab aur kya likhein
+## 7. MDM Modules: kab aur kya likhein
 
-Modules isi order mein karein: 2 se 9. Har module pichhle module ka result padhta hai.
+CEO modules ko isi order mein khud chalata hai: 2 se 9. Har module pichhle module ka result padhta hai. Seedha kisi module par jaana ho to ye prompt likhein:
 
 | Module | Kab use karein | Prompt likhein |
 | --- | --- | --- |
@@ -80,7 +95,7 @@ Modules isi order mein karein: 2 se 9. Har module pichhle module ka result padht
 
 Head se poochhna ho to: "strategy head", "marketing head", "ads head", "sales head", "operations head".
 
-## 7. Agents: kisko kaise bulayein
+## 8. Agents: kisko kaise bulayein
 
 Prompt mein agent ka kaam likhein, naam yaad rakhne ki zaroorat nahi. Pakka us agent ko bulana ho to number likhein, jaise "A21 se video edit karo".
 
@@ -112,7 +127,7 @@ Prompt mein agent ka kaam likhein, naam yaad rakhne ki zaroorat nahi. Pakka us a
 
 Koi bhi adhoora kaam: **"<kaam> continue karo"**, jaise "shikaar continue karo", "app continue karo", "funnel continue karo".
 
-## 8. Achha prompt kaise likhein: 5 rules
+## 9. Achha prompt kaise likhein: 5 rules
 
 1. **Ek baar mein ek kaam.** "Website banao" alag, "ads chalao" alag.
 2. **Goal batayein.** "Diwali offer banao, 50 naye orders chahiye."
@@ -122,7 +137,7 @@ Koi bhi adhoora kaam: **"<kaam> continue karo"**, jaise "shikaar continue karo",
 
 Jawab samajh na aaye to likhein: "aasaan bhasha mein samjhao".
 
-## 9. Claude kya nahi karega, aur aapka kaam
+## 10. Claude kya nahi karega, aur aapka kaam
 
 **Claude khud kabhi nahi karega:**
 

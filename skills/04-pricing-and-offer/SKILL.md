@@ -5,7 +5,7 @@ description: MDM Module 4, Pricing and Offer. For the ideal customer locked in M
 
 # 04 Pricing and Offer
 
-Skill version 1.3 (2026-12-23). Changes are listed at the end.
+Skill version 1.4 (2026-12-29). Changes are listed at the end.
 
 The owner is usually a busy, non-technical Indian business owner who has done Module 4 of Hemant Vyas's Market Domination Mastery (MDM). This skill does the module's work with them: what to charge the ideal customer, why, and the offer that makes saying yes easy.
 
@@ -146,7 +146,7 @@ Say it in chat, in the owner's language, as numbered lists for "haan", "na" or a
 A general "haan theek hai" approves only what was shown. Then do the write-backs, and tell the owner:
 - to show the numbers to their accountant once, if any were estimates;
 - that public prices and offers change only after they say so: this skill does not change the website, catalogue or any listing;
-- what comes next: Module 5, Goal Setting, which uses the allowable CAC and the new price. Do not start it.
+- what comes next, by the next-step rule in the `ceo` skill's `references/mdm-path.md` (find it with a file search under `~/.claude/plugins` if its path is not shown): Module 5, Goal Setting, which uses the allowable CAC and the new price, with why it matters for this business, and "Shuru karun?" [changed 1.4].
 
 ## Before you finish, check
 
@@ -166,6 +166,7 @@ A general "haan theek hai" approves only what was shown. Then do the write-backs
 
 ## Changes
 
+- 1.4 (2026-12-29): the MDM Path (plugin 0.23.0, Hemant 2026-12-29): the hand-over no longer stops at "do not start it"; it suggests the next step on the road with why it matters for this business and asks "Shuru karun?", by the `ceo` skill's `references/mdm-path.md`.
 - 1.3 (2026-12-23): Growth Partner rules added (end goal first, clarity before work, never out of date, build tools that help, say what access is missing, think ahead), from the `ceo` skill's `references/growth-partner.md`.
 - 1.2 (2026-12-19): the risk-reversal test is applied to every narrower reversal too, uses the expected cost per order when there is claim history, and prefers sign-off before production for custom goods (found in the A4 agent's test).
 - 1.1 (2026-12-07), after a full test run: ROI for must-buy products compares against the next-best option, with a ceiling rule when value cannot be measured; a stricter guarantee test (1 in 4 for taste or custom goods, CAC counted, refuse if one claim costs more than the first order's profit); private numbers kept out of words too; a longer "keep ready" list and a defined fair share of fixed costs; "X of 7" for principles that cannot be filled honestly; missing brand-building.md; pricing a segment still on test; several sizes; the "Working as" line no longer calls interim rules Hemant's; side findings wait for the hand-over; credit cost on the late part only, a separate first order in LTV, payback order by order; one calculation result per message.

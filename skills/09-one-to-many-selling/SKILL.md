@@ -5,7 +5,7 @@ description: MDM Module 9, One-to-Many Selling (Event, Seminar and Webinar Maste
 
 # 09 One-to-Many Selling
 
-Skill version 1.3 (2026-12-23). Changes are listed at the end.
+Skill version 1.4 (2026-12-29). Changes are listed at the end.
 
 The owner is usually a busy, non-technical Indian business owner in Hemant Vyas's Market Domination Mastery (MDM). Module 9 is selling to many people at once: events, seminars and webinars. This skill plans the event and, for a teaching event, writes the pitch, in Hemant's method:
 
@@ -150,6 +150,8 @@ Folder: `07 Projects/09 One-to-Many Selling <YYYY-MM>/`.
 - `00 Start Here/index.md`, "Modules" section: "Module 9, One-to-Many Selling: <event> <status> <date>", the path, and "event continue karo".
 Module 8's selling script (#15) can now be arranged from this pitch; say so once.
 
+**The next step** [added 1.4]: after E2 (or the event review), by the next-step rule in the `ceo` skill's `references/mdm-path.md` (find it with a file search under `~/.claude/plugins` if its path is not shown): the modules are done, so the road moves to the channel agents the funnel chose (A5 for running the event, A23 for an online webinar funnel, A7 for the pitch, then the rest in the funnel's order); recommend one, with why, and ask "Shuru karun?".
+
 ## Before you finish, check
 
 - The order of the December template; no class example reused (Raamu kaka, the Jaipur 150-person day, VBC numbers).
@@ -168,6 +170,7 @@ Module 8's selling script (#15) can now be arranged from this pitch; say so once
 
 ## Changes
 
+- 1.4 (2026-12-29): the MDM Path (plugin 0.23.0, Hemant 2026-12-29): the hand-over no longer stops at "do not start it"; it suggests the next step on the road with why it matters for this business and asks "Shuru karun?", by the `ceo` skill's `references/mdm-path.md`.
 - 1.3 (2026-12-23): Growth Partner rules added (end goal first, clarity before work, never out of date, build tools that help, say what access is missing, think ahead), from the `ceo` skill's `references/growth-partner.md`.
 - 1.2 (2026-12-21): for a Teach event, the pitch, offer completion, deck (now PowerPoint) and run-sheet are handed to the A7 100 Cr Sales Pitch agent when it is installed (Hemant, 21 Dec 2026); P1 to D stay as the fallback when it is not.
 - 1.1 (2026-12-11), after a full test run: Module 6 and 5 PRIVATE numbers may be copied into the event's PRIVATE file; "conversion rate" spelled out; a new guarantee or bonus goes to Module 4 first; testimonial permission levels defined for events; slide map in the December template's order; slide text only from approved lines; white and black allowed as neutrals; timing check also flags phases far under time; pitch-script.md is the full spoken script; `[ADD]` items allowed at approval and boxed on slides, event not ready until cleared; write-backs tied to sittings, with founder facts saved after P2; read list adds Module 4's decisions and Module 2's segment; the never-say words checked; no invented quotes; attendee contacts stay in the owner's own sheet.

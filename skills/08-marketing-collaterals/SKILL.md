@@ -5,7 +5,7 @@ description: MDM Module 8, Marketing Collaterals. Builds the 17 marketing and sa
 
 # 08 Marketing Collaterals
 
-Skill version 1.3 (2026-12-23). Changes are listed at the end.
+Skill version 1.4 (2026-12-29). Changes are listed at the end.
 
 The owner is usually a busy, non-technical Indian business owner in Hemant Vyas's Market Domination Mastery (MDM). Module 8 (Strong Foundation) includes the 17 marketing collaterals. This skill builds them with the owner, from the HQ, in Hemant's method:
 
@@ -126,6 +126,8 @@ Folder: `07 Projects/08 Marketing Collaterals <YYYY-MM>/`.
 - `00 Start Here/missing-info.md`: proof to collect, photos to shoot, permissions to ask, brand kit gaps.
 - `00 Start Here/index.md`, "Modules" section: "Module 8, Marketing Collaterals: <n> of 17 final <date>", the path, and "collaterals continue karo".
 
+**The next step** [added 1.4]: when the collaterals the funnel needs first are final (not all 17 need to be), by the next-step rule in the `ceo` skill's `references/mdm-path.md` (find it with a file search under `~/.claude/plugins` if its path is not shown): recommend Module 9 if the funnel uses events or webinars, otherwise the next channel agent on the road; say why, and ask "Shuru karun?". The remaining collaterals stay in `collaterals-status.md` as "Next".
+
 ## Before you finish, check
 
 - The playbook's structure and sequence for this collateral, unchanged; no skeleton label printed as a heading.
@@ -146,6 +148,7 @@ Folder: `07 Projects/08 Marketing Collaterals <YYYY-MM>/`.
 
 ## Changes
 
+- 1.4 (2026-12-29): the MDM Path (plugin 0.23.0, Hemant 2026-12-29): the hand-over no longer stops at "do not start it"; it suggests the next step on the road with why it matters for this business and asks "Shuru karun?", by the `ceo` skill's `references/mdm-path.md`.
 - 1.3 (2026-12-23): Growth Partner rules added (end goal first, clarity before work, never out of date, build tools that help, say what access is missing, think ahead), from the `ceo` skill's `references/growth-partner.md`.
 - 1.2 (2026-12-22): D0, the design system pack must be final before design; colours and fonts are saved to the pack, not `brand-kit.md`.
 - 1.1 (2026-12-11), after a full test run: one path when the brand kit or contact details are missing (D1 table, saved to `brand-kit.md` and `business.md` before designing); "not asked" permission status; time-limited offer check; missing logo box; statuses "final (no design)" and "final, logo to add"; versioned design files and separate content / design approval; photo paths re-checked after copying; empty proof pages merged; quotes keep their language; approval words; the next collateral defined; `brand-building.md` fallback; adapter notes aligned.

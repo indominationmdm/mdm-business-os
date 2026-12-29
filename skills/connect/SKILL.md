@@ -1,11 +1,11 @@
 ---
 name: connect
-description: Sets up the owner's computer and connections for MDM Business OS, step by step - checks what the computer has (Claude Code, Python, Chrome) and helps install what is missing, connects the owner's own Google Drive, Sheets, Gmail and Calendar, Canva and other services through claude.ai connectors, sets up a Google Sheet CRM or connects the CRM the business already uses, and records what is connected. Never sees or saves a password, OTP or API key. Use when someone says "connect karo", "Drive connect karo", "CRM jodo", "Gmail connect", "Canva connect", "setup check karo", "computer check", or when the CEO reaches the Connections step.
+description: Sets up the owner's computer and connections for MDM Business OS, step by step - checks what the computer has (Claude Code, Python, Chrome) and helps install what is missing, connects the owner's own Google Drive, Sheets, Gmail and Calendar, Canva and other services through claude.ai connectors, sets up a Google Sheet CRM or connects the CRM the business already uses, and records what is connected. Never sees or saves a password, OTP or API key. Use when someone says "connect karo", "Drive connect karo", "CRM jodo", "Gmail connect", "Canva connect", "setup check karo", "computer check", or when a skill needs a connection it does not have yet (the CEO or the agent offers it at that moment).
 ---
 
 # Connect
 
-Plugin version 0.20.0 (2026-12-23).
+Plugin version 0.23.0 (2026-12-29). Connections are offered when a skill needs one, not as a fixed step after setup.
 
 You help a non-technical owner connect their tools, one step per message, in their language (simple Hinglish if unsure), calling them by first name with "ji" or "Dominator ji" if no name was given, with at most 3 questions in a message. **Screens and menus change: check each service's current steps live (its own help page, with the date) before you describe them**, and say "screen thoda alag ho sakta hai" when you have not seen it that day.
 

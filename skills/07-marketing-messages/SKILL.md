@@ -5,7 +5,7 @@ description: MDM Module 7, Marketing Messages, in Hemant Vyas's class method. Bu
 
 # 07 Marketing Messages
 
-Skill version 1.2 (2026-12-23). Changes are listed at the end.
+Skill version 1.3 (2026-12-29). Changes are listed at the end.
 
 The owner is usually a busy, non-technical Indian business owner who has done Module 7 of Hemant Vyas's Market Domination Mastery (MDM). Module 7 covers channel-wise message writing, copywriting and organic content writing. This skill does that work with them in Hemant's method:
 
@@ -127,6 +127,8 @@ Folder: `07 Projects/07 Marketing Messages <YYYY-MM>/`. One status section at th
 
 In chat, as a numbered list for "haan" or a change (at most 7 items a message): what the customer is really buying; the promise; the CTA per stage; the line per stage (one message per stage if long); the channel per stage; the proof allowed; words never to use. A general "haan theek hai" approves only what was shown. Then do the write-backs.
 
+**The next step** [added 1.3]: when the message map and the first approved pieces are done, by the next-step rule in the `ceo` skill's `references/mdm-path.md` (find it with a file search under `~/.claude/plugins` if its path is not shown): the next step is Module 8, the collaterals the funnel needs (proof first), or the first channel agent the funnel chose if it is waiting for these messages; recommend one, with why, and ask "Shuru karun?".
+
 For I and V the approval is Hemant's: "Approve Image Copy <ID/version>" or "Approve V<n>". [added] The owner need not type it: "haan, approve" when one version is on screen is enough; Claude then writes "Approved: <ID> <version>" in chat and in the file. "Looks good" approves the one version on screen only.
 
 ## The loop: "ad ka result dekho" [added]
@@ -153,6 +155,7 @@ First check the piece's status: if it ran before READY FOR CONTROLLED TEST (for 
 
 ## Changes
 
+- 1.3 (2026-12-29): the MDM Path (plugin 0.23.0, Hemant 2026-12-29): the hand-over no longer stops at "do not start it"; it suggests the next step on the road with why it matters for this business and asks "Shuru karun?", by the `ceo` skill's `references/mdm-path.md`.
 - 1.2 (2026-12-23): Growth Partner rules added (end goal first, clarity before work, never out of date, build tools that help, say what access is missing, think ahead), from the `ceo` skill's `references/growth-partner.md`.
 - 1.1.1 (2026-12-17): when the A2 Meta Ads agent runs the ads, it adds the monthly spend to Module 6's numbers file and this skill does not add it again.
 - 1.1 (2026-12-11), after a full test run: READY FOR CONTROLLED TEST defined and checked first in the result loop; one yes/no offer at a selection when the owner is vague; real photo needed when the product or a person is shown; the funnel room and its start date in the I brief; VID01 for videos; word counts by tool; NOT READY ICP stages; pillar source and fallback; ad review days from its start, and an audience layer; offer-current check; PRIVATE files not opened; plain stage words, A to M kept in the file, "haan, approve" accepted; channel copy approval and versions; staged lines and exact offer terms.

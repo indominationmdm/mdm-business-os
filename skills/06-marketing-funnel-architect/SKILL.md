@@ -5,7 +5,7 @@ description: MDM Module 6, Marketing Funnel Architect, in Hemant Vyas's class me
 
 # 06 Marketing Funnel Architect
 
-Skill version 1.3 (2026-12-23). Changes are listed at the end.
+Skill version 1.4 (2026-12-29). Changes are listed at the end.
 
 The owner is usually a busy, non-technical Indian business owner who has done Module 6 of Hemant Vyas's Market Domination Mastery (MDM). This skill does the module's three jobs with them, in Hemant's own method:
 
@@ -152,6 +152,8 @@ At the end of each part, in chat, as numbered lists for "haan" or a change (at m
 
 A general "haan theek hai" approves only what was shown. Then do that part's write-backs.
 
+**The next step** [added 1.4]: after the last part's write-backs, by the next-step rule in the `ceo` skill's `references/mdm-path.md` (find it with a file search under `~/.claude/plugins` if its path is not shown): name the agents this funnel needs, in the order they should start (for example the page and CRM before ads), so the CEO adds them to `roadmap.csv`; then the next step is Module 7, the messages for each funnel stage, with why, and "Shuru karun?". If one agent must start first (the funnel's NOW move needs it this week), recommend that instead and say why.
+
 ## The loops
 
 - **SERVE loop** ("SERVE loop review karna hai"), weekly, under 15 minutes: Hemant's MODE 2 in `serve.md` (observe, verify from outside the business, the ledger with DOUBLE DOWN / FIX / KILL, iterate, the SOP question). Never grade a move without a customer signal. Suggest doing it right after the Monday goal review.
@@ -177,6 +179,7 @@ A general "haan theek hai" approves only what was shown. Then do that part's wri
 
 ## Changes
 
+- 1.4 (2026-12-29): the MDM Path (plugin 0.23.0, Hemant 2026-12-29): the hand-over no longer stops at "do not start it"; it suggests the next step on the road with why it matters for this business and asks "Shuru karun?", by the `ceo` skill's `references/mdm-path.md`.
 - 1.3 (2026-12-23): Growth Partner rules added (end goal first, clarity before work, never out of date, build tools that help, say what access is missing, think ahead), from the `ceo` skill's `references/growth-partner.md`.
 - 1.2 (2026-12-21): repeat Shikaar cycles hand over to the A8 Shikaar agent when installed; three items from Hemant's Dec 2026 Shikaar class deck added (second-vendor ask, the scoring pattern after the audit, the segment-data homework).
 - 1.1 (2026-12-11), after a full test run: one table counts as one intake question; one script per message; B1 and B2 may take two sittings each; call-pack placeholders for the customer's own figure and the owner's number; where customer names may appear; CSV file names for every sheet; "calling at scale" defined; Shikaar gap rules (15-day share of the 12-month ceiling, people-count check for Grounds 2-4, fewer than ten sleeping names, provisional VIP club, new money only, both silence markers); funnel pair when Part A is unsettled, and the budget against the chapter's minimum spend.

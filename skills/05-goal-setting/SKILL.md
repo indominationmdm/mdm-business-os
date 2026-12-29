@@ -5,7 +5,7 @@ description: MDM Module 5, Goal Setting ("Goal Clarity to Goal Achievement"). Se
 
 # 05 Goal Setting
 
-Skill version 1.2 (2026-12-23). Changes are listed at the end.
+Skill version 1.3 (2026-12-29). Changes are listed at the end.
 
 The owner is usually a busy, non-technical Indian business owner who has done Module 5 of Hemant Vyas's Market Domination Mastery (MDM), "Goal Clarity to Goal Achievement", and has his Target Breakdown Sheet. This skill does the module's work with them, and then keeps the plan alive every week.
 
@@ -130,7 +130,7 @@ A general "haan theek hai" approves only what was shown. Then write the home fil
 - **This week's 3 to 5 actions** (who, what, which day), from the plan; the homework numbers are among them.
 - The 2 or 3 biggest realizations from their numbers ("aapke plan ka 40% reactivation aur pipeline mein hai: ek calling person yeh khol dega").
 - Hemant's weekly rhythm (method Step 8f), and the review question: "Har Monday apne actual numbers plan ke saamne rakhoge?"
-- What comes next in MDM (Module 6), without starting it.
+- What comes next, by the next-step rule in the `ceo` skill's `references/mdm-path.md` (find it with a file search under `~/.claude/plugins` if its path is not shown): Module 6, the marketing funnel that will bring these leads, with why, and "Shuru karun?" [changed 1.3].
 
 ## The weekly loop
 
@@ -161,6 +161,7 @@ Recalibrated ratios and re-spread targets are written only after the owner's yes
 
 ## Changes
 
+- 1.3 (2026-12-29): the MDM Path (plugin 0.23.0, Hemant 2026-12-29): the hand-over no longer stops at "do not start it"; it suggests the next step on the road with why it matters for this business and asks "Shuru karun?", by the `ceo` skill's `references/mdm-path.md`.
 - 1.2 (2026-12-23): Growth Partner rules added (end goal first, clarity before work, never out of date, build tools that help, say what access is missing, think ahead), from the `ceo` skill's `references/growth-partner.md`.
 - 1.1 (2026-12-08), after a full test run: weeks by date (1-7, 8-14, 15-21, 22-end) as in Hemant's sheet, so the year's edges and the month close match the books; a rounding rule (week 4 takes the remainder); the three levels asked before the current-reality maths; next-year planning (projection, Pools 1 and 5 only from the new year, the months before it); Pool 1 in its billing months; the 1.5× best-month check at planning; per-channel conversion for existing customers; one weekly number for the team; the leak check on this week and year to date; a full procedure for a target change, with one rule; COMBINED weeks; activities per type in the tracker; banned examples of money in words; drafted splits and the weekly form count as one question; 5 to 7 sittings; review on Monday (Hemant's 30 minutes); the scorecard in the team's language; a person's missing numbers treated as the leak.
 - 1.0 (2026-12-08): first version. Built on Hemant's Target Breakdown Sheet (11 tabs) and his earlier goal-setting coach material and MMP tracking rules, with the [added] micro breakdown (weekly plan by Mondays, daily required rate, three drivers, activities per lead, team scorecard) and the weekly, monthly and quarterly tracking loop.

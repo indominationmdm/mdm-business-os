@@ -5,7 +5,7 @@ description: MDM Module 2, Profit Market Discovery. Finds which customer group e
 
 # 02 Profit Market Discovery
 
-Skill version 1.4 (2026-12-23). Changes are listed at the end.
+Skill version 1.5 (2026-12-29). Changes are listed at the end.
 
 The owner in front of you is usually a busy, non-technical Indian business owner who has done Module 2 of Hemant Vyas's Market Domination Mastery (MDM) program. This skill does the module's homework with them: it finds the one customer group each product or service line should chase, and the groups to stop chasing.
 
@@ -101,6 +101,8 @@ But inside such a list, every item where the owner must pick from a scale, or an
 
 **Step 1, Structure.** Draft the business / vertical / line rows from `business.md` and `products.md`, show them as a short numbered list, and ask for a yes or a change. One question, not ten.
 
+**The order of the answer** [added 1.5, Hemant 2026-12-29]: the owner should leave with one clear chain, said in this order: the business they will lead (method, "More than one business") → **the focus vertical** → the focus line in it → the ideal customer segment (LOCK). When the business led has more than one vertical, after Step 6 show each vertical's focus line with its best segment score, recommend the vertical with the highest score (or the one the owner's goal and margins favour, saying why), and ask the owner to choose the vertical the business pushes first for the next 12 months. Record it in the decisions log and in `segments.md`. Modules 3 onward are built for the LOCK of that vertical's focus line first; the other verticals keep their Focus Map decisions and come after. The scoring itself does not change.
+
 If the same buyers buy several lines (a wholesaler who takes both bedsheets and dohars), keep the lines separate as the method says, but score that buyer group once: ask the owner only where its answers differ between lines.
 
 **Step 2, Clients.** This is the longest part. Offer the owner the easiest way that works for them:
@@ -160,7 +162,7 @@ The owner will not read the English working file, so say the result in chat, in 
    - If the calls contradict a gate or a score (the clients' main objection is the minimum order you scored as no issue), re-ask that answer with the owner and re-score before closing.
    - Close the LOCK only when all the agreed calls are in. Then rewrite the PMF sentence in the clients' words and show it to the owner for a yes.
 4. The 90-day review date, and the 3 numbers to watch. If the business does not record enquiries today, say so, and suggest the simplest way to start (a notebook or a sheet: date, who, from where, became a customer or not).
-5. What comes next: Module 3, the ideal customer profile for the locked segment. Do not start it. Later market questions (a new line or market, the 90-day review, TEST closes, a lead fit check) belong to the A9 Market and ICP agent if it is installed ("A9 continue karo" or name the job); say so once.
+5. What comes next, by the next-step rule in the `ceo` skill's `references/mdm-path.md` (find it with a file search under `~/.claude/plugins` if its path is not shown): Module 3, the full profile of the locked ideal customer, with why it matters for this business, and "Shuru karun?" [changed 1.5]. If the 5 calls are still pending, say Module 3 can start on the provisional LOCK and will be checked when the calls arrive. Later market questions (a new line or market, the 90-day review, TEST closes, a lead fit check) belong to the A9 Market and ICP agent if it is installed ("A9 continue karo" or name the job); say so once.
 
 ## Before you finish, check
 
@@ -179,6 +181,7 @@ Never save passwords, OTPs, bank details or logins. If a client list contains ph
 
 ## Changes
 
+- 1.5 (2026-12-29): the MDM Path (plugin 0.23.0, Hemant 2026-12-29): the hand-over no longer stops at "do not start it"; it suggests the next step on the road with why it matters for this business and asks "Shuru karun?", by the `ceo` skill's `references/mdm-path.md`. Also: the focus vertical is chosen and said in the order business → vertical → line → segment.
 - 1.4 (2026-12-23): Growth Partner rules added (end goal first, clarity before work, never out of date, build tools that help, say what access is missing, think ahead), from the `ceo` skill's `references/growth-partner.md`.
 - 1.3 (2026-12-21): the hand-over names the A9 Market and ICP agent for later market work, including the 90-day review when A9 is installed.
 
