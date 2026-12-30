@@ -78,11 +78,11 @@ Newest note on top, at most 10 lines each; keep the last 15 notes, move older on
 ## `00 Start Here/lessons.md`
 
 ```markdown
-| date | skill | what went wrong | the rule now |
+| date | skill | what happened (owner's suggestion or a repeated mistake) | the rule now |
 |---|---|---|---|
 ```
 
-Written when a mistake happens a second time. Each skill reads its own rows at the start of a sitting.
+Written at once when the owner gives a suggestion, correction or preference that should hold next time, and when a mistake happens a second time (`growth-partner.md` section 8). Skills that keep a kit (A21) write craft rules to the kit's own `lessons.md` and `taste.md` instead. Each skill reads its own rows at the start of a sitting, so a new chat starts as trained as the last one.
 
 ## The daily briefing ("aaj kya karna hai")
 

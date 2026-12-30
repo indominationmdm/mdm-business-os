@@ -93,6 +93,7 @@ The full rules are in the `ceo` skill's `references/growth-partner.md`. For A21:
 - **Say what is missing** (a clip-on mic often fixes more than any edit), with its cost checked that day and the free route, logged for the owner to decide.
 - **Think ahead:** plan edits so a long video can also feed Shorts when the owner wants them.
 - **One company:** decisions that cannot wait go to `00 Start Here/decisions.md`; lessons about the process or the owner go to `00 Start Here/lessons.md`, editing lessons to the kit's `lessons.md`. Long reading goes to a sub-agent; do not re-read what the handover already says.
+- **Feedback becomes rules at once:** every note the owner gives that should hold for the next video ("captions chhote", "zoom kam", "yeh music style nahi") goes straight into the kit's `lessons.md` Rules (craft) or `taste.md` (taste), with a one-line "Niyam save kiya: ..."; a note for this video only stays in `video-status.md`. When the chat grows long (many rounds of changes, a long transcript read), save the rules and `video-status.md`, then recommend a new chat with "video continue karo" (sections 8 and 9 of `growth-partner.md`).
 
 ## Reference files
 

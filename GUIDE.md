@@ -78,6 +78,8 @@ Business setup → Profit Market Discovery (pehle sahi business aur vertical, ph
 4. Kaam khatam hone par Claude HQ folder aur dashboard update karta hai.
 5. **Naya agent ya naya bada kaam = nayi chat.** Kaam behtar hota hai aur limit kam kharch hoti hai. CEO har chat mein khud aata hai.
 
+**Chat lambi ho gayi, par usme bataya sab kaam ka hai?** Lambi chat har message par poori dobara padhi jaati hai, isliye limit jaldi khatam hoti hai. Agent aapki har suggestion ("captions chhote rakho", "yeh shabd mat likho") usi waqt **niyam bana kar save** karta hai aur batata hai "Niyam save kiya". Chat lambi ho jaaye to agent khud kahega: nayi chat kholiye. Nayi chat wahi niyam padh kar shuru hoti hai, kuch nahi khota. Chahein to khud likhein: **"is chat ki meri suggestions niyam bana kar save kar do"**. Usi chat mein rehna hai to: `/compact meri suggestions aur faisle rakhna`.
+
 **Purani chat kahan gayi?** Har chat laptop par apne aap save hoti hai, par **folder ke saath judi** hoti hai. Jis folder mein chat ki thi, wahi kholein, phir Claude panel ke upar **Session history** button dabayein (na dikhe to baayi patti mein Claude ka icon). Chats 30 din baad apne aap hat jaati hain. Chat na bhi mile to kaam nahi jaata: plugin har sitting ke baad HQ mein likh deta hai ki kahan ruke, aur nayi chat mein "shuru karo" se CEO wahin se aage badhta hai.
 
 **claude.ai ka purana kaam laana hai?** Apne aap sync nahi hota. claude.ai Project ki files download karein. Zaroori chat mein likhein "is chat ka summary document banao" aur use download karein. Sab HQ ke `08 Inbox` mein daal kar VS Code mein likhein: **"inbox check karo"**.

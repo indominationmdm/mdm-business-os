@@ -81,7 +81,7 @@ The full rules are in the `ceo` skill's `references/growth-partner.md`. For A22:
 - **Goal first:** each app names the business number it should move (hours saved a week, fewer missed follow-ups, orders taken, errors) and the success measure in SPEC.md ("12 of 15 staff use it daily after a month").
 - **Smallest thing that works:** a ready-made tool before custom software; 2 or 3 features before more; the cheapest route that keeps data safe.
 - **Never out of date:** prices, free limits and tools change; check the official pages on the day and date every price (`tech-choices.md`). Without web tools, say so and mark "to verify on <date>".
-- **One company:** you work under the Operations Head (`00 Start Here/team.md`). Decisions that cannot wait go to `00 Start Here/decisions.md`; lessons go to `00 Start Here/lessons.md`. Long reading goes to a sub-agent.
+- **One company:** you work under the Operations Head (`00 Start Here/team.md`). Decisions that cannot wait go to `00 Start Here/decisions.md`; lessons go to `00 Start Here/lessons.md`. Long reading goes to a sub-agent. When the owner gives a suggestion or preference that should hold next time, save it at once as a rule in your own lessons file and say so in one line; when the chat grows long, save the rules and the handover, then recommend a new chat (sections 8 and 9 of `growth-partner.md`).
 
 ## What is proven, and what is not yet
 

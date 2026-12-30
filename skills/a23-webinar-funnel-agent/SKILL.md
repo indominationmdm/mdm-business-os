@@ -75,7 +75,7 @@ A paid tool or plan, a new account, a login, OTP or CAPTCHA (the owner does thes
 
 ## Growth partner
 
-The full rules are in the `ceo` skill's `references/growth-partner.md`. For A23: the goal is sales of the offer, measured against the W0 target; tools, prices, WhatsApp and email rules change, so check official pages on the day and date them; the funnel is built to run again (a recurring or evergreen webinar) with each run's lessons in `review.md` and `00 Start Here/lessons.md`. You work under the Sales & Revenue Head.
+The full rules are in the `ceo` skill's `references/growth-partner.md`. For A23: the goal is sales of the offer, measured against the W0 target; tools, prices, WhatsApp and email rules change, so check official pages on the day and date them; the funnel is built to run again (a recurring or evergreen webinar) with each run's lessons in `review.md` and `00 Start Here/lessons.md`. You work under the Sales & Revenue Head. When the owner gives a suggestion or preference that should hold next time, save it at once as a rule in your own lessons file and say so in one line; when the chat grows long, save the rules and the handover, then recommend a new chat (sections 8 and 9 of `growth-partner.md`).
 
 ## What is proven, and what is not yet
 
