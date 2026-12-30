@@ -13,25 +13,35 @@ MDM Business OS ek plugin hai jo Claude Code ko aapki business team bana deta ha
 - **Agents** (A1 se A23) asli kaam karte hain: website, ads, Instagram, video, software, webinar funnel.
 - Aap sirf Hinglish mein likhte hain. Approval aap dete hain, kaam team karti hai.
 
-## 2. Shuru karne se pehle
+## 2. Shuru karne se pehle: is kram mein install karein
 
-- Computer (Mac ya Windows) par **VS Code** install ho.
-- VS Code mein **Claude Code** extension install ho, aur aapke claude.ai account se sign-in ho. VS Code aur Claude Code dono **updated** rakhein (naya version zaroori hai).
-- Business ki basic cheezein paas rakhein: website link, Instagram link, products aur prices, 2-3 best customers ke naam.
-- Logo, photos aur videos ek folder mein rakhein. Baad mein ye HQ folder ke `06 Assets` mein jayenge.
+Kram zaroori hai. **Git ko VS Code se pehle** install karein, warna VS Code ko poora band karke dobara kholna padega.
 
-## 3. Install (sirf ek baar)
+1. **Chrome** browser.
+2. **Git** (sirf Windows): git-scm.com se "Git for Windows" install karein, sab default rehne dein. Mac par alag se kuch nahi; baad mein popup aaye to **Install** dabayein.
+3. **VS Code**: code.visualstudio.com se.
+4. VS Code ke Extensions mein **Claude Code** (Anthropic) install karein, aur apne Claude account se sign in karein ("Claude.ai Subscription"). VS Code aur Claude Code dono **updated** rakhein.
+
+Galti se VS Code pehle khul gaya tha aur Git baad mein daala? Saari VS Code windows band karein, phir kholein.
+
+**VS Code ka apna sign-in** (Microsoft ya GitHub, neeche-baayein account icon) zaroori nahi. Wo sirf VS Code ki settings doosre computer par le jaata hai. Chats, plugin aur HQ files par uska koi asar nahi. GitHub account bhi nahi chahiye.
+
+Business ki basic cheezein paas rakhein: website link, Instagram link, products aur prices, 2-3 best customers ke naam. Logo, photos aur videos ek folder mein rakhein; baad mein ye HQ folder ke `06 Assets` mein jayenge.
+
+## 3. Plugin install (sirf ek baar)
 
 **VS Code mein:**
 
 1. VS Code kholein, Claude Code chat kholein.
-2. Chat mein sirf ye likh kar Enter dabayein: `/plugin`
-3. Plugins wali window khulegi. **Marketplaces** tab → box mein likhein `indominationmdm/mdm-business-os` → **Add**.
+2. Chat mein sirf ye likh kar Enter dabayein: `/plugins`
+3. Plugins wali window khulegi. **Marketplaces** tab → box mein poora link likhein: `https://github.com/indominationmdm/mdm-business-os.git` → **Add**.
 4. **Plugins** tab → **mdm-business-os** → **Install for you** (Available in all your projects). Peela warning har plugin par aata hai; is plugin mein sirf likhi hui instructions hain, koi program nahi.
-5. VS Code reload karein: `Cmd+Shift+P` (Windows: `Ctrl+Shift+P`) → **Developer: Reload Window**.
-6. **Updates:** `/plugin` → Marketplaces → `in-domination` ke saamne ↻ (refresh). Wahan auto-update ka option ho to on kar dein.
+5. Plugins wali window band karein. Claude plugin khud chalu kar deta hai. Skills na dikhein to chat mein likhein `/reload-plugins`, ya nayi chat kholein. VS Code band karne ki zarurat nahi.
+6. **Updates:** `/plugins` → Marketplaces → `in-domination` ke saamne ↻ (refresh). Wahan auto-update ka option ho to on kar dein.
 
-**Terminal mein** (sirf jo terminal use karte hain): `/plugin marketplace add indominationmdm/mdm-business-os`, phir `/plugin install mdm-business-os@in-domination`. VS Code ki chat mein ye do lines nahi chalti; wahan upar wala tareeka.
+"git not found" jaisa error aaye: Git install nahi hai (upar kadam 2), ya Git ke baad VS Code poora band karke nahi khola.
+
+**Terminal mein** (sirf jo terminal use karte hain): `/plugin marketplace add https://github.com/indominationmdm/mdm-business-os.git`, phir `/plugin install mdm-business-os@in-domination`. VS Code ki chat mein ye do lines nahi chalti; wahan upar wala tareeka.
 
 Pehle zip se MDM skills daale the? Claude ko likhein: "purane MDM skill folders Bin mein daal do", taaki har skill ek hi baar rahe.
 
@@ -42,8 +52,9 @@ Install ke baad pehli chat mein kuch bhi likhiye ("shuru karo", "mera business s
 1. Likhein: **"mera business setup karo"** (ya bas "shuru karo")
 2. Claude online research karega aur aapse 3-3 sawaal poochhega. Seedhe jawab dein, "pata nahi" bhi chalega.
 3. Ye 5 chhoti sittings mein hota hai. Har sitting nayi chat mein. Agli baar likhein: **"business setup continue karo"**
-4. Aakhir mein aapke computer par **"<Business Name> HQ"** folder banega. Saare agents isi se padhte hain.
-5. Setup ke baad CEO khud poochhega: "Ab sabse profitable market dhoondhein? Shuru karun?" Bas **haan** likhiye.
+4. Claude poochhega ki HQ folder kahan banaye. **Documents** bolna sabse aasaan hai (ya jahan aap chahein). Claude folder ka poora path batayega; use likh lein.
+5. Folder ka naam hoga **"<Business Name> HQ"**. Saare agents isi se padhte hain. Pehli sitting ke baad VS Code mein **File → Open Folder** se yahi folder kholein, aur aage ki har chat isi folder mein karein.
+6. Setup ke baad CEO khud poochhega: "Ab sabse profitable market dhoondhein? Shuru karun?" Bas **haan** likhiye.
 
 | Kab | Kya likhein |
 | --- | --- |
@@ -61,10 +72,17 @@ Business setup → Profit Market Discovery (pehle sahi business aur vertical, ph
 
 ## 6. Roz ka tareeka: CEO se shuru
 
-1. VS Code mein apna **HQ folder** kholein (File → Open Folder), nayi chat kholein aur likhein: **"shuru karo"** ya **"aaj kya karna hai"**
+1. VS Code mein apna **HQ folder** kholein (File → Open Folder), nayi chat kholein aur likhein: **"shuru karo"** ya **"aaj kya karna hai"**. Nayi chat: `Ctrl+Shift+P` (Mac: `Cmd+Shift+P`) → **Claude Code: Open in New Tab**.
 2. CEO batayega aaj ka ek sabse zaroori kaam (ya raaste ka agla step), aur sahi agent ko bulayega. Aap bas "haan" likhiye.
 3. Adhoora kaam aage badhane ke liye: **"<kaam ka naam> continue karo"** (jaise "video continue karo", "website continue karo").
 4. Kaam khatam hone par Claude HQ folder aur dashboard update karta hai.
+5. **Naya agent ya naya bada kaam = nayi chat.** Kaam behtar hota hai aur limit kam kharch hoti hai. CEO har chat mein khud aata hai.
+
+**Purani chat kahan gayi?** Har chat laptop par apne aap save hoti hai, par **folder ke saath judi** hoti hai. Jis folder mein chat ki thi, wahi kholein, phir Claude panel ke upar **Session history** button dabayein (na dikhe to baayi patti mein Claude ka icon). Chats 30 din baad apne aap hat jaati hain. Chat na bhi mile to kaam nahi jaata: plugin har sitting ke baad HQ mein likh deta hai ki kahan ruke, aur nayi chat mein "shuru karo" se CEO wahin se aage badhta hai.
+
+**claude.ai ka purana kaam laana hai?** Apne aap sync nahi hota. claude.ai Project ki files download karein. Zaroori chat mein likhein "is chat ka summary document banao" aur use download karein. Sab HQ ke `08 Inbox` mein daal kar VS Code mein likhein: **"inbox check karo"**.
+
+**Ek se zyada business?** Har business ka alag business setup aur alag HQ folder. Saare HQ ek folder mein rakh sakte hain (jaise `Documents/Mere Business`). Kaam ke waqt sirf usi business ka HQ folder kholein; CEO wahi business pakdega aur chats bhi alag rahengi.
 
 | Ye chahiye | Ye likhein |
 | --- | --- |

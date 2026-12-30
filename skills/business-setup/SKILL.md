@@ -94,7 +94,7 @@ First message:
 Second message:
 1. Do they already have anything written about the business: a company profile, price list, brochure, customer or ICP document, brand guidelines, plans, a founder story? If yes, ask for the file or folder path. Most owners have more on file than they remember, and every answer found there is a question you do not need to ask.
 2. Do they already keep their logo, photos, videos and old ads in some folder? If yes, where?
-3. Where should the new folder be kept? Suggest their Documents folder. If they already keep business files in an organised folder system, ask where this folder fits in it.
+3. Where should the new folder be kept? Offer two or three simple choices, each with its real full path on this computer: their Documents folder (recommended; on Windows check whether the Documents they use is inside OneDrive), the Desktop, or a folder they already use for business files. If they keep an organised folder system, ask where this folder fits in it. Never create the HQ in the user's home folder (`C:\Users\<name>` or `/Users/<name>`) or wherever VS Code happens to be open, just because that is the current folder.
 
 ### Step 2: Create the folder now
 
@@ -106,7 +106,7 @@ Create the folder before the research and interview, not after. The interview is
 - Name the folder `<Business Name> HQ`, using the everyday name of the business. Remove characters that are not allowed in folder names: `/ \ : * ? " < > |`.
 - Create the structure and files exactly as described in `references/templates.md`. At this point each file gets only its header, its section headings and one line "Not filled yet". Keep the names of the numbered folders and the files identical for every business, because other skills find files by these names.
 - Write the documents in clear English (so any AI tool or team member can read them), but keep customer quotes, taglines and brand voice examples in the original language exactly as said.
-- Tell the owner the full path of the folder.
+- Tell the owner the full path of the folder, and that from now on this is the folder to open in VS Code (File > Open Folder) before every chat: their chats are listed per folder, and every agent reads from here.
 - Also create `CLAUDE.md` in the HQ's top folder with the text in the `ceo` skill's `references/hq-instructions.md` (find it with a file search under `~/.claude/plugins` if its path is not shown). It brings the MDM CEO in each time the owner opens this folder in VS Code.
 - **Save as you go.** After the research, and after each interview part at the least, write what you learned into the files before asking the next questions. Save sooner when the owner has just given something long that would be painful to repeat (a full price list, their story). Each time you save, also update `00 Start Here/missing-info.md`: the "Setup progress" table, and a row for everything in that part that is still Missing, with the reason (owner does not know, owner will send later). Then an interrupted setup can continue without asking the same thing twice.
 

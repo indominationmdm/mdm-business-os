@@ -19,20 +19,22 @@ Nothing is posted, sent, published, paid for or deleted without the owner's clea
 
 Needs Claude Code (VS Code extension or terminal), signed in with your claude.ai account.
 
-Keep VS Code and Claude Code updated.
+Keep VS Code and Claude Code updated. No GitHub account is needed.
 
-**In the VS Code extension:** type `/plugin` alone in the Claude Code chat. In the window that opens: **Marketplaces** → add `indominationmdm/mdm-business-os`; then **Plugins** → **mdm-business-os** → **Install for you**. Reload VS Code (Command Palette → Developer: Reload Window).
+**Order matters on Windows:** install Git for Windows (git-scm.com) **before** opening VS Code, because VS Code only finds Git if it was installed first. If VS Code was already open, close every VS Code window and open it again. On a Mac, accept the popup if it offers to install the command line tools.
+
+**In the VS Code extension:** type `/plugins` alone in the Claude Code chat. In the window that opens: **Marketplaces** → add `https://github.com/indominationmdm/mdm-business-os.git`; then **Plugins** → **mdm-business-os** → **Install for you**. Close the window; Claude loads the plugin itself. If the skills do not show, type `/reload-plugins` or open a new chat.
 
 **In the terminal:** run these two lines one by one:
 
 ```
-/plugin marketplace add indominationmdm/mdm-business-os
+/plugin marketplace add https://github.com/indominationmdm/mdm-business-os.git
 /plugin install mdm-business-os@in-domination
 ```
 
 Then open your Business HQ folder (or any folder, for a new business) and write anything, for example **shuru karo**. The plugin's **MDM CEO** style is switched on for every chat, so the CEO answers business work from the first message, walks you down the MDM Path and suggests each next step; for work that is not about your business, Claude behaves as usual. When the HQ is set up, the CEO keeps a short `CLAUDE.md` file in it, so the CEO greets you each time you open that folder.
 
-Updates: in `/plugin`, open Marketplaces and refresh `in-domination` (turn on auto-update if offered). In the terminal: `/plugin marketplace update in-domination`.
+Updates: in `/plugins`, open Marketplaces and refresh `in-domination` (turn on auto-update if offered). In the terminal: `/plugin marketplace update in-domination`.
 
 If you installed the MDM skills earlier from zip files, ask Claude to move the old folders in `~/.claude/skills/` (the ones named like `02-profit-market-discovery` or `a3-instagram-agent`) to the Bin after installing, so each skill exists only once.
 
